@@ -105,6 +105,55 @@ h1 em{color:#66836d}
  .book-stage .book:hover,.book-stage .book:focus-visible{transform:translate(calc(-50% + var(--book-x)),calc(-50% + var(--book-y) - 16px)) rotate(var(--book-r)) rotateY(var(--book-ry)) scale(1.05)!important}
 }
 
+
+/* Definitive fix: books live in independent grid cells; hover only lifts one cover. */
+.book-stage{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ align-items:center;
+ justify-items:center;
+ gap:clamp(7px,1.25vw,18px);
+ height:440px;
+ padding:26px clamp(8px,1.2vw,18px) 46px;
+ perspective:1000px;
+ isolation:isolate;
+}
+.book-stage .book{
+ position:relative!important;
+ left:auto!important;top:auto!important;
+ width:100%!important;max-width:132px;
+ height:clamp(185px,22vw,248px)!important;
+ margin:0!important;
+ transform:rotate(var(--rest-rotation,0deg))!important;
+ transform-origin:center center;
+ transition:transform .32s cubic-bezier(.2,.72,.25,1),box-shadow .32s ease,filter .32s ease!important;
+ z-index:1!important;
+}
+.book-stage .book:nth-of-type(1){--rest-rotation:-4deg}
+.book-stage .book:nth-of-type(2){--rest-rotation:-2deg}
+.book-stage .book:nth-of-type(3){--rest-rotation:0deg}
+.book-stage .book:nth-of-type(4){--rest-rotation:2deg}
+.book-stage .book:nth-of-type(5){--rest-rotation:4deg}
+.book-stage .book img{width:100%;height:100%;object-fit:contain}
+@media(hover:hover) and (pointer:fine){
+ .book-stage .book:hover,.book-stage .book:focus-visible{
+  transform:translateY(-25px) scale(1.09)!important;
+  z-index:100!important;
+  filter:brightness(1.04) saturate(1.06);
+  box-shadow:0 26px 42px rgba(34,54,40,.25),0 0 0 3px rgba(93,128,99,.12);
+ }
+}
+@media(max-width:900px){
+ .book-stage{height:360px;gap:8px;padding:22px 4px 42px}
+ .book-stage .book{height:clamp(155px,24vw,210px)!important;max-width:116px}
+}
+@media(max-width:600px){
+ .book-stage{height:285px;gap:5px;padding:18px 0 38px;margin:8px -5px 0}
+ .book-stage .book{height:clamp(120px,34vw,168px)!important;max-width:88px}
+ .book-stage .book:hover,.book-stage .book:focus-visible{transform:translateY(-16px) scale(1.045)!important}
+ .book-stage:after{bottom:28px}
+}
+
 </style></head>
 <body><div class="wrap">
 <header><a class="brand" href="#">DIGITAL <span>TREASURES</span></a><nav><a href="#collection">Collection</a><a href="#about">Our Story</a><a href="https://dtproducts.gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a></nav><a class="nav-cta" href="#collection">Explore Library ↗</a></header>
@@ -133,7 +182,7 @@ let swiper=new Swiper('.product-swiper',{slidesPerView:1.35,spaceBetween:14,watc
 const buttons=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');
 const modal=document.getElementById('purchaseModal'),modalImage=document.getElementById('purchaseImage'),modalTitle=document.getElementById('purchaseTitle'),modalDescription=document.getElementById('purchaseDescription'),modalPrice=document.getElementById('purchasePrice'),modalLink=document.getElementById('purchaseLink');const featuredProducts=[{title:'50 Animal Activity Worksheets',description:'A playful printable learning pack filled with animal-themed activities for curious young learners.',price:'$3.00',image:'https://public-files.gumroad.com/zmcidbhbx15zbhlumtftyacsbccb'},{title:'Sage Green Budget Planner',description:'A calm, practical planner to organize your budget, track spending and build better money habits.',price:'$9.99',image:'https://public-files.gumroad.com/9ubz2zniv5silgupltvsd2w63bo8'},{title:'CHIC MONEY RESET',description:'A stylish financial reset to help you bring clarity and intention to your money routine.',price:'$7.99',image:'https://public-files.gumroad.com/6dc9esxafgtaspxh0dsh7ctgp47j'},{title:'Starry Beach Night Finance Planner',description:'A beautiful all-in-one planner for budgeting, meal planning, savings goals and everyday organization.',price:'$12.00',image:'https://public-files.gumroad.com/g0exjq0qbs84oyfsm7xrechlt8bi'},{title:'Cute Wild Animals Coloring Book',description:'A fun printable coloring adventure featuring friendly wild animals for creative little artists.',price:'$3.00+',image:'https://public-files.gumroad.com/pitfe8kf33rcn5m9b7fonj2pmsak'}];function closePurchaseModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}document.querySelectorAll('.book').forEach((book,index)=>book.addEventListener('click',event=>{event.preventDefault();const product=featuredProducts[index];modalImage.src=product.image;modalImage.alt=product.title;modalTitle.textContent=product.title;modalDescription.textContent=product.description;modalPrice.textContent=product.price;modalLink.href=book.href;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';modal.querySelector('.modal-close').focus()}));modal.querySelectorAll('[data-close-modal]').forEach(el=>el.addEventListener('click',closePurchaseModal));document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('is-open'))closePurchaseModal()});
 buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.toggle('active',b===btn));let count=0;cards.forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.classList.toggle('filtered-out',!show);card.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block';swiper.update();swiper.slideTo(0)}));
-if(!reduce&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-text > *',{y:28,opacity:0,duration:1,stagger:.12,ease:'power3.out'});gsap.from('.book',{opacity:0,duration:.8,stagger:.1,ease:'power2.out',delay:.2});gsap.to('.book-stage',{y:24,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2}});gsap.utils.toArray('.section-head,.product,.band-inner,.trust span').forEach(el=>gsap.from(el,{scrollTrigger:{trigger:el,start:'top 88%'},y:24,opacity:0,duration:.7,ease:'power2.out'}));}
+if(!reduce&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-text > *',{y:28,opacity:0,duration:1,stagger:.12,ease:'power3.out'});gsap.from('.book',{opacity:0,duration:.65,stagger:.08,ease:'power2.out',delay:.15});gsap.to('.book-stage',{y:24,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2}});gsap.utils.toArray('.section-head,.product,.band-inner,.trust span').forEach(el=>gsap.from(el,{scrollTrigger:{trigger:el,start:'top 88%'},y:24,opacity:0,duration:.7,ease:'power2.out'}));}
 if(!reduce&&window.Lenis){const lenis=new Lenis({lerp:.085,smoothWheel:true});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);if(window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update)}}
 if(!reduce&&window.THREE){const host=document.querySelector('.book-stage'),canvas=document.getElementById('ambient');try{const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,1,.1,100);camera.position.z=8;const count=180,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=(Math.random()-.5)*7;positions[i*3+2]=(Math.random()-.5)*5}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));const mat=new THREE.PointsMaterial({color:0xc7a978,size:.025,transparent:true,opacity:.7});const dust=new THREE.Points(geo,mat);scene.add(dust);function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}resize();addEventListener('resize',resize);function draw(){dust.rotation.y+=.00045;dust.rotation.x+=.00012;renderer.render(scene,camera);requestAnimationFrame(draw)}draw()}catch(e){console.info('3D ambience unavailable; CSS layout remains active.')}}})();
 </script></body></html>
