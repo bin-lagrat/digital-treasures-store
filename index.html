@@ -208,6 +208,9 @@ img{max-width:100%;display:block}
   <div><div class="modal-kicker">Digital Treasures · Product details</div><h2 class="modal-title" id="modalTitle"></h2><p class="modal-description" id="modalDescription"></p><div class="modal-purchase"><span class="modal-price" id="modalPrice"></span><a class="button" id="modalBuy" href="#" target="_blank" rel="noopener">Continue to checkout ↗</a></div><small class="modal-note">Secure payment and instant digital delivery are handled by Gumroad.</small></div>
  </section>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 (()=> {
  const products={
@@ -235,6 +238,29 @@ img{max-width:100%;display:block}
  document.querySelectorAll('[data-product]').forEach(el=>el.addEventListener('click',()=>openProduct(el.dataset.product)));
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeProduct));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeProduct()});
+
+ // Smooth scroll + restrained scroll-triggered reveals. Book hover remains CSS-only to avoid jitter.
+ if(window.Lenis){
+  const lenis=new Lenis({duration:1.05,smoothWheel:true,anchors:true});
+  if(window.gsap&&window.ScrollTrigger){
+   gsap.registerPlugin(ScrollTrigger);
+   lenis.on('scroll',ScrollTrigger.update);
+   gsap.ticker.add(time=>lenis.raf(time*1000));
+   gsap.ticker.lagSmoothing(0);
+   const reveal=(selector,vars={})=>{
+    gsap.utils.toArray(selector).forEach((el)=>{
+     gsap.fromTo(el,{y:vars.y||22,autoAlpha:0},{y:0,autoAlpha:1,duration:vars.duration||.75,ease:'power2.out',delay:vars.delay||0,scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    });
+   };
+   reveal('.trust-item',{y:16,duration:.65});
+   reveal('.section-top',{y:26,duration:.8});
+   reveal('.filters',{y:14,duration:.6});
+   reveal('.product-card',{y:28,duration:.7});
+   reveal('.story-inner',{y:25,duration:.8});
+   ScrollTrigger.refresh();
+  }
+ }
+
  const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.product-card')],empty=document.getElementById('emptyState');
  filters.forEach(btn=>btn.addEventListener('click',()=>{
   filters.forEach(b=>b.classList.toggle('active',b===btn));
