@@ -81,9 +81,9 @@ h1 em{color:#66836d}
 .book:before{background:repeating-linear-gradient(180deg,#fffef9 0 2px,#e6e8df 2px 3px)}
 @media(hover:hover) and (pointer:fine){
  .book-stage .book:hover,.book-stage .book:focus-visible{
-  transform:translate(calc(-50% + var(--book-x)),calc(-50% + var(--book-y) - 34px)) rotate(0deg) rotateY(0deg) scale(1.13)!important;
-  z-index:80!important;filter:saturate(1.08) brightness(1.04);
-  box-shadow:0 32px 48px rgba(34,54,40,.28),0 0 0 5px rgba(93,128,99,.14)
+  transform:translate(calc(-50% + var(--book-x)),calc(-50% + var(--book-y) - 22px)) rotate(var(--book-r)) rotateY(var(--book-ry)) scale(1.07)!important;
+  z-index:80!important;filter:saturate(1.06) brightness(1.035);
+  box-shadow:0 24px 38px rgba(34,54,40,.24),0 0 0 3px rgba(93,128,99,.11)
  }
 }
 @media(max-width:900px){
@@ -102,7 +102,7 @@ h1 em{color:#66836d}
  .book:nth-of-type(3){--book-x:0px;--book-y:-10px;--book-r:0deg;--book-ry:0deg}
  .book:nth-of-type(4){--book-x:89px;--book-y:-4px;--book-r:2deg;--book-ry:-2deg}
  .book:nth-of-type(5){--book-x:178px;--book-y:8px;--book-r:5deg;--book-ry:-3deg}
- .book-stage .book:hover,.book-stage .book:focus-visible{transform:translate(calc(-50% + var(--book-x)),calc(-50% + var(--book-y) - 20px)) scale(1.09)!important}
+ .book-stage .book:hover,.book-stage .book:focus-visible{transform:translate(calc(-50% + var(--book-x)),calc(-50% + var(--book-y) - 16px)) rotate(var(--book-r)) rotateY(var(--book-ry)) scale(1.05)!important}
 }
 
 </style></head>
