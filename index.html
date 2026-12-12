@@ -457,6 +457,44 @@ html,body{
 @media(prefers-reduced-motion:reduce){
   .reference-hero .hero-product,.reference-hero .hero-product img{transition:none!important}
 }
+
+/* Make every hero product cover read as a tall portrait */
+.reference-hero .hero-product{
+  width:25%!important;
+  height:70%!important;
+  padding:10px!important;
+  aspect-ratio:3/4!important;
+}
+.reference-hero .hero-product img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  aspect-ratio:3/4!important;
+  background:#fff!important;
+}
+.reference-hero .hero-product:first-child{
+  width:30%!important;
+  height:87%!important;
+  top:6.5%!important;
+  padding:13px!important;
+}
+.reference-hero .hero-product:nth-child(2),
+.reference-hero .hero-product:nth-child(4){height:69%!important;top:1%!important}
+.reference-hero .hero-product:nth-child(3),
+.reference-hero .hero-product:nth-child(5){height:69%!important;top:31%!important}
+@media(max-width:700px){
+  .reference-hero .hero-product{width:25%!important;height:66%!important;padding:6px!important;aspect-ratio:3/4!important}
+  .reference-hero .hero-product img{aspect-ratio:3/4!important;object-fit:contain!important}
+  .reference-hero .hero-product:first-child{width:32%!important;height:83%!important;top:8%!important;padding:8px!important}
+  .reference-hero .hero-product:nth-child(2),
+  .reference-hero .hero-product:nth-child(4){height:63%!important;top:2%!important}
+  .reference-hero .hero-product:nth-child(3),
+  .reference-hero .hero-product:nth-child(5){height:63%!important;top:35%!important}
+}
 </style>
 </head>
 <body>
