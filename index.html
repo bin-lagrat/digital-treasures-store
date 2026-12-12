@@ -112,6 +112,50 @@ header{height:86px;display:flex;align-items:center;justify-content:space-between
 
 
 
+
+/* Proportional sizing refinement */
+@media (min-width:701px){
+  .wrap{width:min(1160px,calc(100% - 88px))!important}
+  .site-header{height:96px!important;width:calc(100vw - 64px)!important;grid-template-columns:minmax(250px,1fr) auto minmax(100px,1fr)!important;gap:18px!important}
+  .site-header .brand{font-size:30px!important;gap:10px!important}
+  .site-header .brand-logo{width:68px!important;height:68px!important;flex-basis:68px!important}
+  .site-header .main-nav{gap:clamp(14px,1.65vw,25px)!important;font-size:clamp(13px,1.15vw,17px)!important}
+  .header-tools{gap:17px!important}
+  .header-icon,.header-icon svg{width:36px!important;height:36px!important}
+  .reference-hero{min-height:570px!important;padding:34px 5vw 42px!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:12px!important}
+  .reference-hero h1{font-size:clamp(48px,4.2vw,70px)!important;margin-bottom:20px!important}
+  .reference-hero h1 em{font-size:clamp(72px,6.1vw,104px)!important}
+  .reference-hero .hero-description{font-size:clamp(15px,1.25vw,19px)!important;max-width:430px!important}
+  .reference-hero .actions{gap:14px!important;margin-top:34px!important}
+  .reference-hero .actions .btn,.reference-hero .actions .btn.light{min-height:60px!important;padding:9px 12px 9px 17px!important;gap:12px!important;border-radius:17px!important;font-size:clamp(12px,1vw,15px)!important}
+  .reference-hero .actions .btn span{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .reference-hero .hero-art{min-height:500px!important;height:500px!important}
+  .collection{padding:78px 0 84px!important}
+  .section-head{min-height:180px!important;padding:28px 34px!important;gap:32px!important}
+  .section-head h2{font-size:clamp(34px,4vw,52px)!important}
+  .feature-band{padding:78px 0!important}
+  .footer-shell{padding-top:58px!important}
+}
+@media (min-width:701px) and (max-width:1050px){
+  .site-header{grid-template-columns:auto 1fr auto!important}
+  .site-header .brand{font-size:25px!important}
+  .site-header .brand-logo{width:58px!important;height:58px!important;flex-basis:58px!important}
+  .site-header .main-nav{gap:11px!important;font-size:12px!important}
+  .reference-hero{min-height:520px!important;padding-inline:3vw!important}
+  .reference-hero .hero-art{min-height:450px!important;height:450px!important}
+}
+@media(max-width:700px){
+  .reference-hero{padding:34px 18px 30px!important;gap:10px!important}
+  .reference-hero h1{font-size:clamp(43px,10.5vw,62px)!important}
+  .reference-hero h1 em{font-size:clamp(66px,15vw,88px)!important}
+  .reference-hero .hero-description{font-size:15px!important;line-height:1.5!important}
+  .reference-hero .actions{margin-top:20px!important}
+  .reference-hero .hero-art{min-height:300px!important;height:300px!important}
+  .collection{padding:58px 0 64px!important}
+  .section-head{padding:24px 22px!important;min-height:0!important}
+  .feature-band{padding:58px 0!important}
+}
+
 </style>
 </head>
 <body>
