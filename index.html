@@ -166,6 +166,23 @@ header{height:86px;display:flex;align-items:center;justify-content:space-between
   body{zoom:1}
 }
 
+
+
+/* Prevent horizontal page overflow on all screen sizes */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip!important;
+}
+.wrap{
+  max-width:100%;
+}
+@media(max-width:700px){
+  .site-header{
+    max-width:calc(100vw - 28px)!important;
+  }
+}
+
 </style>
 </head>
 <body>
