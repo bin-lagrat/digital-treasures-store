@@ -666,6 +666,63 @@ html,body{
   .reference-hero .hero-product,.reference-hero .hero-product img{transition:none!important;will-change:auto}
 }
 
+
+/* Editorial bridge between the inspiration ribbon and the shop */
+.marquee{margin-top:14px!important}
+.editorial-bridge{
+  position:relative!important;
+  width:100%!important;
+  margin:0 auto 28px!important;
+  padding:clamp(30px,4vw,48px) clamp(22px,5vw,64px)!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 4% 10%,rgba(255,144,232,.18),transparent 34%),
+    radial-gradient(ellipse at 95% 100%,rgba(255,205,174,.27),transparent 36%),
+    linear-gradient(115deg,#fffafc 0%,#fff 48%,#fbf5f8 100%)!important;
+  border-bottom:1px solid rgba(42,25,40,.08)!important;
+}
+.editorial-bridge:before{
+  content:"✳";position:absolute;right:5.5%;top:-42px;
+  color:rgba(226,125,199,.12);font:180px/1 var(--serif);
+  pointer-events:none;transform:rotate(-14deg)
+}
+.editorial-bridge-inner{
+  position:relative;z-index:1;max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(260px,1.15fr) minmax(300px,1fr) auto;
+  align-items:center;gap:clamp(22px,3.5vw,52px)
+}
+.bridge-kicker{display:block;color:#a75b91;font:800 8px/1.4 var(--body);letter-spacing:.2em}
+.bridge-intro h2{margin:10px 0 9px;color:#19151a;font:600 clamp(27px,3vw,39px)/1.08 var(--display);letter-spacing:-.055em}
+.bridge-intro h2 em{color:#c36aa9;font-family:var(--serif);font-weight:500}
+.bridge-intro p{max-width:390px;margin:0;color:#777078;font:400 13px/1.65 var(--body)}
+.bridge-points{display:grid;gap:13px}
+.bridge-point{display:flex;align-items:center;gap:12px;min-width:0}
+.bridge-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(194,103,169,.22);border-radius:12px;background:rgba(255,255,255,.8);color:#bd70a8;font:19px/1 var(--serif);box-shadow:0 5px 14px rgba(83,45,76,.05)}
+.bridge-point b,.bridge-point small{display:block}
+.bridge-point b{color:#29232b;font:700 11px/1.4 var(--body)}
+.bridge-point small{margin-top:2px;color:#8b838b;font:400 10px/1.4 var(--body)}
+.bridge-link{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;color:#fff!important;background:#171318;border:1px solid #171318;border-radius:999px;padding:13px 17px;font:800 8px/1 var(--body);letter-spacing:.12em;text-decoration:none!important;transition:transform .3s,background .3s,box-shadow .3s}
+.bridge-link span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ff90e8;color:#241522;font-size:15px;transition:transform .3s}
+.bridge-link:hover{transform:translateY(-3px);background:#342334;box-shadow:0 12px 24px rgba(38,20,37,.15)}
+.bridge-link:hover span{transform:rotate(-45deg)}
+@media(max-width:900px){
+ .editorial-bridge-inner{grid-template-columns:1fr 1fr;gap:24px}
+ .bridge-link{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:600px){
+ .marquee{margin-top:8px!important}
+ .editorial-bridge{padding:29px 21px!important;margin-bottom:20px!important}
+ .editorial-bridge-inner{grid-template-columns:1fr;gap:22px}
+ .bridge-intro h2{font-size:30px}
+ .bridge-points{grid-template-columns:1fr 1fr;gap:14px 10px}
+ .bridge-point{align-items:flex-start;gap:8px}
+ .bridge-icon{flex-basis:29px;width:29px;height:29px;border-radius:10px;font-size:16px}
+ .bridge-point b{font-size:10px}
+ .bridge-point small{font-size:9px}
+ .bridge-link{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){.bridge-link,.bridge-link span{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -705,6 +762,21 @@ html,body{
 </section>
 </div>
 <div class="marquee"><div class="wrap marquee-track"><span>Plan with intention <i>✳</i></span><span>Learn something new <i>✳</i></span><span>Create a little joy <i>✳</i></span><span>Make everyday count <i>✳</i></span></div></div>
+<section class="editorial-bridge" aria-label="The Digital Treasures approach">
+ <div class="editorial-bridge-inner">
+  <div class="bridge-intro">
+   <span class="bridge-kicker">A THOUGHTFUL LITTLE CORNER OF THE INTERNET</span>
+   <h2>Find your next <em>favorite thing.</em></h2>
+   <p>Useful pages, fresh ideas and small sparks of creativity — ready when you are.</p>
+  </div>
+  <div class="bridge-points">
+   <div class="bridge-point"><span class="bridge-icon">✳</span><span><b>Made to inspire</b><small>Ideas worth coming back to</small></span></div>
+   <div class="bridge-point"><span class="bridge-icon">↗</span><span><b>Ready in a moment</b><small>Instant digital access</small></span></div>
+   <div class="bridge-point"><span class="bridge-icon">♡</span><span><b>Picked with purpose</b><small>Little things for everyday life</small></span></div>
+  </div>
+  <a class="bridge-link" href="#collection">EXPLORE THE COLLECTION <span>↘</span></a>
+ </div>
+</section>
 <div class="wrap">
 <section class="collection" id="collection">
  <div class="section-head"><div><div class="section-kicker">The shop / Browse by curiosity</div><h2>Good things for your <em>next chapter.</em></h2></div><p>From a clearer money routine to creative learning for little minds, find a digital favorite that feels right for you.</p></div>
