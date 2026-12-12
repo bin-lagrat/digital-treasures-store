@@ -364,63 +364,98 @@ html,body{
 }
 
 
-/* Refined portrait mockup cards in the hero showcase */
-.reference-hero .hero-showcase{perspective:1500px!important}
+/* Circular hero product carousel — one featured card, hover promotes any card */
+.reference-hero .hero-showcase{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:clamp(430px,39vw,570px)!important;
+  min-height:0!important;
+  perspective:1400px!important;
+  isolation:isolate!important;
+}
 .reference-hero .hero-product{
+  position:absolute!important;
+  display:flex!important;
   box-sizing:border-box!important;
-  padding:13px!important;
+  flex:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:27%!important;
+  height:61%!important;
+  padding:12px!important;
   border:1px solid rgba(45,31,43,.10)!important;
-  border-radius:18px!important;
-  background:linear-gradient(155deg,#fff 0%,#fff 76%,#fff6fc 100%)!important;
-  box-shadow:0 15px 35px rgba(48,32,44,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  border-radius:22px!important;
+  background:linear-gradient(155deg,#fff 0%,#fff 78%,#fff4fb 100%)!important;
+  box-shadow:0 14px 34px rgba(48,32,44,.13),inset 0 1px 0 #fff!important;
   overflow:hidden!important;
-  transform-origin:center bottom!important;
-  transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s!important;
+  transform-origin:center center!important;
+  transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .35s!important;
 }
 .reference-hero .hero-product img{
-  border-radius:10px!important;
-  object-fit:contain!important;
+  width:100%!important;height:100%!important;
+  border-radius:13px!important;object-fit:contain!important;
   background:linear-gradient(145deg,#fbf8fa,#f0eaf0)!important;
   box-shadow:inset 0 0 0 1px rgba(30,20,30,.035)!important;
+  transform:none!important;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)!important;
 }
+/* The featured card sits forward; the other four form a balanced circular orbit. */
 .reference-hero .hero-product:first-child{
-  left:35%!important;top:12%!important;width:34%!important;height:78%!important;
-  padding:16px!important;border-radius:22px!important;z-index:9!important;
-  transform:rotate(1.5deg)!important;
-  box-shadow:0 25px 55px rgba(48,32,44,.19),0 5px 14px rgba(255,144,232,.12)!important;
+  left:36%!important;top:9%!important;width:31%!important;height:80%!important;
+  z-index:8!important;border-radius:25px!important;
+  border-color:rgba(211,111,187,.42)!important;
+  transform:rotate(0deg) scale(1.035)!important;
+  box-shadow:0 28px 60px rgba(48,32,44,.21),0 0 0 5px rgba(255,144,232,.09)!important;
 }
 .reference-hero .hero-product:nth-child(2){
-  left:5%!important;top:8%!important;width:30%!important;height:57%!important;
-  transform:rotate(-8deg)!important;z-index:4!important;
+  left:7%!important;top:4%!important;z-index:4!important;
+  transform:rotate(-10deg) scale(.91)!important;
 }
 .reference-hero .hero-product:nth-child(3){
-  left:1%!important;top:45%!important;width:30%!important;height:51%!important;
-  transform:rotate(-6deg)!important;z-index:5!important;
+  left:1%!important;top:39%!important;z-index:5!important;
+  transform:rotate(-7deg) scale(.91)!important;
 }
 .reference-hero .hero-product:nth-child(4){
-  right:3%!important;top:7%!important;width:29%!important;height:57%!important;
-  transform:rotate(7deg)!important;z-index:3!important;
+  right:7%!important;left:auto!important;top:4%!important;z-index:3!important;
+  transform:rotate(10deg) scale(.91)!important;
 }
 .reference-hero .hero-product:nth-child(5){
-  right:1%!important;top:46%!important;width:29%!important;height:50%!important;
-  transform:rotate(6deg)!important;z-index:6!important;
+  right:1%!important;left:auto!important;top:39%!important;z-index:6!important;
+  transform:rotate(7deg) scale(.91)!important;
 }
-.reference-hero .hero-product:hover,.reference-hero .hero-product:focus-visible{
-  transform:translateY(-15px) rotate(0deg) scale(1.055)!important;
-  border-color:rgba(211,111,187,.5)!important;
-  box-shadow:0 30px 60px rgba(48,32,44,.23),0 0 0 4px rgba(255,144,232,.12)!important;
+/* Hover or keyboard focus brings the selected product to the foreground. */
+.reference-hero .hero-product:hover,
+.reference-hero .hero-product:focus-visible{
+  z-index:20!important;
+  transform:translateY(-13px) scale(1.13)!important;
+  border-color:rgba(211,111,187,.75)!important;
+  box-shadow:0 32px 65px rgba(48,32,44,.27),0 0 0 5px rgba(255,144,232,.16)!important;
+  outline:none!important;
+}
+.reference-hero .hero-product:hover img,
+.reference-hero .hero-product:focus-visible img{transform:scale(1.035)!important}
+.reference-hero .hero-showcase:has(.hero-product:hover) .hero-product:first-child:not(:hover){
+  transform:rotate(0deg) scale(.91)!important;
+  box-shadow:0 14px 34px rgba(48,32,44,.13)!important;
+  border-color:rgba(45,31,43,.10)!important;
 }
 @media(max-width:700px){
-  .reference-hero .hero-product{padding:8px!important;border-radius:12px!important}
-  .reference-hero .hero-product img{border-radius:7px!important}
-  .reference-hero .hero-product:first-child{left:33%!important;top:17%!important;width:36%!important;height:75%!important;padding:10px!important;border-radius:15px!important}
-  .reference-hero .hero-product:nth-child(2){left:4%!important;top:6%!important;width:30%!important;height:55%!important}
-  .reference-hero .hero-product:nth-child(3){left:0!important;top:48%!important;width:30%!important;height:48%!important}
-  .reference-hero .hero-product:nth-child(4){right:3%!important;top:5%!important;width:29%!important;height:55%!important}
-  .reference-hero .hero-product:nth-child(5){right:0!important;top:48%!important;width:29%!important;height:48%!important}
+  .reference-hero .hero-showcase{height:clamp(330px,94vw,430px)!important}
+  .reference-hero .hero-product{padding:7px!important;border-radius:13px!important}
+  .reference-hero .hero-product img{border-radius:8px!important}
+  .reference-hero .hero-product:first-child{
+    left:34%!important;top:11%!important;width:33%!important;height:77%!important;
+    border-radius:16px!important;transform:scale(1.02)!important;
+  }
+  .reference-hero .hero-product:nth-child(2){left:5%!important;top:5%!important;transform:rotate(-9deg) scale(.88)!important}
+  .reference-hero .hero-product:nth-child(3){left:0!important;top:40%!important;transform:rotate(-6deg) scale(.88)!important}
+  .reference-hero .hero-product:nth-child(4){right:5%!important;left:auto!important;top:5%!important;transform:rotate(9deg) scale(.88)!important}
+  .reference-hero .hero-product:nth-child(5){right:0!important;left:auto!important;top:40%!important;transform:rotate(6deg) scale(.88)!important}
+  .reference-hero .hero-product:hover,.reference-hero .hero-product:focus-visible{transform:translateY(-7px) scale(1.09)!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .reference-hero .hero-product{transition:none!important}
+  .reference-hero .hero-product,.reference-hero .hero-product img{transition:none!important}
 }
 </style>
 </head>
