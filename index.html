@@ -896,5 +896,49 @@ html,body{
  if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-copy > *',{y:22,opacity:0,duration:.8,stagger:.09,ease:'power2.out',delay:.12});gsap.from('.hero-art',{y:30,opacity:0,duration:1,ease:'power2.out',delay:.18});gsap.utils.toArray('.card').forEach((card,i)=>gsap.from(card,{y:28,opacity:0,duration:.65,delay:(i%4)*.07,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 88%',once:true}}));gsap.from('.feature-inner',{y:30,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.feature-band',start:'top 82%',once:true}})}
 })();
 </script>
+<script>
+/* Independent, delegated category filtering — kept separate from the product modal/animation script. */
+(function(){
+  function initProductFilters(){
+    const filterBar=document.querySelector('.filters');
+    const grid=document.getElementById('productGrid');
+    if(!filterBar||!grid)return;
+    const buttons=Array.from(filterBar.querySelectorAll('button[data-filter]'));
+    const cards=Array.from(grid.querySelectorAll('.card[data-category]'));
+    function applyFilter(value,activeButton){
+      let visible=0;
+      cards.forEach(function(card){
+        const show=value==='all'||card.getAttribute('data-category')===value;
+        if(show){
+          card.style.removeProperty('display');
+          card.hidden=false;
+          visible++;
+        }else{
+          card.hidden=true;
+          card.style.setProperty('display','none','important');
+        }
+      });
+      buttons.forEach(function(button){
+        const active=button===activeButton;
+        button.classList.toggle('active',active);
+        button.setAttribute('aria-pressed',String(active));
+      });
+      const empty=document.getElementById('empty');
+      if(empty)empty.style.display=visible?'none':'block';
+      grid.setAttribute('aria-label',value==='all'?'All products':(activeButton?activeButton.textContent.trim()+' products':value+' products'));
+    }
+    filterBar.addEventListener('click',function(event){
+      const button=event.target.closest('button[data-filter]');
+      if(!button||!filterBar.contains(button))return;
+      event.preventDefault();
+      applyFilter(button.getAttribute('data-filter'),button);
+    },true);
+    const initial=buttons.find(button=>button.classList.contains('active'))||buttons[0];
+    if(initial)applyFilter(initial.getAttribute('data-filter'),initial);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProductFilters,{once:true});
+  else initProductFilters();
+})();
+</script>
 </body>
 </html>
