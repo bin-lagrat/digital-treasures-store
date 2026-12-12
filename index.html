@@ -524,6 +524,12 @@ html,body{
   .reference-hero .hero-product img{object-fit:cover!important}
 }
 
+
+/* Trust signals below the hero actions */
+.reference-hero .trust-row{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px;margin-top:25px;color:#69636a;font:500 12px/1.3 var(--body);letter-spacing:.01em}
+.reference-hero .trust-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.reference-hero .trust-item svg{width:17px;height:17px;fill:none;stroke:#b66aa5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:650px){.reference-hero .trust-row{gap:10px 14px;margin-top:18px;font-size:10px}.reference-hero .trust-item{gap:5px}.reference-hero .trust-item svg{width:15px;height:15px}}
 </style>
 </head>
 <body>
@@ -542,6 +548,11 @@ html,body{
   <div class="actions">
    <a class="btn" href="#collection">Explore the Collection <span aria-hidden="true">→</span></a>
    <a class="btn light story-btn" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener"><span class="instagram-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span>The World of Digital Reading</a>
+  </div>
+  <div class="trust-row" aria-label="Shopping reassurance">
+   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Secure checkout</span>
+   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg>Instant access</span>
+   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Digital downloads</span>
   </div>
  </div>
  <div class="hero-art">
