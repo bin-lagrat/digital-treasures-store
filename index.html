@@ -525,11 +525,13 @@ html,body{
 }
 
 
-/* Trust signals below the hero actions */
-.reference-hero .trust-row{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px;margin-top:25px;color:#69636a;font:500 12px/1.3 var(--body);letter-spacing:.01em}
-.reference-hero .trust-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.reference-hero .trust-item svg{width:17px;height:17px;fill:none;stroke:#b66aa5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media(max-width:650px){.reference-hero .trust-row{gap:10px 14px;margin-top:18px;font-size:10px}.reference-hero .trust-item{gap:5px}.reference-hero .trust-item svg{width:15px;height:15px}}
+/* Premium reassurance bar beneath the complete hero product showcase */
+.reference-hero .trust-row{grid-column:1/-1!important;justify-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:0!important;width:min(760px,100%)!important;box-sizing:border-box!important;margin:2px auto 0!important;padding:15px 24px!important;border:1px solid rgba(193,125,174,.23)!important;border-radius:18px!important;background:linear-gradient(105deg,rgba(255,255,255,.94),rgba(255,246,252,.96),rgba(255,255,255,.94))!important;box-shadow:0 10px 28px rgba(69,45,62,.055),inset 0 1px 0 #fff!important;color:#514851!important;font:600 11px/1.3 var(--body)!important;letter-spacing:.025em!important}
+.reference-hero .trust-item{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;white-space:nowrap!important;padding:2px 21px!important}
+.reference-hero .trust-item+.trust-item{border-left:1px solid rgba(193,125,174,.25)!important}
+.reference-hero .trust-item svg{width:18px!important;height:18px!important;flex:none!important;fill:none!important;stroke:#bd70a8!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:700px){.reference-hero .trust-row{width:min(440px,100%)!important;padding:12px 8px!important;border-radius:15px!important;margin-top:0!important}.reference-hero .trust-item{gap:5px!important;padding:3px 9px!important;font-size:9px!important}.reference-hero .trust-item svg{width:15px!important;height:15px!important}}
+@media(max-width:390px){.reference-hero .trust-row{gap:7px!important}.reference-hero .trust-item{padding:3px 6px!important;font-size:8px!important}.reference-hero .trust-item+.trust-item{border-left:0!important}}
 </style>
 </head>
 <body>
@@ -549,11 +551,7 @@ html,body{
    <a class="btn" href="#collection">Explore the Collection <span aria-hidden="true">→</span></a>
    <a class="btn light story-btn" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener"><span class="instagram-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span>The World of Digital Reading</a>
   </div>
-  <div class="trust-row" aria-label="Shopping reassurance">
-   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Secure checkout</span>
-   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg>Instant access</span>
-   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Digital downloads</span>
-  </div>
+
  </div>
  <div class="hero-art">
   <div class="hero-showcase" aria-label="Featured digital planners">
@@ -564,6 +562,11 @@ html,body{
    <button class="hero-product" type="button" data-product="coding" aria-label="View Coding For Kids"><img src="https://public-files.gumroad.com/vatunqr7bv7id1f4azo3066gd5vc" alt="Coding For Kids"></button>
   </div>
  </div>
+  <div class="trust-row" aria-label="Shopping reassurance">
+   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Secure checkout</span>
+   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg>Instant access</span>
+   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Digital downloads</span>
+  </div>
 </section>
 </div>
 <div class="marquee"><div class="wrap marquee-track"><span>Plan with intention <i>✳</i></span><span>Learn something new <i>✳</i></span><span>Create a little joy <i>✳</i></span><span>Make everyday count <i>✳</i></span></div></div>
