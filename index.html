@@ -374,7 +374,7 @@ html,body{
 #productGrid .discover{display:inline-flex;align-items:center;gap:5px;color:#777078;font-size:8px;transition:color .25s,transform .25s}
 #productGrid .discover span{color:#b94b9e;font-size:15px}
 #productGrid .card:hover .discover{color:#a63c8c;transform:translateX(3px)}
-#productGrid .card[hidden]{display:none}
+#productGrid .card[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 @media(max-width:1050px){#productGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}}
 @media(max-width:700px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}#productGrid .cover{margin:7px 7px 0;padding:12px}#productGrid .card-details{padding:13px 11px 0}#productGrid .card h3{font-size:14px;min-height:54px}#productGrid .quick-view{opacity:1;transform:translate(-50%,0);bottom:10px;padding:9px 12px;font-size:7px}#productGrid .card{border-radius:13px;padding-bottom:13px}}
 @media(prefers-reduced-motion:reduce){#productGrid .card,#productGrid .cover img,#productGrid .quick-view,#productGrid .card:before{transition:none!important}#productGrid .card:hover{transform:none}}
