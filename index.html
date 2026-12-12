@@ -158,11 +158,8 @@ header{height:86px;display:flex;align-items:center;justify-content:space-between
 
 
 
-/* Unified page scale: keep the existing design, reduce the overall visual magnification */
+/* Full-width layout: let the store fill the browser viewport */
 @media (min-width:701px){
-  body{zoom:.90}
-}
-@media (max-width:700px){
   body{zoom:1}
 }
 
@@ -181,6 +178,40 @@ html,body{
   .site-header{
     max-width:calc(100vw - 28px)!important;
   }
+}
+
+
+
+/* Edge-to-edge page layout */
+html,body{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  overflow-x:clip!important;
+}
+.wrap{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.site-header{
+  width:100%!important;
+  max-width:none!important;
+  left:auto!important;
+  transform:none!important;
+}
+.reference-hero{
+  padding-left:clamp(22px,4vw,64px)!important;
+  padding-right:clamp(22px,4vw,64px)!important;
+}
+.collection{
+  padding-left:clamp(22px,4vw,64px)!important;
+  padding-right:clamp(22px,4vw,64px)!important;
+}
+.feature-inner,.footer-shell>.wrap{
+  padding-left:clamp(22px,4vw,64px)!important;
+  padding-right:clamp(22px,4vw,64px)!important;
 }
 
 </style>
