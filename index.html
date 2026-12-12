@@ -109,6 +109,63 @@ header{height:86px;display:flex;align-items:center;justify-content:space-between
 .reference-hero .hero-product:hover,.reference-hero .hero-product:focus-visible{z-index:12!important;transform:translateY(-9px) rotate(0deg) scale(1.045)!important;filter:drop-shadow(0 25px 22px rgba(65,57,60,.22))!important;outline:none!important}
 @media(max-width:1050px){.site-header{grid-template-columns:auto 1fr auto!important;gap:14px!important}.site-header .brand{font-size:27px!important}.site-header .brand-logo{width:68px!important;height:68px!important;flex-basis:68px!important}.site-header .main-nav{gap:13px!important;font-size:14px!important}.header-tools{gap:10px!important}.header-icon,.header-icon svg{width:34px!important;height:34px!important}.reference-hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;min-height:680px!important;padding-inline:3vw!important}.reference-hero .hero-art{min-height:540px!important}.reference-hero .actions{gap:12px!important}.reference-hero .actions .btn{min-height:65px!important;padding:9px 12px 9px 16px!important;gap:10px!important}.reference-hero .actions .btn.light{min-height:65px!important;padding:9px 15px!important}}
 @media(max-width:700px){.site-header{width:100vw!important;height:76px!important;padding:0 13px!important;grid-template-columns:minmax(0,1fr) auto!important}.site-header .brand{font-size:21px!important}.site-header .brand-logo{width:54px!important;height:54px!important;flex-basis:54px!important}.site-header .main-nav{display:none!important}.reference-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;min-height:0!important;padding:48px 20px 40px!important}.reference-hero .hero-copy{width:100%!important;text-align:left!important}.reference-hero h1{font-size:clamp(49px,12vw,72px)!important;margin-bottom:18px!important}.reference-hero h1 em{font-size:clamp(76px,18vw,106px)!important}.reference-hero .hero-description{font-size:17px!important;max-width:390px!important}.reference-hero .actions{justify-content:flex-start!important;flex-wrap:wrap!important;margin-top:27px!important;gap:10px!important}.reference-hero .actions .btn,.reference-hero .actions .btn.light{min-height:54px!important;padding:7px 10px 7px 14px!important;border-radius:16px!important;font-size:12px!important;gap:9px!important}.reference-hero .actions .btn span{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:19px!important}.instagram-mark,.instagram-mark svg{width:27px!important;height:27px!important}.reference-hero .hero-art{width:100%!important;min-height:350px!important;height:350px!important}.reference-hero .hero-product:first-child{left:31%!important;top:21%!important;width:43%!important;height:72%!important}.reference-hero .hero-product:nth-child(2){left:5%!important;top:5%!important;width:43%!important;height:56%!important}.reference-hero .hero-product:nth-child(3){left:-2%!important;top:45%!important;width:46%!important;height:52%!important}.reference-hero .hero-product:nth-child(4){right:-2%!important;top:5%!important;width:41%!important;height:54%!important}.reference-hero .hero-product:nth-child(5){right:0!important;top:47%!important;width:40%!important;height:48%!important}}
+
+/* Faithful cinematic digital-library reference direction */
+body{background:#080808!important;color:#f7f2ec!important}
+.wrap{width:min(1400px,calc(100% - 80px))}
+.site-header{width:100%!important;height:104px!important;padding:0 28px!important;background:#080808!important;border-bottom:1px solid rgba(255,255,255,.12)!important;grid-template-columns:1fr auto 1fr!important}
+.site-header .brand-copy,.site-header .main-nav a,.header-icon{color:#f7f2ec!important}
+.site-header .brand-copy span{color:#d8b77a!important}
+.site-header .brand-logo{border-color:#d8b77a!important;box-shadow:0 0 0 3px rgba(216,183,122,.12)!important}
+.site-header .main-nav{font-size:11px!important;letter-spacing:.14em!important;text-transform:uppercase!important;gap:clamp(16px,2vw,32px)!important}
+.header-icon:hover,.site-header .main-nav a:hover{color:#d8b77a!important}
+.reference-hero{width:100vw!important;max-width:none!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;min-height:690px!important;padding:86px max(5vw,40px) 100px!important;grid-template-columns:.9fr 1.1fr!important;gap:45px!important;background:radial-gradient(ellipse at 76% 48%,#24201b 0%,#11100f 35%,#080808 72%)!important;color:#f7f2ec!important;overflow:hidden!important}
+.reference-hero:before{content:"";position:absolute;inset:22px;border:1px solid rgba(216,183,122,.15);pointer-events:none}
+.reference-hero .hero-copy{max-width:590px!important}
+.reference-hero .hero-copy:before{content:"DIGITAL TREASURES  /  BOOKS & DIGITAL LIBRARY";display:block;color:#d8b77a;font:700 10px var(--sans);letter-spacing:.25em;margin-bottom:26px}
+.reference-hero h1{font:500 clamp(54px,6.2vw,88px)/.98 var(--serif)!important;letter-spacing:-.055em!important;color:#f7f2ec!important;margin:0 0 23px!important;max-width:600px!important}
+.reference-hero h1 .peace-line{display:block}
+.reference-hero h1 em{font:italic 500 1em var(--serif)!important;color:#d8b77a!important}
+.reference-hero h1 i{font-style:normal;color:#d8b77a}
+.reference-hero .hero-description{max-width:450px!important;color:rgba(247,242,236,.72)!important;font:400 15px/1.9 var(--sans)!important;letter-spacing:.01em!important}
+.reference-hero .hero-note{display:none!important}
+.reference-hero .actions{margin-top:34px!important;gap:13px!important}
+.reference-hero .actions .btn{min-height:54px!important;padding:8px 10px 8px 22px!important;border-radius:0!important;background:#d8b77a!important;border:1px solid #d8b77a!important;color:#100f0d!important;font:700 10px var(--sans)!important;letter-spacing:.14em!important}
+.reference-hero .actions .btn span{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;background:#111!important;color:#d8b77a!important}
+.reference-hero .actions .btn.light{background:transparent!important;border-color:rgba(247,242,236,.38)!important;color:#f7f2ec!important}
+.reference-hero .actions .btn.light:hover{background:#f7f2ec!important;color:#111!important}
+.reference-hero .hero-art{position:relative!important;min-height:510px!important;height:510px!important;padding:0!important;background:transparent!important;overflow:visible!important}
+.reference-hero .hero-art:before{inset:0!important;border:0!important}
+.reference-hero .hero-art:after{width:400px!important;height:400px!important;border-color:rgba(216,183,122,.16)!important;box-shadow:0 0 0 55px rgba(216,183,122,.035),0 0 0 110px rgba(216,183,122,.02)!important}
+.reference-hero .hero-showcase{position:absolute!important;inset:0!important;display:block!important;min-height:0!important;height:100%!important}
+.reference-hero .hero-product{position:absolute!important;display:block!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;box-shadow:0 25px 55px rgba(0,0,0,.55)!important;transition:transform .45s ease,filter .45s ease!important}
+.reference-hero .hero-product img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(12px 20px 16px rgba(0,0,0,.48))!important;transform:none!important}
+.reference-hero .hero-product:first-child{left:31%!important;top:13%!important;width:36%!important;height:75%!important;z-index:7!important;transform:rotate(-2deg)!important}
+.reference-hero .hero-product:nth-child(2){left:4%!important;top:20%!important;width:31%!important;height:64%!important;z-index:5!important;transform:rotate(-12deg)!important}
+.reference-hero .hero-product:nth-child(3){right:3%!important;top:16%!important;width:31%!important;height:67%!important;z-index:6!important;transform:rotate(10deg)!important}
+.reference-hero .hero-product:nth-child(4){left:16%!important;top:1%!important;width:25%!important;height:49%!important;z-index:3!important;transform:rotate(-8deg)!important}
+.reference-hero .hero-product:nth-child(5){right:14%!important;top:0!important;width:25%!important;height:49%!important;z-index:4!important;transform:rotate(8deg)!important}
+.reference-hero .hero-product:hover,.reference-hero .hero-product:focus-visible{z-index:20!important;transform:translateY(-18px) rotate(0) scale(1.09)!important;filter:brightness(1.08)!important;background:transparent!important;outline:none!important}
+.reference-hero .hero-product img{transition:filter .35s ease!important}
+.marquee{background:#111!important;border-color:rgba(255,255,255,.12)!important}
+.marquee-track{color:rgba(247,242,236,.62)!important}
+.marquee i{color:#d8b77a!important}
+.collection{color:#111!important}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 32px)}
+ .site-header{height:80px!important;padding:0 12px!important;width:100vw!important}
+ .site-header .brand{font-size:20px!important}
+ .site-header .brand-logo{width:52px!important;height:52px!important;flex-basis:52px!important}
+ .reference-hero{padding:56px 22px 55px!important;gap:10px!important}
+ .reference-hero h1{font-size:clamp(48px,12vw,68px)!important}
+ .reference-hero .hero-art{height:370px!important;min-height:370px!important}
+ .reference-hero .hero-product:first-child{left:31%!important;top:16%!important;width:39%!important;height:72%!important}
+ .reference-hero .hero-product:nth-child(2){left:0!important;top:23%!important;width:34%!important;height:61%!important}
+ .reference-hero .hero-product:nth-child(3){right:0!important;top:20%!important;width:34%!important;height:63%!important}
+ .reference-hero .hero-product:nth-child(4){left:14%!important;top:0!important;width:25%!important;height:45%!important}
+ .reference-hero .hero-product:nth-child(5){right:14%!important;top:0!important;width:25%!important;height:45%!important}
+}
+
 </style>
 </head>
 <body>
@@ -122,11 +179,11 @@ header{height:86px;display:flex;align-items:center;justify-content:space-between
 <main>
 <section class="hero reference-hero">
  <div class="hero-copy">
-  <h1>Your Money, Your <span class="peace-line"><em>Peace</em><i>.</i></span></h1>
-  <p class="hero-description">A simple printable planner to plan, track and save in 10 minutes a day.</p>
+  <h1>Stories Worth<br><em>Reading.</em><br>Ideas Worth Keeping.</h1>
+  <p class="hero-description">Discover extraordinary digital books, creative guides, and inspiring resources — thoughtfully gathered for curious minds.</p>
   <div class="actions">
-   <a class="btn" href="#collection">Explore Collections <span aria-hidden="true">→</span></a>
-   <a class="btn light story-btn" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener"><span class="instagram-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span>See Our Story</a>
+   <a class="btn" href="#collection">Explore the Collection <span aria-hidden="true">→</span></a>
+   <a class="btn light story-btn" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener"><span class="instagram-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span>The World of Digital Reading</a>
   </div>
  </div>
  <div class="hero-art">
