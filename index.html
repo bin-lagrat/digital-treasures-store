@@ -785,8 +785,26 @@ html,body{
  function closeProduct(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(previous)previous.focus()}
  document.querySelectorAll('[data-product]').forEach(el=>el.addEventListener('click',()=>openProduct(el.dataset.product)));
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeProduct));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeProduct()});
- const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
- filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));let count=0;cards.forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.hidden=!show;if(show)count++});empty.style.display=count?'none':'block'}));
+ const filters=[...document.querySelectorAll('.filters .filter')];
+ const productGrid=document.getElementById('productGrid');
+ const cards=productGrid?[...productGrid.querySelectorAll('.card[data-category]')]:[];
+ const empty=document.getElementById('empty');
+ filters.forEach(btn=>btn.addEventListener('click',()=>{
+   const selected=btn.dataset.filter;
+   filters.forEach(item=>{
+     const active=item===btn;
+     item.classList.toggle('active',active);
+     item.setAttribute('aria-pressed',String(active));
+   });
+   let count=0;
+   cards.forEach(card=>{
+     const show=selected==='all'||card.dataset.category===selected;
+     card.hidden=!show;
+     if(show)count++;
+   });
+   if(empty)empty.style.display=count?'none':'block';
+   if(productGrid)productGrid.setAttribute('aria-label',selected==='all'?'All products':btn.textContent.trim()+' products');
+ }));
 
  // Subtle pointer-driven 3D tilt for product cards
  const productCards=[...document.querySelectorAll('#productGrid .card')];
