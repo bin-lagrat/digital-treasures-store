@@ -292,6 +292,76 @@ html,body{
 @media(max-width:700px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}#productGrid .cover{margin:7px 7px 0;padding:12px}#productGrid .card-details{padding:13px 11px 0}#productGrid .card h3{font-size:14px;min-height:54px}#productGrid .quick-view{opacity:1;transform:translate(-50%,0);bottom:10px;padding:9px 12px;font-size:7px}#productGrid .card{border-radius:13px;padding-bottom:13px}}
 @media(prefers-reduced-motion:reduce){#productGrid .card,#productGrid .cover img,#productGrid .quick-view,#productGrid .card:before{transition:none!important}#productGrid .card:hover{transform:none}}
 
+
+
+/* Elegant portrait product cards */
+#productGrid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:38px 26px!important;
+  align-items:stretch;
+}
+#productGrid .card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:100%!important;
+  padding:0 0 19px!important;
+  border-radius:22px!important;
+  background:linear-gradient(180deg,#fff 0%,#fff 72%,#fff8fd 100%)!important;
+}
+#productGrid .cover{
+  aspect-ratio: .76!important;
+  margin:11px 11px 0!important;
+  padding:clamp(17px,2vw,27px)!important;
+  border-radius:15px!important;
+}
+#productGrid .cover img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+#productGrid .card-details{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  padding:19px 19px 0!important;
+}
+#productGrid .category{
+  min-height:13px;
+  font-size:8px!important;
+  letter-spacing:.12em!important;
+}
+#productGrid .card h3{
+  min-height:66px!important;
+  margin:12px 0 17px!important;
+  font-size:clamp(16px,1.2vw,19px)!important;
+  line-height:1.35!important;
+}
+#productGrid .card-bottom{
+  margin-top:auto!important;
+  padding-top:14px!important;
+}
+#productGrid .price{font-size:13px!important}
+#productGrid .discover{font-size:9px!important}
+#productGrid .quick-view{bottom:18px!important}
+@media(max-width:1050px){
+  #productGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 18px!important}
+  #productGrid .cover{aspect-ratio:.78!important}
+}
+@media(max-width:700px){
+  #productGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 13px!important}
+  #productGrid .card{border-radius:17px!important;padding-bottom:14px!important}
+  #productGrid .cover{aspect-ratio:.72!important;margin:8px 8px 0!important;padding:12px!important;border-radius:12px!important}
+  #productGrid .card-details{padding:14px 12px 0!important}
+  #productGrid .category{font-size:7px!important;letter-spacing:.08em!important}
+  #productGrid .card h3{font-size:14px!important;min-height:58px!important;margin:9px 0 13px!important}
+  #productGrid .card-bottom{padding-top:10px!important}
+  #productGrid .price{font-size:11px!important}
+  #productGrid .discover{font-size:7px!important;letter-spacing:.08em!important}
+  #productGrid .quick-view{bottom:12px!important;padding:9px 12px!important;font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #productGrid .card,#productGrid .cover img{transition:none!important}
+}
 </style>
 </head>
 <body>
