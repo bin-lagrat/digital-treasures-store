@@ -362,6 +362,66 @@ html,body{
 @media(prefers-reduced-motion:reduce){
   #productGrid .card,#productGrid .cover img{transition:none!important}
 }
+
+
+/* Refined portrait mockup cards in the hero showcase */
+.reference-hero .hero-showcase{perspective:1500px!important}
+.reference-hero .hero-product{
+  box-sizing:border-box!important;
+  padding:13px!important;
+  border:1px solid rgba(45,31,43,.10)!important;
+  border-radius:18px!important;
+  background:linear-gradient(155deg,#fff 0%,#fff 76%,#fff6fc 100%)!important;
+  box-shadow:0 15px 35px rgba(48,32,44,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  overflow:hidden!important;
+  transform-origin:center bottom!important;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s!important;
+}
+.reference-hero .hero-product img{
+  border-radius:10px!important;
+  object-fit:contain!important;
+  background:linear-gradient(145deg,#fbf8fa,#f0eaf0)!important;
+  box-shadow:inset 0 0 0 1px rgba(30,20,30,.035)!important;
+}
+.reference-hero .hero-product:first-child{
+  left:35%!important;top:12%!important;width:34%!important;height:78%!important;
+  padding:16px!important;border-radius:22px!important;z-index:9!important;
+  transform:rotate(1.5deg)!important;
+  box-shadow:0 25px 55px rgba(48,32,44,.19),0 5px 14px rgba(255,144,232,.12)!important;
+}
+.reference-hero .hero-product:nth-child(2){
+  left:5%!important;top:8%!important;width:30%!important;height:57%!important;
+  transform:rotate(-8deg)!important;z-index:4!important;
+}
+.reference-hero .hero-product:nth-child(3){
+  left:1%!important;top:45%!important;width:30%!important;height:51%!important;
+  transform:rotate(-6deg)!important;z-index:5!important;
+}
+.reference-hero .hero-product:nth-child(4){
+  right:3%!important;top:7%!important;width:29%!important;height:57%!important;
+  transform:rotate(7deg)!important;z-index:3!important;
+}
+.reference-hero .hero-product:nth-child(5){
+  right:1%!important;top:46%!important;width:29%!important;height:50%!important;
+  transform:rotate(6deg)!important;z-index:6!important;
+}
+.reference-hero .hero-product:hover,.reference-hero .hero-product:focus-visible{
+  transform:translateY(-15px) rotate(0deg) scale(1.055)!important;
+  border-color:rgba(211,111,187,.5)!important;
+  box-shadow:0 30px 60px rgba(48,32,44,.23),0 0 0 4px rgba(255,144,232,.12)!important;
+}
+@media(max-width:700px){
+  .reference-hero .hero-product{padding:8px!important;border-radius:12px!important}
+  .reference-hero .hero-product img{border-radius:7px!important}
+  .reference-hero .hero-product:first-child{left:33%!important;top:17%!important;width:36%!important;height:75%!important;padding:10px!important;border-radius:15px!important}
+  .reference-hero .hero-product:nth-child(2){left:4%!important;top:6%!important;width:30%!important;height:55%!important}
+  .reference-hero .hero-product:nth-child(3){left:0!important;top:48%!important;width:30%!important;height:48%!important}
+  .reference-hero .hero-product:nth-child(4){right:3%!important;top:5%!important;width:29%!important;height:55%!important}
+  .reference-hero .hero-product:nth-child(5){right:0!important;top:48%!important;width:29%!important;height:48%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .reference-hero .hero-product{transition:none!important}
+}
 </style>
 </head>
 <body>
