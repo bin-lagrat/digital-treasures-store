@@ -880,7 +880,7 @@ html,body{
 
 /* Why shop with us — Digital Treasures */
 .why-section{position:relative;overflow:hidden;padding:clamp(62px,7.5vw,94px) 0;background:#f4f4f0;border-top:1px solid rgba(35,24,32,.07)}
-.why-inner{position:relative}
+.why-inner{position:relative;width:min(1120px,calc(100% - 72px));margin-inline:auto}
 .why-heading{text-align:center;max-width:650px;margin:0 auto 38px}
 .why-kicker{display:inline-flex;align-items:center;gap:9px;color:#a45b91;font:700 8px/1 var(--body);letter-spacing:.22em;text-transform:uppercase}
 .why-kicker:before,.why-kicker:after{content:"";width:22px;height:1px;background:#d77cba}
@@ -888,7 +888,7 @@ html,body{
 .why-heading h2 em{color:#bd70a5;font-family:var(--serif);font-weight:500}
 .why-heading p{max-width:470px;margin:0 auto;color:#777078;font:400 12px/1.85 var(--body)}
 .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.why-card{position:relative;min-height:218px;padding:27px 25px 24px;border:1px solid #e9e1e6;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbf7f9 100%);box-shadow:0 8px 24px rgba(38,24,34,.035);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.why-card{position:relative;min-height:204px;padding:24px 22px 22px;border:1px solid #e9e1e6;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbf7f9 100%);box-shadow:0 8px 24px rgba(38,24,34,.035);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
 .why-card:hover{transform:translateY(-6px);border-color:#e8c6dd;box-shadow:0 18px 36px rgba(72,37,61,.09)}
 .why-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:23px;border:1px solid #efd9e8;border-radius:13px;background:#fff0fa;color:#a85f93}
 .why-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -896,7 +896,7 @@ html,body{
 .why-card p{max-width:290px;margin:0;color:#777078;font:400 11px/1.85 var(--body)}
 .why-foot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;color:#8b7d87;font:700 8px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
 .why-foot:before,.why-foot:after{content:"";width:35px;height:1px;background:#e2cbdc}
-@media(max-width:760px){.why-section{padding:54px 19px 60px}.why-heading{margin-bottom:27px}.why-heading h2{font-size:37px}.why-heading p{font-size:11px}.why-grid{grid-template-columns:1fr;gap:11px}.why-card{min-height:0;padding:20px 19px;display:grid;grid-template-columns:43px 1fr;column-gap:15px;align-items:start}.why-icon{grid-row:span 2;margin:0}.why-card h3{align-self:end;font-size:16px}.why-card p{font-size:10px}.why-foot{margin-top:23px}}
+@media(max-width:760px){.why-section{padding:54px 19px 60px}.why-inner{width:100%}.why-heading{margin-bottom:27px}.why-heading h2{font-size:37px}.why-heading p{font-size:11px}.why-grid{grid-template-columns:1fr;gap:11px}.why-card{min-height:0;padding:20px 19px;display:grid;grid-template-columns:43px 1fr;column-gap:15px;align-items:start}.why-icon{grid-row:span 2;margin:0}.why-card h3{align-self:end;font-size:16px}.why-card p{font-size:10px}.why-foot{margin-top:23px}}
 @media(prefers-reduced-motion:reduce){.why-card{transition:none!important}.why-card:hover{transform:none}}
 
 /* Frequently asked questions — Digital Treasures */
