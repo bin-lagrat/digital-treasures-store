@@ -877,6 +877,32 @@ html,body{
 .dialog-image-caption{transition:color .2s}
 @media(max-width:700px){.dialog-thumbnails{gap:6px;margin-top:8px}.dialog-thumb{flex-basis:46px;width:46px;height:56px}.dialog-image-caption{margin-top:6px}}
 
+
+/* Frequently asked questions — Digital Treasures */
+.faq-section{position:relative;overflow:hidden;padding:clamp(66px,8vw,104px) 0;background:radial-gradient(ellipse at 8% 16%,rgba(255,144,232,.12),transparent 30%),linear-gradient(180deg,#fbf7f9 0%,#f7f3ef 100%);border-top:1px solid rgba(35,24,32,.07)}
+.faq-inner{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);gap:clamp(34px,7vw,96px);align-items:start}
+.faq-intro{position:sticky;top:34px}
+.faq-kicker{display:inline-flex;align-items:center;gap:9px;color:#a45b91;font:700 8px/1 var(--body);letter-spacing:.22em;text-transform:uppercase}
+.faq-kicker:before{content:"";width:24px;height:1px;background:#d77cba}
+.faq-intro h2{margin:18px 0 15px;color:#171318;font:600 clamp(38px,4.3vw,57px)/1.02 var(--display);letter-spacing:-.065em}
+.faq-intro h2 em{color:#bd70a5;font-family:var(--serif);font-weight:500}
+.faq-intro p{max-width:330px;margin:0;color:#777078;font:400 12px/1.9 var(--body)}
+.faq-note{display:flex;align-items:center;gap:10px;margin-top:27px;padding-top:17px;border-top:1px solid rgba(35,24,32,.12);color:#827780;font:600 8px/1.6 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.faq-note span{display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(189,112,165,.3);border-radius:50%;color:#b968a0;font-size:15px}
+.faq-list{border-top:1px solid #e6dce4}
+.faq-item{border-bottom:1px solid #e6dce4}
+.faq-item summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:21px 3px;color:#211b20;cursor:pointer;list-style:none;font:600 14px/1.45 var(--display);letter-spacing:-.025em;transition:color .2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";flex:0 0 27px;display:grid;place-items:center;width:27px;height:27px;border:1px solid #e4d5e1;border-radius:50%;background:#fff;color:#b968a0;font:400 17px/1 var(--body);transition:transform .25s,background .25s,color .25s,border-color .25s}
+.faq-item[open] summary{color:#a45b91}
+.faq-item[open] summary:after{content:"−";transform:rotate(180deg);background:#171318;color:#ffb2ec;border-color:#171318}
+.faq-item summary:hover{color:#a45b91}
+.faq-answer{max-width:620px;padding:0 42px 21px 3px;color:#777078;font:400 11px/1.9 var(--body);animation:faqReveal .25s ease both}
+.faq-answer a{color:#a45b91;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@keyframes faqReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.faq-section{padding:54px 19px 62px}.faq-inner{grid-template-columns:1fr;gap:27px}.faq-intro{position:static}.faq-intro h2{font-size:39px;margin:14px 0 11px}.faq-intro p{font-size:11px}.faq-note{margin-top:18px;padding-top:13px}.faq-item summary{padding:17px 1px;font-size:13px}.faq-answer{padding:0 35px 18px 1px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.faq-item summary:after,.faq-answer{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1000,6 +1026,43 @@ html,body{
 </section>
 </div>
 <section class="feature-band" id="about"><div class="wrap feature-inner"><div class="feature-stamp"><span>Thoughtful</span><span>by design</span><i>✳</i><small>THE DIGITAL EDIT · EST. 2026</small></div><div class="feature-copy"><div class="feature-kicker">A small philosophy</div><h2>Digital things.<br><em>Real-life value.</em></h2><p>We believe the best digital products do more than fill a screen. They help you make a plan, spark a new idea, learn through play or take one small step toward a goal. That is the spirit behind every find at Digital Treasures.</p><a class="btn" href="https://dtproducts.gumroad.com/" target="_blank" rel="noopener">Visit the full Gumroad shop ↗</a></div></div></section>
+
+<section class="faq-section" id="faqs" aria-labelledby="faqTitle">
+ <div class="wrap faq-inner">
+  <div class="faq-intro">
+   <span class="faq-kicker">A FEW HELPFUL DETAILS</span>
+   <h2 id="faqTitle">Good to know.<br><em>Before you go.</em></h2>
+   <p>Shopping for digital things should feel simple. Here are a few quick answers to help you choose with confidence.</p>
+   <div class="faq-note"><span>✳</span> A little clarity goes a long way.</div>
+  </div>
+  <div class="faq-list">
+   <details class="faq-item">
+    <summary>How do I receive my purchase?</summary>
+    <div class="faq-answer">After checkout is completed on Gumroad, you’ll receive access to your digital product and a purchase email with the relevant download details. Keep that email so you can return to your files when you need them.</div>
+   </details>
+   <details class="faq-item">
+    <summary>Are these physical products?</summary>
+    <div class="faq-answer">No. Digital Treasures offers digital products such as planners, printable resources, ebooks, artwork and templates. Nothing physical is shipped to your address.</div>
+   </details>
+   <details class="faq-item">
+    <summary>Can I use the files on my phone or tablet?</summary>
+    <div class="faq-answer">Many PDF and digital files can be opened on phones, tablets and computers. Compatibility depends on the product and its file format, so check the product description before purchasing.</div>
+   </details>
+   <details class="faq-item">
+    <summary>Can I print the planners, books or artwork?</summary>
+    <div class="faq-answer">Some products are designed for printing, while others are intended for digital use. Please check the individual product page for its format, page size and intended use before ordering.</div>
+   </details>
+   <details class="faq-item">
+    <summary>What payment methods can I use?</summary>
+    <div class="faq-answer">Checkout is handled securely by Gumroad. The payment methods available to you are shown during checkout and may vary by location.</div>
+   </details>
+   <details class="faq-item">
+    <summary>Where can I find what’s included in a product?</summary>
+    <div class="faq-answer">Open a product’s Quick view or visit its Gumroad page to read the description and review the included features and file details. If something is unclear, please contact us before purchasing.</div>
+   </details>
+  </div>
+ </div>
+</section>
 <section class="footer-shell"><div class="wrap"><footer><div class="footer-main"><div><a class="footer-brand" href="https://bin-lagrat.github.io/digital-treasures-store/" aria-label="Digital Treasures home"><img class="footer-logo" src="https://unavatar.io/gumroad/dtproducts" alt="Digital Treasures Gumroad profile logo"><span class="footer-brand-copy"><span>Digital Treasures</span><small>Tools · Art · Resources</small></span></a><p class="footer-intro">A little place for big ideas. Discover digital planners, creative resources, learning adventures and useful guides — all gathered to make everyday life more inspired.</p><a class="footer-shop-link" href="https://dtproducts.gumroad.com/" target="_blank" rel="noopener">Visit our Gumroad shop <span>↗</span></a></div><div><h3 class="footer-heading">Discover</h3><div class="footer-links"><a href="#collection">All products ↗</a><a href="#collection">Planners & trackers</a><a href="#collection">Books & learning</a><a href="#about">Our philosophy</a></div></div><div><h3 class="footer-heading">Our store</h3><div class="footer-links"><a href="https://dtproducts.gumroad.com/" target="_blank" rel="noopener">Gumroad storefront ↗</a><a href="https://dtproducts.gumroad.com/" target="_blank" rel="noopener">Instant digital downloads</a></div></div><div><h3 class="footer-heading">Let’s connect</h3><a class="footer-social" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener noreferrer" aria-label="Follow Digital Treasures on Instagram"><span class="instagram-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></span><span>@digital_treasure24<small>Follow us on Instagram ↗</small></span></a></div></div><div class="footer-bottom"><span>© 2026 <strong>Digital Treasures</strong>. All rights reserved.</span><span>Thoughtfully made · Secure checkout by Gumroad</span><span class="footer-credit">Designed with care by <strong>Ahmed Badas</strong> <i>✳</i></span></div></footer></div></section>
 <div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview pages"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span></div><div class="dialog-content"><div class="dialog-kicker">Digital Treasures · A closer look</div><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant delivery</span><span><i>♡</i> Secure checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this digital product ↗</a></div><small class="secure-note">Secure checkout and instant digital delivery are handled by Gumroad.</small></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
