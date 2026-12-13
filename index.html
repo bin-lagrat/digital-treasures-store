@@ -1043,6 +1043,39 @@ html,body{
   .why-section .why-card,.why-section .why-icon{transition:none!important}
   .why-section .why-card:hover,.why-section .why-card:hover .why-icon{transform:none!important}
 }
+
+/* Product search and sorting toolbar */
+.collection-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:0 0 19px;
+}
+.product-search{
+  display:flex;align-items:center;gap:11px;
+  width:min(390px,100%);min-height:47px;padding:0 14px;
+  border:1px solid #e8dfe6;border-radius:14px;background:rgba(255,255,255,.86);
+  box-shadow:0 4px 15px rgba(36,24,34,.035);
+  transition:border-color .22s,box-shadow .22s,background .22s;
+}
+.product-search:focus-within{border-color:#d89ac4;box-shadow:0 0 0 4px rgba(255,144,232,.13);background:#fff}
+.product-search svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:#8c7486;stroke-width:1.7;stroke-linecap:round}
+.product-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#171317;font:inherit;font-size:12px}
+.product-search input::placeholder{color:#9a9098}
+.search-shortcut{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#f6edf3;color:#a17d95;font-size:17px;line-height:1}
+.collection-tools-right{display:flex;align-items:center;gap:18px}
+.results-count{color:#827781;font-size:11px;white-space:nowrap}
+.sort-control{display:flex;align-items:center;gap:9px;color:#817680;font-size:11px;white-space:nowrap}
+.sort-control select{min-height:40px;max-width:170px;padding:0 32px 0 12px;border:1px solid #e8dfe6;border-radius:11px;background:#fff;color:#282129;font:inherit;font-size:11px;cursor:pointer;outline:none}
+.sort-control select:focus{border-color:#d89ac4;box-shadow:0 0 0 3px rgba(255,144,232,.12)}
+#productGrid .card[hidden]{display:none!important}
+@media(max-width:680px){
+ .collection-tools{align-items:stretch;flex-direction:column;gap:11px;margin-bottom:15px}
+ .product-search{width:100%;min-height:45px}
+ .collection-tools-right{justify-content:space-between;gap:8px}
+ .sort-control{gap:6px}
+ .sort-control select{max-width:150px;min-height:38px}
+ .results-count{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.product-search{transition:none}}
 </style>
 </head>
 <body>
@@ -1130,6 +1163,10 @@ html,body{
 <div class="wrap">
 <section class="collection" id="collection">
  <div class="section-head"><div><div class="section-kicker">The shop / Browse by curiosity</div><h2>Good things for your <em>next chapter.</em></h2></div><p>From a clearer money routine to creative learning for little minds, find a digital favorite that feels right for you.</p></div>
+ <div class="collection-tools" aria-label="Search and sort products">
+  <label class="product-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="productSearch" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products"><span class="search-shortcut">⌕</span></label>
+  <div class="collection-tools-right"><span class="results-count" id="resultsCount" aria-live="polite">Showing 29 products</span><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to high</option><option value="price-desc">Price: High to low</option></select></label></div>
+ </div>
  <div class="filters" role="group" aria-label="Filter products"><button class="filter active" data-filter="all" type="button">Everything <span>29</span></button><button class="filter" data-filter="planning" type="button">Planning <span>06</span></button><button class="filter" data-filter="books" type="button">Books & learning <span>10</span></button><button class="filter" data-filter="wellness" type="button">Wellness <span>02</span></button><button class="filter" data-filter="art" type="button">Art & decor <span>04</span></button><button class="filter" data-filter="productivity" type="button">Personal growth <span>03</span></button><button class="filter" data-filter="travel" type="button">Travel <span>02</span></button><button class="filter" data-filter="templates" type="button">Templates <span>02</span></button></div>
  <div class="grid" id="productGrid">
   <article class="card" data-category="planning" data-product="sage"><div class="cover"><img loading="lazy" src="https://public-files.gumroad.com/9ubz2zniv5silgupltvsd2w63bo8" alt="Sage Green Budget Planner"><span class="quick-view">Quick view ↗</span></div><div class="card-details"><div class="category">Planning · Printable PDF</div><h3>Sage Green Budget Planner</h3><div class="card-bottom"><span class="price">$9.99</span><span class="discover">Discover <span>↗</span></span></div></div></article>
@@ -1291,40 +1328,71 @@ html,body{
 })();
 </script>
 <script>
-/* Single delegated category filter with explicit display values. */
+/* Unified category filter, live search, result count and product sorting. */
 (function(){
  const bar=document.querySelector('.filters');
  const grid=document.getElementById('productGrid');
+ const search=document.getElementById('productSearch');
+ const sort=document.getElementById('productSort');
+ const countLabel=document.getElementById('resultsCount');
+ const empty=document.getElementById('empty');
  if(!bar||!grid)return;
  const buttons=Array.from(bar.querySelectorAll('button[data-filter]'));
  const cards=Array.from(grid.querySelectorAll('.card[data-category]'));
- const empty=document.getElementById('empty');
- function apply(button){
-  const category=button.getAttribute('data-filter');
-  let count=0;
+ const originalOrder=new Map(cards.map((card,index)=>[card,index]));
+ let activeCategory='all';
+ function priceOf(card){
+  const price=card.querySelector('.price');
+  const value=price?parseFloat(price.textContent.replace(/[^0-9.]/g,'')):NaN;
+  return Number.isFinite(value)?value:0;
+ }
+ function apply(){
+  const query=(search&&search.value||'').trim().toLocaleLowerCase();
+  const mode=sort?sort.value:'featured';
+  const visible=cards.filter(function(card){
+   const categoryMatch=activeCategory==='all'||card.dataset.category===activeCategory;
+   const text=(card.textContent+' '+(card.querySelector('img')?.alt||'')).toLocaleLowerCase();
+   const searchMatch=!query||text.includes(query);
+   return categoryMatch&&searchMatch;
+  });
+  visible.sort(function(a,b){
+   if(mode==='name-asc')return (a.querySelector('h3')?.textContent||'').localeCompare(b.querySelector('h3')?.textContent||'');
+   if(mode==='price-asc')return priceOf(a)-priceOf(b);
+   if(mode==='price-desc')return priceOf(b)-priceOf(a);
+   return originalOrder.get(a)-originalOrder.get(b);
+  });
+  visible.forEach(card=>grid.appendChild(card));
+  const visibleSet=new Set(visible);
   cards.forEach(function(card){
-   const show=category==='all'||card.getAttribute('data-category')===category;
+   const show=visibleSet.has(card);
    card.hidden=!show;
    card.style.setProperty('display',show?'flex':'none','important');
    card.setAttribute('aria-hidden',String(!show));
-   if(show)count++;
   });
-  buttons.forEach(function(item){
-   const active=item===button;
-   item.classList.toggle('active',active);
-   item.setAttribute('aria-pressed',String(active));
-  });
-  if(empty)empty.style.display=count?'none':'block';
-  grid.setAttribute('aria-label',category==='all'?'All products':button.textContent.trim()+' products');
+  if(countLabel)countLabel.textContent='Showing '+visible.length+' of '+cards.length+' products';
+  if(empty)empty.style.display=visible.length?'none':'block';
+  grid.setAttribute('aria-label',activeCategory==='all'?'Product search results':activeCategory+' product results');
  }
  bar.addEventListener('click',function(event){
   const button=event.target.closest('button[data-filter]');
   if(!button||!bar.contains(button))return;
   event.preventDefault();
-  apply(button);
+  activeCategory=button.dataset.filter;
+  buttons.forEach(function(item){
+   const active=item===button;
+   item.classList.toggle('active',active);
+   item.setAttribute('aria-pressed',String(active));
+  });
+  apply();
  });
- const initial=buttons.find(function(button){return button.classList.contains('active');})||buttons[0];
- if(initial)apply(initial);
+ if(search)search.addEventListener('input',apply);
+ if(sort)sort.addEventListener('change',apply);
+ const initial=buttons.find(button=>button.classList.contains('active'))||buttons[0];
+ if(initial){
+  activeCategory=initial.dataset.filter||'all';
+  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===initial)));
+ }
+ apply();
 })();
 </script>
 </body>
