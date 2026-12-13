@@ -965,6 +965,84 @@ html,body{
   .why-section .why-card{width:100%!important;box-sizing:border-box!important}
   .faq-inner{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Polished Why Shop cards and icon treatments */
+.why-section .why-grid{gap:16px}
+.why-section .why-card{
+  isolation:isolate;
+  overflow:hidden;
+  min-height:190px;
+  padding:22px 21px 20px;
+  border:1px solid #e8dce5;
+  border-radius:19px;
+  background:linear-gradient(145deg,#fff 0%,#fffafd 58%,#fbf3f8 100%);
+  box-shadow:0 9px 26px rgba(43,27,39,.055);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s,border-color .32s;
+}
+.why-section .why-card:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;left:18px;right:18px;
+  height:2px;
+  border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,#e9a9d2,#bd70a5,transparent);
+  opacity:.75;
+}
+.why-section .why-card:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:118px;height:118px;
+  right:-54px;bottom:-62px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,144,232,.16),transparent 70%);
+  pointer-events:none;
+}
+.why-section .why-card:hover{
+  transform:translateY(-7px);
+  border-color:#dcb5d0;
+  box-shadow:0 18px 38px rgba(72,37,61,.11);
+}
+.why-section .why-icon{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:48px;height:48px;
+  margin:0 0 20px;
+  border:1px solid #edcfe2;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fff4fb,#f8e5f1);
+  color:#a85f93;
+  box-shadow:0 5px 13px rgba(189,112,165,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),background .32s,color .32s,box-shadow .32s;
+}
+.why-section .why-icon svg{width:23px;height:23px;stroke-width:1.65}
+.why-section .why-card:hover .why-icon{
+  transform:translateY(-2px) rotate(-4deg);
+  background:linear-gradient(145deg,#1c171d,#352431);
+  color:#ffc4ec;
+  border-color:#352431;
+  box-shadow:0 7px 17px rgba(35,20,32,.17);
+}
+.why-section .why-card h3{
+  margin:0 0 9px;
+  font-size:15.5px;
+  line-height:1.3;
+  letter-spacing:-.04em;
+}
+.why-section .why-card p{font-size:11px;line-height:1.8}
+@media(max-width:760px){
+  .why-section .why-card{min-height:0;padding:18px 17px}
+  .why-section .why-icon{width:44px;height:44px;margin:0;grid-row:span 2}
+  .why-section .why-icon svg{width:21px;height:21px}
+  .why-section .why-card h3{font-size:15px}
+  .why-section .why-card p{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .why-section .why-card,.why-section .why-icon{transition:none!important}
+  .why-section .why-card:hover,.why-section .why-card:hover .why-icon{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1098,17 +1176,17 @@ html,body{
   </div>
   <div class="why-grid">
    <article class="why-card">
-    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg></span>
+    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.8 10.8 4.2 4.2 4.2-4.2"/><path d="M5 16.5v3.2h14v-3.2"/><path d="M8 7.5 12 3.5l4 4"/></svg></span>
     <h3>Digital access, made simple</h3>
     <p>After checkout, find your download details through Gumroad and enjoy your digital purchase wherever it suits you.</p>
    </article>
    <article class="why-card">
-    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg></span>
+    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="12.5" height="15" rx="2"/><path d="M8 9h4.5M8 12.5h4.5"/><path d="m17.5 4 .9 2.2 2.1.8-2.1.9-.9 2.1-.8-2.1-2.2-.9 2.2-.8.8-2.2Z"/></svg></span>
     <h3>A thoughtfully varied collection</h3>
     <p>Explore planners, books, learning activities, creative resources and guides gathered for different interests and moments.</p>
    </article>
    <article class="why-card">
-    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M8 15h3"/></svg></span>
+    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 10h17"/><path d="M7.5 15h3.5"/><path d="m15 14 1.5 1.5 3-3"/></svg></span>
     <h3>Checkout through Gumroad</h3>
     <p>When you find something you love, complete your purchase through our Gumroad storefront.</p>
    </article>
