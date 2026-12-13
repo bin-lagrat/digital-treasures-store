@@ -924,6 +924,53 @@ html,body{
 @media(max-width:760px){.faq-section{padding:54px 19px 62px}.faq-inner{width:100%;max-width:none;margin:0;grid-template-columns:1fr;gap:27px}.faq-intro{position:static}.faq-intro h2{font-size:39px;margin:14px 0 11px}.faq-intro p{font-size:11px}.faq-note{margin-top:18px;padding-top:13px}.faq-item summary{padding:17px 1px;font-size:13px}.faq-answer{padding:0 35px 18px 1px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.faq-item summary:after,.faq-answer{transition:none!important;animation:none!important}}
 
+
+/* Final viewport-fit refinement: Why Shop + FAQ */
+@media(min-width:761px){
+  .wrap.why-inner{
+    width:min(820px,calc(100% - 160px))!important;
+    max-width:820px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  .why-section .why-grid{
+    width:100%!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  .why-section .why-card{
+    min-width:0!important;
+    min-height:160px!important;
+    padding:17px 15px!important;
+    box-sizing:border-box!important;
+  }
+  .wrap.faq-inner{
+    width:min(860px,calc(100% - 160px))!important;
+    max-width:860px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+    grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr)!important;
+    gap:38px!important;
+  }
+}
+@media(max-width:760px){
+  .wrap.why-inner,.wrap.faq-inner{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  .why-section .why-card{width:100%!important;box-sizing:border-box!important}
+  .faq-inner{grid-template-columns:minmax(0,1fr)!important}
+}
 </style>
 </head>
 <body>
