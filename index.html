@@ -878,6 +878,27 @@ html,body{
 @media(max-width:700px){.dialog-thumbnails{gap:6px;margin-top:8px}.dialog-thumb{flex-basis:46px;width:46px;height:56px}.dialog-image-caption{margin-top:6px}}
 
 
+/* Why shop with us — Digital Treasures */
+.why-section{position:relative;overflow:hidden;padding:clamp(62px,7.5vw,94px) 0;background:#f4f4f0;border-top:1px solid rgba(35,24,32,.07)}
+.why-inner{position:relative}
+.why-heading{text-align:center;max-width:650px;margin:0 auto 38px}
+.why-kicker{display:inline-flex;align-items:center;gap:9px;color:#a45b91;font:700 8px/1 var(--body);letter-spacing:.22em;text-transform:uppercase}
+.why-kicker:before,.why-kicker:after{content:"";width:22px;height:1px;background:#d77cba}
+.why-heading h2{margin:16px 0 11px;color:#171318;font:600 clamp(34px,4vw,51px)/1.04 var(--display);letter-spacing:-.06em}
+.why-heading h2 em{color:#bd70a5;font-family:var(--serif);font-weight:500}
+.why-heading p{max-width:470px;margin:0 auto;color:#777078;font:400 12px/1.85 var(--body)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.why-card{position:relative;min-height:218px;padding:27px 25px 24px;border:1px solid #e9e1e6;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbf7f9 100%);box-shadow:0 8px 24px rgba(38,24,34,.035);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.why-card:hover{transform:translateY(-6px);border-color:#e8c6dd;box-shadow:0 18px 36px rgba(72,37,61,.09)}
+.why-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:23px;border:1px solid #efd9e8;border-radius:13px;background:#fff0fa;color:#a85f93}
+.why-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.why-card h3{margin:0 0 9px;color:#211b20;font:650 17px/1.25 var(--display);letter-spacing:-.035em}
+.why-card p{max-width:290px;margin:0;color:#777078;font:400 11px/1.85 var(--body)}
+.why-foot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;color:#8b7d87;font:700 8px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.why-foot:before,.why-foot:after{content:"";width:35px;height:1px;background:#e2cbdc}
+@media(max-width:760px){.why-section{padding:54px 19px 60px}.why-heading{margin-bottom:27px}.why-heading h2{font-size:37px}.why-heading p{font-size:11px}.why-grid{grid-template-columns:1fr;gap:11px}.why-card{min-height:0;padding:20px 19px;display:grid;grid-template-columns:43px 1fr;column-gap:15px;align-items:start}.why-icon{grid-row:span 2;margin:0}.why-card h3{align-self:end;font-size:16px}.why-card p{font-size:10px}.why-foot{margin-top:23px}}
+@media(prefers-reduced-motion:reduce){.why-card{transition:none!important}.why-card:hover{transform:none}}
+
 /* Frequently asked questions — Digital Treasures */
 .faq-section{position:relative;overflow:hidden;padding:clamp(66px,8vw,104px) 0;background:radial-gradient(ellipse at 8% 16%,rgba(255,144,232,.12),transparent 30%),linear-gradient(180deg,#fbf7f9 0%,#f7f3ef 100%);border-top:1px solid rgba(35,24,32,.07)}
 .faq-inner{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);gap:clamp(34px,7vw,96px);align-items:start}
@@ -1026,6 +1047,34 @@ html,body{
 </section>
 </div>
 <section class="feature-band" id="about"><div class="wrap feature-inner"><div class="feature-stamp"><span>Thoughtful</span><span>by design</span><i>✳</i><small>THE DIGITAL EDIT · EST. 2026</small></div><div class="feature-copy"><div class="feature-kicker">A small philosophy</div><h2>Digital things.<br><em>Real-life value.</em></h2><p>We believe the best digital products do more than fill a screen. They help you make a plan, spark a new idea, learn through play or take one small step toward a goal. That is the spirit behind every find at Digital Treasures.</p><a class="btn" href="https://dtproducts.gumroad.com/" target="_blank" rel="noopener">Visit the full Gumroad shop ↗</a></div></div></section>
+
+<section class="why-section" id="why-shop" aria-labelledby="whyTitle">
+ <div class="wrap why-inner">
+  <div class="why-heading">
+   <span class="why-kicker">THE DIGITAL TREASURES DIFFERENCE</span>
+   <h2 id="whyTitle">A better kind of <em>little find.</em></h2>
+   <p>Thoughtful digital goods, a simple way to shop, and useful ideas ready to become part of your everyday.</p>
+  </div>
+  <div class="why-grid">
+   <article class="why-card">
+    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg></span>
+    <h3>Digital access, made simple</h3>
+    <p>After checkout, find your download details through Gumroad and enjoy your digital purchase wherever it suits you.</p>
+   </article>
+   <article class="why-card">
+    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg></span>
+    <h3>A thoughtfully varied collection</h3>
+    <p>Explore planners, books, learning activities, creative resources and guides gathered for different interests and moments.</p>
+   </article>
+   <article class="why-card">
+    <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M8 15h3"/></svg></span>
+    <h3>Checkout through Gumroad</h3>
+    <p>When you find something you love, complete your purchase through our Gumroad storefront.</p>
+   </article>
+  </div>
+  <div class="why-foot">Small things. Meaningful possibilities.</div>
+ </div>
+</section>
 
 <section class="faq-section" id="faqs" aria-labelledby="faqTitle">
  <div class="wrap faq-inner">
