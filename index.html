@@ -1463,7 +1463,8 @@ html,body{
    const syncData=await syncResponse.json();
    const grid=document.getElementById('productGrid');
    const existingNames=new Map(Array.from(grid.querySelectorAll('.card')).map(card=>[(card.querySelector('h3')?.textContent||'').trim().toLowerCase(),card]));
-   (syncData.products||[]).forEach(item=>{
+   const syncedProducts=syncData.products||[];
+   syncedProducts.forEach(item=>{
     const normalized=(item.name||'').trim().toLowerCase();
     const existing=existingNames.get(normalized);
     if(existing){
@@ -1489,6 +1490,11 @@ html,body{
     bottom.append(price,discover);details.append(category,title,bottom);card.append(cover,details);grid.appendChild(card);
     existingNames.set(normalized,card);
    });
+   // Keep Gumroad products in newest-first order at the very start of the collection.
+   const syncedCards=syncedProducts.map(item=>existingNames.get((item.name||'').trim().toLowerCase())).filter(Boolean);
+   const orderedCards=document.createDocumentFragment();
+   syncedCards.forEach(card=>orderedCards.appendChild(card));
+   grid.insertBefore(orderedCards,grid.firstChild);
    document.querySelectorAll('.filters button[data-filter]').forEach(button=>{
     const category=button.dataset.filter;
     const count=category==='all'?grid.querySelectorAll('.card').length:grid.querySelectorAll('.card[data-category="'+category+'"]').length;
