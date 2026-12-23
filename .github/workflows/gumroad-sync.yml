@@ -28,7 +28,7 @@ jobs:
         run: node scripts/sync-gumroad.mjs
       - name: Commit updated catalog
         run: |
-          if git diff --quiet -- gumroad-products.json; then
+          if [ -z "$(git status --porcelain -- gumroad-products.json)" ]; then
             echo "Catalog is already up to date."
             exit 0
           fi
