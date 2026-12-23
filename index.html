@@ -1785,7 +1785,7 @@ html,body{
   if(syncResponse.ok){
    const syncData=await syncResponse.json();
    const grid=document.getElementById('productGrid');
-   const normalizeUrl=value=>{try{return new URL(value,location.href).pathname.replace(/\\/+$/,'').toLowerCase()}catch{return String(value||'').split('?')[0].replace(/\\/+$/,'').toLowerCase()}};
+   const normalizeUrl=value=>{try{return new URL(value,location.href).pathname.replace(/\/+$/,'').toLowerCase()}catch{return String(value||'').split('?')[0].replace(/\/+$/,'').toLowerCase()}};
    const existingNames=new Map(Array.from(grid.querySelectorAll('.card')).map(card=>[(card.querySelector('h3')?.textContent||'').trim().toLowerCase(),card]));
    const cardByKey=new Map(Array.from(grid.querySelectorAll('.card[data-product]')).map(card=>[card.dataset.product,card]));
    const existingByUrl=new Map(Object.entries(products).filter(([,product])=>product.url).map(([key,product])=>[normalizeUrl(product.url),key]));
