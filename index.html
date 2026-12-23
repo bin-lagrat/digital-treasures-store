@@ -1115,6 +1115,27 @@ html,body{
 .how-footer a:hover{color:#a45b91}.how-footer a:hover b{transform:translate(2px,-2px)}
 @media(max-width:760px){.how-section{padding:36px 0 30px}.how-inner{width:calc(100% - 32px)}.how-heading{margin-bottom:20px}.how-heading h2{font-size:32px}.how-heading p{font-size:11px}.how-steps{grid-template-columns:1fr;gap:10px}.how-step{min-height:0;padding:17px 16px 18px;display:grid;grid-template-columns:44px 1fr;column-gap:13px;align-items:start}.how-number{top:15px;right:15px;font-size:18px}.how-icon{grid-row:span 3;margin:0;width:40px;height:40px}.how-label{align-self:end;padding-right:36px}.how-step h3{font-size:16px}.how-step p{font-size:10px}.how-footer{align-items:flex-start;flex-direction:column;margin-top:17px;padding-top:13px;font-size:6px}}
 @media(prefers-reduced-motion:reduce){.how-step,.how-footer a,.how-footer a b{transition:none!important}.how-step:hover{transform:none}}
+/* Customer Love — an honest space for real customer feedback */
+.love-section{position:relative;overflow:hidden;padding:48px 0 42px;background:radial-gradient(ellipse at 12% 50%,rgba(255,144,232,.10),transparent 34%),#f8f7f5;border-top:1px solid rgba(35,24,32,.06);border-bottom:1px solid rgba(35,24,32,.06)}
+.love-inner{max-width:1080px;width:calc(100% - 96px);margin:0 auto}
+.love-heading{max-width:650px;margin:0 auto 25px;text-align:center}
+.love-kicker{display:inline-flex;align-items:center;gap:9px;color:#a45b91;font:700 8px/1 var(--body);letter-spacing:.21em}
+.love-kicker:before,.love-kicker:after{content:"";width:22px;height:1px;background:#d77cba}
+.love-heading h2{margin:12px 0 8px;color:#171318;font:600 clamp(30px,3.4vw,42px)/1.08 var(--display);letter-spacing:-.06em}
+.love-heading h2 em{color:#bd70a5;font-family:var(--serif);font-weight:500}
+.love-heading p{max-width:560px;margin:0 auto;color:#777078;font:400 11px/1.8 var(--body)}
+.love-note{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:20px;max-width:900px;margin:0 auto;padding:23px 26px;border:1px solid #eee1eb;border-radius:19px;background:linear-gradient(115deg,#fff 0%,#fffafd 62%,#fff4fb 100%);box-shadow:0 10px 28px rgba(48,30,43,.045)}
+.love-mark{display:grid;place-items:center;width:58px;height:58px;border:1px solid #efd9e8;border-radius:17px;background:linear-gradient(145deg,#fff0fa,#fff);color:#ad6598}
+.love-mark svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.love-note-label{display:block;margin-bottom:7px;color:#a45b91;font:700 7px/1.3 var(--body);letter-spacing:.17em}
+.love-note-copy h3{margin:0 0 6px;color:#211b20;font:650 17px/1.2 var(--display);letter-spacing:-.035em}
+.love-note-copy p{max-width:520px;margin:0;color:#777078;font:400 10px/1.75 var(--body)}
+.love-cta{display:inline-flex;align-items:center;gap:9px;justify-self:end;color:#211b20;text-decoration:none;white-space:nowrap;font:700 7px/1.4 var(--body);letter-spacing:.12em;transition:color .2s}
+.love-cta b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ff90e8;color:#211b20;font-size:12px;transition:transform .2s}
+.love-cta:hover{color:#a45b91}.love-cta:hover b{transform:translate(2px,-2px)}
+.love-foot{display:flex;justify-content:space-between;gap:14px;max-width:900px;margin:16px auto 0;color:#9b8d97;font:700 6px/1.5 var(--body);letter-spacing:.15em}
+@media(max-width:760px){.love-section{padding:36px 0 30px}.love-inner{width:calc(100% - 32px)}.love-heading{margin-bottom:19px}.love-heading h2{font-size:31px}.love-note{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:17px 15px;border-radius:16px}.love-mark{width:42px;height:42px;border-radius:13px}.love-mark svg{width:24px;height:24px}.love-note-copy h3{font-size:15px}.love-note-copy p{font-size:10px}.love-cta{grid-column:2;justify-self:start;margin-top:3px}.love-foot{flex-direction:column;gap:5px;margin-top:13px;font-size:6px}}
+@media(prefers-reduced-motion:reduce){.love-cta,.love-cta b{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1302,6 +1323,26 @@ html,body{
    </article>
   </div>
   <div class="why-foot">Small things. Meaningful possibilities.</div>
+ </div>
+</section>
+
+<section class="love-section" id="customer-love" aria-labelledby="loveTitle">
+ <div class="wrap love-inner">
+  <div class="love-heading">
+   <span class="love-kicker">A LITTLE LOVE GOES A LONG WAY</span>
+   <h2 id="loveTitle">Made better by <em>your words.</em></h2>
+   <p>Every thoughtful note helps this little collection grow. We’re saving this space for genuine experiences from our customers.</p>
+  </div>
+  <div class="love-note">
+   <div class="love-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39s-16-9.5-16-21a9 9 0 0 1 16-5.7A9 9 0 0 1 40 18c0 11.5-16 21-16 21Z"></path><path d="M16 23h5l3-6 4 12 3-6h2"></path></svg></div>
+   <div class="love-note-copy">
+    <span class="love-note-label">A NOTE FROM OUR LITTLE SHOP</span>
+    <h3>Your experience belongs here.</h3>
+    <p>Have a thought about a product you picked up? We’d genuinely love to hear from you. As customer feedback comes in, this is where real words and real stories will be shared.</p>
+   </div>
+   <a class="love-cta" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">SHARE YOUR THOUGHTS <b>↗</b></a>
+  </div>
+  <div class="love-foot"><span>REAL PEOPLE. REAL EXPERIENCES. ALWAYS.</span><span>✳ THANK YOU FOR BEING HERE</span></div>
  </div>
 </section>
 
