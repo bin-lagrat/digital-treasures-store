@@ -1918,12 +1918,49 @@ html,body{
  function renderProductDetails(container,raw){
   if(!container)return;
   container.replaceChildren();
-  const normalized=String(raw||'').replace(/\r/g,'').replace(/\s*>\s*/g,'\n').replace(/\s*[•●▪]\s*/g,'\n').replace(/\s+-\s+/g,'\n').replace(/\s*\|\s*/g,'\n').trim();
-  let items=normalized.split(/\n+/).map(line=>line.replace(/^\s*(?:[-*]|\d+[.)])\s*/,'').replace(/^---+$/,'').trim()).filter(Boolean);
-  if(items.length<=1&&items[0]){
-   items=items[0].split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(line=>line.trim()).filter(Boolean);
+  const source=String(raw||'').trim();
+  if(!source){
+   const empty=document.createElement('p');
+   empty.className='detail-empty';
+   empty.textContent='Product information will be available soon.';
+   container.appendChild(empty);
+   return;
   }
-  if(!items.length)items=['More product information will be available soon.'];
+  const clean=source
+   .replace(/<br\s*\/?>/gi,'\n')
+   .replace(/<\/(?:p|div|li|h[1-6])\s*>/gi,'\n')
+   .replace(/<[^>]*>/g,' ')
+   .replace(/&nbsp;/gi,' ')
+   .replace(/&amp;/gi,'&')
+   .replace(/&quot;/gi,'"')
+   .replace(/&#39;|&apos;/gi,"'")
+   .replace(/\r/g,'')
+   .replace(/[ \t]+/g,' ')
+   .trim();
+  let lines=clean
+   .replace(/\s*>\s*/g,'\n')
+   .replace(/\s*[•●▪]\s*/g,'\n')
+   .replace(/\s*[|]\s*/g,'\n')
+   .split(/\n+/)
+   .map(line=>line.replace(/^\s*(?:[-*]|\d+[.)])\s*/,'').replace(/\s*---+\s*/g,'').trim())
+   .filter(Boolean);
+  const items=[];
+  lines.forEach(line=>{
+   const colon=line.match(/^(.{3,65}:)\s+(.+)$/);
+   if(colon){
+    items.push(colon[1].replace(/:$/,'').trim());
+    const rest=colon[2].trim();
+    if(rest.includes(',')){
+     rest.split(/,\s*/).map(x=>x.trim()).filter(Boolean).forEach(x=>items.push(x));
+    }else items.push(rest);
+    return;
+   }
+   const chunks=line.split(/\s+-\s+/).map(x=>x.trim()).filter(Boolean);
+   chunks.forEach(chunk=>{
+    const sentences=chunk.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(x=>x.trim()).filter(Boolean);
+    sentences.forEach(sentence=>items.push(sentence));
+   });
+  });
   const list=document.createElement('ul');
   list.className='detail-heart-list';
   items.forEach(item=>{
@@ -2079,3 +2116,7 @@ html,body{
 .detail-heart-list li{position:relative!important;min-width:0!important;margin:0!important;padding:11px 13px 11px 34px!important;border:1px solid #f0e6ef!important;border-radius:10px!important;background:#fff!important;color:#5f5660!important;font:400 11px/1.75 var(--sans)!important;overflow-wrap:anywhere!important}
 .detail-heart-list li:before{content:"♡"!important;position:absolute!important;left:12px!important;top:10px!important;color:#d27bb7!important;font:700 16px/1.4 var(--sans)!important}
 @media(max-width:760px){.detail-heart-list{grid-template-columns:1fr!important;gap:8px!important}.detail-heart-list li{padding:10px 12px 10px 32px!important;font-size:11px!important}}
+
+.detail-empty{margin:0;color:#777;font:400 12px/1.7 var(--sans)}
+.detail-heart-list li:first-child{ }
+.detail-heart-list li{min-height:44px;display:flex;align-items:flex-start}
