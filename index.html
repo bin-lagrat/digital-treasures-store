@@ -1785,21 +1785,34 @@ html,body{
   if(syncResponse.ok){
    const syncData=await syncResponse.json();
    const grid=document.getElementById('productGrid');
+   const normalizeUrl=value=>{try{return new URL(value,location.href).pathname.replace(/\\/+$/,'').toLowerCase()}catch{return String(value||'').split('?')[0].replace(/\\/+$/,'').toLowerCase()}};
    const existingNames=new Map(Array.from(grid.querySelectorAll('.card')).map(card=>[(card.querySelector('h3')?.textContent||'').trim().toLowerCase(),card]));
+   const cardByKey=new Map(Array.from(grid.querySelectorAll('.card[data-product]')).map(card=>[card.dataset.product,card]));
+   const existingByUrl=new Map(Object.entries(products).filter(([,product])=>product.url).map(([key,product])=>[normalizeUrl(product.url),key]));
    const syncedProducts=syncData.products||[];
    syncedProducts.forEach(item=>{
     const normalized=(item.name||'').trim().toLowerCase();
-    const existing=existingNames.get(normalized);
+    const existingKey=existingByUrl.get(normalizeUrl(item.url));
+    const existing=(existingKey&&cardByKey.get(existingKey))||existingNames.get(normalized);
+    const previewImages=Array.isArray(item.previews)&&item.previews.length?item.previews:(item.image?[item.image]:[]);
     if(existing){
      const key=existing.dataset.product;
-     if(products[key]){products[key].title=item.name;products[key].description=item.description||products[key].description;products[key].price=item.price;products[key].image=item.image||products[key].image;products[key].url=item.url;}
-     const priceNode=existing.querySelector('.price');if(priceNode)priceNode.textContent=item.price;
+     if(products[key]){
+      products[key].title=item.name||products[key].title;
+      products[key].description=item.description||products[key].description;
+      products[key].price=item.price||products[key].price;
+      products[key].image=item.image||products[key].image;
+      products[key].url=item.url||products[key].url;
+      products[key].previews=previewImages;
+     }
+     const priceNode=existing.querySelector('.price');if(priceNode&&item.price)priceNode.textContent=item.price;
      const imageNode=existing.querySelector('.cover img');if(imageNode&&item.image)imageNode.src=item.image;
      existing.dataset.gumroadId=item.id;
+     existingByUrl.set(normalizeUrl(item.url),key);
      return;
     }
     const key='gumroad_'+String(item.id).replace(/[^a-zA-Z0-9_-]/g,'_');
-    products[key]={title:item.name,description:item.description||'A thoughtful digital download from Digital Treasures.',price:item.price,image:item.image||'',url:item.url};
+    products[key]={title:item.name,description:item.description||'A thoughtful digital download from Digital Treasures.',price:item.price,image:item.image||'',previews:previewImages,url:item.url};
     const card=document.createElement('article');card.className='card';card.dataset.category=item.category||'templates';card.dataset.product=key;card.dataset.gumroadId=item.id;
     const cover=document.createElement('div');cover.className='cover';
     if(item.image){const image=document.createElement('img');image.loading='lazy';image.src=item.image;image.alt=item.name;cover.appendChild(image);}
@@ -1811,10 +1824,13 @@ html,body{
     const price=document.createElement('span');price.className='price';price.textContent=item.price;
     const discover=document.createElement('span');discover.className='discover';discover.textContent='Discover ↗';
     bottom.append(price,discover);details.append(category,title,bottom);card.append(cover,details);grid.appendChild(card);
-    existingNames.set(normalized,card);
+    existingNames.set(normalized,card);cardByKey.set(key,card);existingByUrl.set(normalizeUrl(item.url),key);
    });
-   // Keep Gumroad products in newest-first order at the very start of the collection.
-   const syncedCards=syncedProducts.map(item=>existingNames.get((item.name||'').trim().toLowerCase())).filter(Boolean);
+   // Keep every published Gumroad product, including older matches, in newest-first order.
+   const syncedCards=syncedProducts.map(item=>{
+    const key=existingByUrl.get(normalizeUrl(item.url));
+    return (key&&cardByKey.get(key))||existingNames.get((item.name||'').trim().toLowerCase());
+   }).filter(Boolean);
    const orderedCards=document.createDocumentFragment();
    syncedCards.forEach(card=>orderedCards.appendChild(card));
    grid.insertBefore(orderedCards,grid.firstChild);
