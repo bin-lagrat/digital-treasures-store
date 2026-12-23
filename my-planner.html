@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f4f0">
+<title>My Planner — Digital Treasures</title>
+<meta name="description" content="A calm, undated daily, weekly and monthly planner. Pay securely with USDT on TRC20.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f4f0;--ink:#080808;--pink:#ff90e8;--muted:#737373;--line:#deded8;--white:#fff;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;--serif:'Playfair Display',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+.top{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:800 22px var(--display);letter-spacing:-.06em}.brand span{color:#d978c1}.back{font-size:12px;font-weight:700;color:#555}
+.crumb{padding:28px 0 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.product{display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(34px,6vw,82px);align-items:start;padding:18px 0 90px}
+.gallery{position:sticky;top:24px}.main-image{background:#fff;border:1px solid #e8e8e2;border-radius:5px;padding:22px;min-height:510px;display:grid;place-items:center}.main-image img{width:100%;max-height:510px;object-fit:contain}.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}.thumb{border:1px solid var(--line);background:#fff;padding:5px;cursor:pointer;aspect-ratio:1;border-radius:3px}.thumb.active{border:2px solid var(--pink)}.thumb img{width:100%;height:100%;object-fit:contain}
+.kicker{font-size:10px;letter-spacing:.19em;font-weight:700;color:#bd66a9;text-transform:uppercase}.info h1{font:600 clamp(32px,4vw,48px)/1.1 var(--display);letter-spacing:-.06em;margin:15px 0}.sub{color:#666;font-size:14px;line-height:1.9;max-width:530px}.price-line{display:flex;align-items:center;gap:14px;margin:25px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--line)}.price{font:700 28px var(--display)}.digital{font-size:10px;letter-spacing:.1em;color:#666;text-transform:uppercase}
+.checkout{background:#fff;border:1px solid #e5e2df;padding:24px;border-radius:5px;box-shadow:0 12px 35px #00000008}.checkout h2{font:700 17px var(--display);margin:0 0 7px}.checkout p{font-size:12px;line-height:1.7;color:#666;margin:0 0 18px}.network{display:flex;align-items:center;justify-content:space-between;background:#f7f4f6;border:1px solid #f0e4ed;padding:12px 14px;margin:14px 0 17px;font-size:11px}.network strong{font-size:12px}.address-label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}.address{display:flex;gap:8px;align-items:stretch}.address code{flex:1;min-width:0;overflow-wrap:anywhere;background:#f4f4f0;border:1px solid var(--line);padding:12px;font-size:11px;line-height:1.6}.copy{border:0;background:var(--ink);color:#fff;padding:0 16px;font-size:11px;font-weight:700;cursor:pointer}.copy:hover{background:#333}.amount{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:12px}.amount strong{font:700 19px var(--display)}.steps{padding:17px 0 3px;margin:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 14px 34px;font-size:12px;line-height:1.65;color:#555}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fceafa;color:#9b4f89;font-size:10px;font-weight:700}.cta{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:16px 20px;background:var(--pink);color:#080808;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer;margin-top:10px}.cta:hover{background:#f47cda}.notice{font-size:10px!important;line-height:1.7!important;color:#777!important;margin:12px 0 0!important}.notice strong{color:#333}.trust{display:flex;flex-wrap:wrap;gap:13px;margin-top:18px;color:#666;font-size:10px}.trust span:before{content:'✓';color:#bd66a9;margin-right:6px}
+.details{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}.details h3{font:700 19px var(--display);margin:0 0 15px}.details ul{padding:0;margin:0;list-style:none;display:grid;gap:12px}.details li{font-size:13px;line-height:1.6;color:#555}.details li:before{content:'♡';color:#df7cc9;font-size:17px;margin-right:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px}
+@media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
+@media(max-width:480px){.wrap{width:min(100% - 30px,1180px)}.top{height:70px}.brand{font-size:19px}.main-image{padding:12px}.checkout{padding:17px}.address{flex-direction:column}.copy{padding:13px}.crumb{padding-top:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="./">Digital <span>Treasures</span></a><a class="back" href="./">← BACK TO SHOP</a></header>
+<div class="crumb">SHOP / PLANNING / MY PLANNER</div>
+<main class="product">
+<section class="gallery" aria-label="Product gallery">
+<div class="main-image"><img id="heroImage" src="https://public-files.gumroad.com/eidta5wno34daswfsyacgobbzc0x" alt="My Planner — product cover"></div>
+<div class="thumbs" id="thumbs"></div>
+</section>
+<section class="info">
+<span class="kicker">A CALMER WAY TO PLAN</span>
+<h1>My Planner — A Quiet Ride Through Every Day</h1>
+<p class="sub">A calm, undated planner for slow and organized days. Bring your daily routines, weekly priorities and monthly goals together in one thoughtful place.</p>
+<div class="price-line"><span class="price">$7.00</span><span class="digital">Instant digital PDF · No shipping</span></div>
+<section class="checkout" aria-labelledby="checkoutTitle">
+<h2 id="checkoutTitle">Complete your purchase</h2>
+<p>Pay directly to our Binance wallet using USDT. Please make sure you select the correct network before sending.</p>
+<div class="network"><span>Payment network</span><strong>USDT · TRC20</strong></div>
+<label class="address-label" for="walletAddress">USDT deposit address</label>
+<div class="address"><code id="walletAddress">TRa5Vsj5F3QuuXQUB2LYispmuE2dTFz8Ab</code><button class="copy" id="copyAddress" type="button">COPY ADDRESS</button></div>
+<div class="amount"><span>Amount to send</span><strong>7.00 USDT</strong></div>
+<ol class="steps">
+<li>Copy the wallet address above.</li>
+<li>Open Binance, choose USDT withdrawal/send, and select <strong>TRC20 (TRON)</strong>.</li>
+<li>Send exactly <strong>7.00 USDT</strong> and keep your transaction ID (TXID) or receipt.</li>
+<li>Contact us with your transaction receipt and the email address where you want the PDF delivered.</li>
+</ol>
+<a class="cta" id="confirmPayment" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">I’ve sent the payment · Contact us ↗</a>
+<p class="notice"><strong>Important:</strong> Only send USDT on TRC20. Do not send TRC20 funds to another network. Your order is confirmed after we manually verify the transaction. The PDF is delivered after confirmation.</p>
+</section>
+<div class="trust"><span>Manual payment verification</span><span>Digital PDF delivery</span><span>Customer support</span></div>
+<section class="details"><h3>What’s inside</h3><ul>
+<li>Daily, weekly and monthly planning layouts.</li><li>Habit tracker and goals pages.</li><li>Budget tracker and to-do list.</li><li>Meal planner and grocery list.</li><li>Notes pages for ideas and reminders.</li><li>Undated format — start anytime and reuse year after year.</li><li>Printable PDF in A4 and US Letter sizes, plus digital use on a tablet.</li>
+</ul></section>
+</section>
+</main>
+<footer><span>© 2026 Digital Treasures. All rights reserved.</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">Need help? Contact us</a></footer>
+</div>
+<script>
+const previewImages=[
+"https://public-files.gumroad.com/eidta5wno34daswfsyacgobbzc0x",
+"https://public-files.gumroad.com/g8ktlvp7x7av0n53kz2ho0vwdyj6",
+"https://public-files.gumroad.com/hhz6f29295odao79b2neqvuv40u7",
+"https://public-files.gumroad.com/sap3o9cj4hidxhj5m8vhyqds77p4",
+"https://public-files.gumroad.com/9oxyrzq5f020019fao6qep918t57",
+"https://public-files.gumroad.com/aljzy9q52le2hur6lngpql4iq34n",
+"https://public-files.gumroad.com/d89w2qni7uf8xo81ev0atv1rn2ie",
+"https://public-files.gumroad.com/5s1zkwubhd035otdwh0akszrsef9",
+"https://public-files.gumroad.com/n5um05t0cbsl4r5l1s2pcjybpqrj",
+"https://public-files.gumroad.com/jb8nsl3tmsxyky8piv5qq8i2v9s5"
+];
+const hero=document.getElementById('heroImage'),thumbs=document.getElementById('thumbs');
+previewImages.forEach((src,index)=>{const b=document.createElement('button');b.type='button';b.className='thumb'+(index===0?' active':'');b.setAttribute('aria-label','Show product preview '+(index+1));const im=document.createElement('img');im.src=src;im.alt='';b.appendChild(im);b.addEventListener('click',()=>{hero.src=src;thumbs.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active')});thumbs.appendChild(b)});
+document.getElementById('copyAddress').addEventListener('click',async()=>{const btn=document.getElementById('copyAddress');try{await navigator.clipboard.writeText(document.getElementById('walletAddress').textContent.trim());btn.textContent='COPIED ✓'}catch(e){btn.textContent='SELECT ADDRESS';const r=document.createRange();r.selectNodeContents(document.getElementById('walletAddress'));const s=window.getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>btn.textContent='COPY ADDRESS',2200)});
+document.getElementById('confirmPayment').addEventListener('click',()=>{const msg='Hello Digital Treasures, I have sent 7.00 USDT via TRC20 for My Planner. I will share my transaction ID/receipt and delivery email.';document.getElementById('confirmPayment').href='https://www.instagram.com/direct/new/';});
+</script>
+</body>
+</html>
