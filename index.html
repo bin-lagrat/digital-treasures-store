@@ -1441,6 +1441,13 @@ html,body{
 }
 
 
+
+/* Present the selected product as a true full-screen storefront detail view */
+.modal{padding:0!important;place-items:stretch center!important;background:#f4f4f0!important;overflow-y:auto!important;overscroll-behavior:contain}
+.shade{background:rgba(20,14,21,.56)!important;backdrop-filter:blur(10px)!important}
+.dialog{width:min(1240px,100%)!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;margin:auto!important;padding:clamp(42px,5.2vw,76px)!important;border-radius:0!important;box-shadow:0 0 90px rgba(18,12,20,.16)!important}
+.close{position:fixed!important;top:20px!important;right:24px!important;width:42px!important;height:42px!important;z-index:120!important;box-shadow:0 5px 20px rgba(20,14,21,.12)!important}
+@media(max-width:760px){.modal{padding:0!important}.dialog{width:100%!important;min-height:100vh!important;padding:76px 18px 36px!important;border-radius:0!important}.close{top:13px!important;right:13px!important;width:38px!important;height:38px!important}}
 /* Payment reassurance ribbon + expanded storefront-style product detail view */
 .payment-assurance{position:relative;z-index:1;padding:23px 24px;background:#fff;border-top:1px solid #f0e7ee;border-bottom:1px solid #eee5ec}
 .payment-assurance-inner{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:18px}
