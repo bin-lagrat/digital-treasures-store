@@ -1815,7 +1815,7 @@ html,body{
   </footer>
  </div>
 </section>
-<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><div class="dialog-kicker">THE DIGITAL TREASURES EDIT</div><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure Gumroad checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">You will complete your purchase through Gumroad. Available payment methods are shown at checkout and may vary by location.</small><div class="detail-mini-trust"><span>✓ Secure checkout</span><span>✓ Digital delivery</span><span>✓ No physical shipping</span></div></div><section class="dialog-details" aria-labelledby="productDetailsHeading"><div class="detail-heading"><span class="detail-section-kicker">INSIDE THE PRODUCT</span><h3 id="productDetailsHeading">Product details</h3><p class="detail-heading-note">A little more about what you are getting.</p></div><div class="detail-description-card"><span class="detail-description-mark" aria-hidden="true">✳</span><div id="dialogDescription" class="detail-description-list" aria-label="Product details list"></div></div></section></section></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><div class="dialog-kicker">THE DIGITAL TREASURES EDIT</div><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure Gumroad checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">You will complete your purchase through Gumroad. Available payment methods are shown at checkout and may vary by location.</small><div class="detail-mini-trust"><span>✓ Secure Gumroad checkout</span><span>✓ Digital delivery</span><span>✓ No shipping required</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">♡ Questions? Contact us</a></div><section class="dialog-included" aria-labelledby="dialogIncludedHeading"><div class="included-heading"><span class="detail-section-kicker">A CLOSER LOOK</span><h3 id="dialogIncludedHeading">What’s included</h3><p>Here’s what this download contains.</p></div><ul id="dialogIncluded" class="included-list" aria-label="What's included in this product"></ul></section></div><section class="dialog-details" aria-labelledby="productDetailsHeading"><div class="detail-heading"><span class="detail-section-kicker">INSIDE THE PRODUCT</span><h3 id="productDetailsHeading">Product details</h3><p class="detail-heading-note">A little more about what you are getting.</p></div><div class="detail-description-card"><span class="detail-description-mark" aria-hidden="true">✳</span><div id="dialogDescription" class="detail-description-list" aria-label="Product details list"></div></div></section></section></div>
 <div class="preview-lightbox" id="previewLightbox" aria-hidden="true"><button class="preview-lightbox-close" id="closePreview" type="button" aria-label="Close enlarged preview">×</button><img id="lightboxImage" src="" alt=""><span class="lightbox-hint">CLICK OUTSIDE OR PRESS ESC TO CLOSE</span></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
@@ -1970,7 +1970,50 @@ html,body{
   });
   container.appendChild(list);
  }
- function openProduct(key){const p=products[key];if(!p)return;previous=document.activeElement;img.src=p.image;img.alt=p.title;name.textContent=p.title;renderProductDetails(desc,p.description);price.textContent=p.price;buy.href=p.url;const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();(p.previews||[]).forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>{img.src=url;thumbs.querySelectorAll('.dialog-thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(caption)caption.textContent='PRODUCT GALLERY · IMAGE '+(index+1)+' OF '+(p.previews||[]).length});thumbs.appendChild(b)});thumbs.hidden=!p.previews||!p.previews.length}if(caption)caption.textContent=p.previews&&p.previews.length?'PRODUCT GALLERY · '+p.previews.length+' IMAGES':'PRODUCT COVER';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
+ function renderWhatsIncluded(container,raw){
+  if(!container)return;
+  container.replaceChildren();
+  const source=String(raw||'').trim();
+  const plain=source
+   .replace(/<br\s*\/?>/gi,'\n')
+   .replace(/<\/(?:p|div|li|h[1-6])\s*>/gi,'\n')
+   .replace(/<[^>]*>/g,' ')
+   .replace(/&nbsp;/gi,' ')
+   .replace(/&amp;/gi,'&')
+   .replace(/&quot;/gi,'"')
+   .replace(/&#39;|&apos;/gi,"'")
+   .replace(/\r/g,'');
+  const lines=plain.split(/\n|(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+  let active=false;
+  let items=[];
+  for(const line of lines){
+   const heading=line.match(/(?:what'?s\s+(?:inside|included)|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
+   if(heading){
+    active=true;
+    if(heading[1])items.push(...heading[1].split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));
+    continue;
+   }
+   if(active&&/^(?:perfect for|designed for|why |how to|details|please read|📥|style:)/i.test(line))break;
+   if(active){
+    const cleaned=line.replace(/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/,'').replace(/^\s*>\s*/,'').trim();
+    if(cleaned&&cleaned!=='---')items.push(...cleaned.split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));
+   }
+  }
+  if(!items.length){
+   items=lines.filter(line=>/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/.test(line))
+    .map(line=>line.replace(/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/,'').trim())
+    .filter(Boolean);
+  }
+  items=items.map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>2&&!/^---+$/.test(x));
+  items=[...new Set(items)].slice(0,8);
+  if(!items.length)items=['Please see the product details below for the full description and contents.'];
+  items.forEach(item=>{
+   const li=document.createElement('li');
+   li.textContent=item;
+   container.appendChild(li);
+  });
+ }
+ function openProduct(key){const p=products[key];if(!p)return;previous=document.activeElement;img.src=p.image;img.alt=p.title;name.textContent=p.title;renderProductDetails(desc,p.description);renderWhatsIncluded(document.getElementById("dialogIncluded"),p.description);price.textContent=p.price;buy.href=p.url;const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();(p.previews||[]).forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>{img.src=url;thumbs.querySelectorAll('.dialog-thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(caption)caption.textContent='PRODUCT GALLERY · IMAGE '+(index+1)+' OF '+(p.previews||[]).length});thumbs.appendChild(b)});thumbs.hidden=!p.previews||!p.previews.length}if(caption)caption.textContent=p.previews&&p.previews.length?'PRODUCT GALLERY · '+p.previews.length+' IMAGES':'PRODUCT COVER';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
  function closeProduct(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(previous)previous.focus()}
  document.querySelectorAll('[data-product]').forEach(el=>el.addEventListener('click',()=>openProduct(el.dataset.product)));
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeProduct));
@@ -2120,3 +2163,17 @@ html,body{
 .detail-empty{margin:0;color:#777;font:400 12px/1.7 var(--sans)}
 .detail-heart-list li:first-child{ }
 .detail-heart-list li{min-height:44px;display:flex;align-items:flex-start}
+
+/* Product page confidence and included-content panel */
+.detail-mini-trust{align-items:center;gap:9px 13px!important}
+.detail-mini-trust span,.detail-mini-trust a{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #f0e8ef;border-radius:999px;background:#fff;color:#756b76!important;font:600 8px/1.3 var(--sans)!important;text-decoration:none}
+.detail-mini-trust span:first-child{color:#a65b91!important;background:#fff8fd;border-color:#eed8e8}
+.detail-mini-trust a{color:#a65b91!important;transition:background .2s,border-color .2s}
+.detail-mini-trust a:hover{background:#fff4fb;border-color:#e7c6dd}
+.dialog-included{grid-column:1/-1;display:grid;grid-template-columns:.42fr 1fr;gap:30px;padding:25px 0 22px;border-top:1px solid #eee6ed}
+.included-heading h3{margin:8px 0 0;color:#211b20;font:700 19px var(--display);letter-spacing:-.04em}
+.included-heading p{margin:7px 0 0!important;color:#827985!important;font:400 10px/1.7 var(--sans)!important}
+.included-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;align-content:start;list-style:none;margin:0;padding:0}
+.included-list li{position:relative;min-width:0;padding:10px 12px 10px 31px;border:1px solid #f0e6ef;border-radius:9px;background:linear-gradient(135deg,#fff 0%,#fffafd 100%);color:#5f5660;font:500 10px/1.65 var(--sans);overflow-wrap:anywhere}
+.included-list li:before{content:"♡";position:absolute;left:11px;top:9px;color:#d27bb7;font:700 14px/1.4 var(--sans)}
+@media(max-width:760px){.dialog-included{grid-template-columns:1fr;gap:15px;padding:20px 0}.included-list{grid-template-columns:1fr;gap:7px}.detail-mini-trust{gap:7px!important}.detail-mini-trust span,.detail-mini-trust a{font-size:7px!important;padding:6px 8px}}
