@@ -1,105 +1,489 @@
 {
-  "generatedAt": "2026-12-23T10:16:18.235Z",
-  "count": 10,
+  "generatedAt": "2026-12-23T13:34:55.589Z",
+  "count": 31,
   "products": [
     {
       "id": "C-lYYbH0VxbGVykPvWFdqQ==",
+      "createdAt": "",
       "name": "My Planner - A Quiet Ride Through Every Day | Undated Daily, Weekly & Monthly Planner PDF",
       "description": "A calm, undated planner for slow and organized days. Inside you will find: Daily, Weekly and Monthly layouts, Habit Tracker, Budget Tracker, To-Do List, Meal Planner, Grocery List, Notes, and Goals pages. Undated, so you can start anytime and reuse it year after year. Print at home or use digitally on your tablet. Designed for calm, organized days. Instant download, printable PDF, A4 + US Letter.",
       "price": "$7",
       "image": "https://public-files.gumroad.com/eidta5wno34daswfsyacgobbzc0x",
+      "previews": [
+        "https://public-files.gumroad.com/eidta5wno34daswfsyacgobbzc0x",
+        "https://public-files.gumroad.com/g8ktlvp7x7av0n53kz2ho0vwdyj6",
+        "https://public-files.gumroad.com/hhz6f29295odao79b2neqvuv40u7",
+        "https://public-files.gumroad.com/sap3o9cj4hidxhj5m8vhyqds77p4",
+        "https://public-files.gumroad.com/9oxyrzq5f020019fao6qep918t57",
+        "https://public-files.gumroad.com/aljzy9q52le2hur6lngpql4iq34n",
+        "https://public-files.gumroad.com/d89w2qni7uf8xo81ev0atv1rn2ie",
+        "https://public-files.gumroad.com/5s1zkwubhd035otdwh0akszrsef9",
+        "https://public-files.gumroad.com/n5um05t0cbsl4r5l1s2pcjybpqrj",
+        "https://public-files.gumroad.com/jb8nsl3tmsxyky8piv5qq8i2v9s5"
+      ],
       "url": "https://dtproducts.gumroad.com/l/my-quiet-planner",
       "category": "planning",
       "published": true
     },
     {
       "id": "E0x00RLUef7gBRlak3TTtQ==",
+      "createdAt": "",
       "name": "The Ultimate Home & Budget Binder - 180 Pages Printable | Budget Planner, Meal Plan, Bills Tracker*",
-      "description": "📥 HOW TO PRINT - PLEASE READ FIRST * &gt; 1. Download the PDF instantly after purchase &gt; 2. Print on US Letter paper (8.5 x 11) &gt; 3. Print double-sided to save paper &gt; 4. Use 80-100gsm / Cardstock for best quality &gt; 5. Put in a 3-ring binder &gt; 6. Print only the pages you need - no need to print all 180 pages at once! &gt; --- &gt; Finally get your home, money & family ORGANIZED! &gt; Tired of late bills, overspending, and chaotic weeks? &gt; The Ultimate Home & Budget Binder is your all-in-one system to take control of your money, meals, cleaning, and family life - in just 10 minutes a day. &gt; What's Inside? - 180 Pages - US Letter 8.5x11: &gt; - Monthly Budget Tracker in $ (x50) &gt; - Weekly Meal Plan + Grocery List (x52) &gt; - Bills Due Tracker - Never Pay Late Again (x24) &gt; - Cleaning Schedule (x30) &gt; - Goals + Savings + Debt Payoff (x24) &gt; - Welcome + How to Print Guide &gt; Why American families love it: &gt; - Print at home - print only what you need &gt; - Perfect for 3-ring binder &gt; - Clear, bold, colorful design - easy to use &gt; - Instant Download - PDF - No physical product shipped &gt; How it works: &gt; 1. Buy & download instantly &gt; 2. Print on US Letter paper (8.5x11) &gt; 3. Put in your binder and start saving today! &gt; Perfect for moms, families, couples, first apartment, new homeowners, and anyone who wants to save money in 2026. &gt; From Digital Treasures",
+      "description": "📥 HOW TO PRINT - PLEASE READ FIRST * > 1. Download the PDF instantly after purchase > 2. Print on US Letter paper (8.5 x 11) > 3. Print double-sided to save paper > 4. Use 80-100gsm / Cardstock for best quality > 5. Put in a 3-ring binder > 6. Print only the pages you need - no need to print all 180 pages at once! > --- > Finally get your home, money & family ORGANIZED! > Tired of late bills, overspending, and chaotic weeks? > The Ultimate Home & Budget Binder is your all-in-one system to take control of your money, meals, cleaning, and family life - in just 10 minutes a day. > What's Inside? - 180 Pages - US Letter 8.5x11: > - Monthly Budget Tracker in $ (x50) > - Weekly Meal Plan + Grocery List (x52) > - Bills Due Tracker - Never Pay Late Again (x24) > - Cleaning Schedule (x30) > - Goals + Savings + Debt Payoff (x24) > - Welcome + How to Print Guide > Why American families love it: > - Print at home - print only what you need > - Perfect for 3-ring binder > - Clear, bold, colorful design - easy to use > - Instant Download - PDF - No physical product shipped > How it works: > 1. Buy & download instantly > 2. Print on US Letter paper (8.5x11) > 3. Put in your binder and start saving today! > Perfect for moms, families, couples, first apartment, new homeowners, and anyone who wants to save money in 2026. > From Digital Treasures",
       "price": "$19",
       "image": "https://public-files.gumroad.com/xgvvfiykoh913zfnpvmgglv3c1mr",
+      "previews": [
+        "https://public-files.gumroad.com/xgvvfiykoh913zfnpvmgglv3c1mr",
+        "https://public-files.gumroad.com/oa2v3jvnlzg142ovow0rufgcvwlk"
+      ],
       "url": "https://dtproducts.gumroad.com/l/home-budget-binder",
       "category": "planning",
       "published": true
     },
     {
       "id": "6u0DJSZqbmO9AO762PVoTw==",
+      "createdAt": "",
       "name": "Sage Green Budget Planner - Printable PDF | Monthly, Weekly & Daily Budget Tracker | US Letter 8.5x11",
       "description": "Your Money, Your Peace. 🌿 Feel calm, clear, and in control of your money with this beautiful Sage Green Budget Planner. This is NOT a complicated spreadsheet. It's a simple, aesthetic planner that helps you plan your month, track every week, and save for your dreams - one page at a time. WHAT'S INSIDE - 9 PAGES: 1. Front Cover 2. Welcome Page - Welcome, Beautiful! 3. Monthly Budget Planner 4. Weekly Planner - Monday to Sunday 5. Daily Expense Tracker 6. Savings Tracker 7. Monthly Overview + Bill Tracker 8. Motivational Ending Page - You Did It! 9. Back Cover PERFECT FOR YOU IF YOU WANT TO: - Stop wondering where your money went - Save for travel, emergency fund, or your dream life - Track bills without stress - Build a simple money routine DETAILS: - Instant Download - PDF - Size: US Letter 8.5 x 11 inch (2550 x 3300 px) - Printable - Print as many times as you want - Works with GoodNotes, iPad, or paper PLAN • TRACK • SAVE • GROW Set Your Goals... Achieve Your Dreams.",
       "price": "$9.99",
       "image": "https://public-files.gumroad.com/twtt6a9fifborvbi231lyeh2m5vf",
+      "previews": [
+        "https://public-files.gumroad.com/twtt6a9fifborvbi231lyeh2m5vf",
+        "https://public-files.gumroad.com/9ubz2zniv5silgupltvsd2w63bo8"
+      ],
       "url": "https://dtproducts.gumroad.com/l/sage-budget-planner",
       "category": "planning",
       "published": true
     },
     {
       "id": "p_nSyzUbpt4fo4hB2cPk2w==",
+      "createdAt": "",
       "name": "CHIC MONEY RESET – Ultimate Aesthetic Budget Planner & Finance Tracker",
       "description": "Make money management feel beautiful, simple, and intentional. Meet CHIC MONEY RESET — an elegant, easy-to-use finance tracker designed to help you organize your money with clarity and confidence. Plan your days, take control of your weekly spending, and build a monthly budget that supports the life you want. WHAT'S INSIDE Daily Expense Tracker: record purchases, categories, payment methods, and notes. Weekly Budget Planner: set a weekly spending limit and track what remains. Monthly Budget Overview: plan income, fixed costs, flexible spending, and savings. Income & Expense Log: keep all money coming in and going out in one place. Savings Goals: set a target, deadline, and progress checkpoints. Bills & Subscriptions: track due dates and recurring payments. No-Spend Challenge: create intentional spending habits. DESIGNED FOR YOUR EVERYDAY LIFE A chic, minimal aesthetic with warm cream, soft blush, taupe, and champagne-inspired accents. Clear sections help you focus on your numbers without visual clutter. PERFECT FOR Personal budgeting and expense tracking Students, professionals, and busy women Monthly money resets and savings planning Anyone who wants a calmer relationship with money PLEASE NOTE This is a digital download. No physical item will be shipped. The tracker is an organizational tool, not financial advice. Review the included instructions before use. Start your chic money reset today.",
       "price": "$7.99",
       "image": "https://public-files.gumroad.com/lo2p80bwzaf76x4mef04l4fzii8a",
+      "previews": [
+        "https://public-files.gumroad.com/lo2p80bwzaf76x4mef04l4fzii8a",
+        "https://public-files.gumroad.com/6dc9esxafgtaspxh0dsh7ctgp47j"
+      ],
       "url": "https://dtproducts.gumroad.com/l/leedhb",
       "category": "planning",
       "published": true
     },
     {
       "id": "i47DwQuJK630Su4ByBiQWQ==",
+      "createdAt": "",
       "name": "Starry Beach Night Finance Planner",
       "description": "Plan it. Track it. Achieve it. A chic starry beach-night planner to organize your money, meals, and self-care in one beautiful place. *What's included* : ​Monthly Finance Tracker Daily & Weekly Budget Tracker Weekly Meal Plan + Grocery List Meal & Self-Care Budget Monthly Savings Goal Tracker Instant download, printable PDF, A4 + US Letter.",
       "price": "$12",
       "image": "https://public-files.gumroad.com/awsf55blmxt5p363vrwiifhig2gy",
+      "previews": [
+        "https://public-files.gumroad.com/awsf55blmxt5p363vrwiifhig2gy",
+        "https://public-files.gumroad.com/ry2sn4ixxcobrvj95woecyq1jlgv",
+        "https://public-files.gumroad.com/gvew4q8zce5034an2g7r5d5akinb",
+        "https://public-files.gumroad.com/ywl3duclxfobhudyakprmbuzo813",
+        "https://public-files.gumroad.com/t7wwuntfyhi3mlc047xvq7o371ax",
+        "https://public-files.gumroad.com/pav7nyzn0hjymgcdr4ql4b5fhqsv",
+        "https://public-files.gumroad.com/9yksrho42vpjdqg5pesm0h7rlb1z",
+        "https://public-files.gumroad.com/febfzp2qi9hg7ulpi5yfbzrl3y6p",
+        "https://public-files.gumroad.com/cy2synsg6akrjukyjx1j9baw7scc",
+        "https://public-files.gumroad.com/z7ppumfmus4c3r3xk6kwne3upbr7",
+        "https://public-files.gumroad.com/g0exjq0qbs84oyfsm7xrechlt8bi"
+      ],
       "url": "https://dtproducts.gumroad.com/l/pbbrrn",
       "category": "planning",
       "published": true
     },
     {
       "id": "0Dzxh7kmspYjCXWgzBBT0g==",
+      "createdAt": "",
       "name": "50 Printable Animal Activity Worksheets for Kids | Educational Character Activity Book PDF",
       "description": "50 Printable Animal Activity Worksheets for Kids Make learning fun and engaging with this printable Animal Activity Workbook designed for preschool, kindergarten, homeschool, and early elementary learners. This educational PDF bundle includes 50 unique animal-themed worksheets featuring adorable characters, coloring activities, fun quizzes, mazes, animal facts, and habitat learning sections that help children develop essential skills while having fun. What's Included ✔ 50 Printable Animal Activity Pages ✔ Coloring Activities ✔ Animal Fact Files ✔ Educational Quizzes ✔ Maze Challenges ✔ Habitat & Geography Learning ✔ Reading & Vocabulary Practice ✔ Fine Motor Skill Development ✔ Instant Digital Download Perfect For • Preschool Learning • Kindergarten Activities • Homeschool Education • Classroom Resources • Educational Centers • Summer Learning • Quiet Time Activities • Animal Lovers Featured Animals Elephant, Lion, Giraffe, Monkey, Zebra, Rabbit, Horse, Turtle, Dog, Cat, Fox, Wolf, Bear, Camel, Penguin, Panda, Parrot, Duck, Chameleon, and many more. File Format PDF (Printable) Instant Download Unlimited Personal Printing Age Range Recommended for Ages 3–8 Please Note This is a DIGITAL DOWNLOAD product. No physical item will be shipped. Download, print, and start learning through fun animal adventures today!",
       "price": "$3",
       "image": "https://public-files.gumroad.com/zmcidbhbx15zbhlumtftyacsbccb",
+      "previews": [
+        "https://public-files.gumroad.com/zmcidbhbx15zbhlumtftyacsbccb"
+      ],
       "url": "https://dtproducts.gumroad.com/l/50-printable-animal-worksheets",
       "category": "books",
       "published": true
     },
     {
       "id": "tGfbuXEq9SXBXZ9a6WyQqg==",
+      "createdAt": "",
       "name": "Cozy Aesthetic Cat Poster | Vintage Inspired Digital Download",
       "description": "Transform your room with this magical black cat printable wall art featuring a dreamy swirling night sky and floral field aesthetic. Designed for cozy home decor lovers, cat enthusiasts, and vintage art fans. ✔ High-resolution digital download ✔ Perfect for bedroom, office, dorm, or studio decor ✔ Printable in multiple sizes ✔ Instant download — no shipping required ✔ Great gift for cat lovers & aesthetic decor fans Style: Cozy • Vintage Inspired • Cottagecore • Artistic • Aesthetic",
       "price": "$3",
       "image": "https://public-files.gumroad.com/sua8opn0u6piznjug7lavx82ajao",
+      "previews": [
+        "https://public-files.gumroad.com/sua8opn0u6piznjug7lavx82ajao",
+        "https://public-files.gumroad.com/7q9boda9i14rdffhyypmfai8djx8"
+      ],
       "url": "https://dtproducts.gumroad.com/l/CozyAestheticCatPoster",
       "category": "art",
       "published": true
     },
     {
       "id": "P87dzD4jtKPkgKnAOVhdBw==",
+      "createdAt": "",
       "name": "GlowPlan 2026–2027 Academic Planner | A5 Weekly & Monthly Organizer for Students & Professionals",
       "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Stay organized, productive, and inspired with the GlowPlan 2026–2027 Academic Planner ✨ Designed for students, creators, entrepreneurs, and busy professionals, this elegant A5 planner helps you manage your goals, schedule, notes, and daily priorities with ease. Featuring a beautiful feminine cover design, premium spiral binding, and clean weekly & monthly layouts — this planner is the perfect productivity companion for school, work, and personal growth. ✨ Features ✔ Weekly & Monthly Planning Pages ✔ January 2026 – December 2027 Coverage ✔ Elegant A5 Compact Size ✔ Premium Spiral Binding ✔ Minimal & Aesthetic Design ✔ Notes & Goal Tracking Sections ✔ Perfect for School, Office & Daily Planning ✔ Clean Layout for Better Productivity 📚 Perfect For Students Teachers Office Workers Content Creators Entrepreneurs Goal Setting & Productivity Daily Organization 💡 Why You’ll Love It This planner combines functionality with aesthetic design to help you stay focused, motivated, and organized every single day. Plan smarter. Stay productive. Achieve more.",
       "price": "$1",
       "image": "https://public-files.gumroad.com/bxp2wx7h7tabtxht53p9mv82a9zk",
+      "previews": [
+        "https://public-files.gumroad.com/bxp2wx7h7tabtxht53p9mv82a9zk",
+        "https://public-files.gumroad.com/zhvwy00hdnnl1me0bj6lhmk0lrak"
+      ],
       "url": "https://dtproducts.gumroad.com/l/GlowPlan2026",
       "category": "planning",
       "published": true
     },
     {
       "id": "vyGOqMVjB_2Lq9TLlU92tQ==",
+      "createdAt": "",
       "name": "wall art -Cozy Cat Reading Book | Perfect Bedroom Decor for Book Lovers!",
       "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. A clean and powerful motivational wall art designed to keep you focused every single day. Obsessed with cozy vibes? This adorable black cat reading in bed is the perfect wall art for book lovers! 🖤📚 Create a calm, aesthetic bedroom or reading corner with this cute and relaxing illustration. ✨ Perfect for: cozy room decor, book lovers, cat lovers, aesthetic bedrooms",
       "price": "$2",
       "image": "https://public-files.gumroad.com/cvghy6bon0iuedqlke0ncu122a2q",
+      "previews": [
+        "https://public-files.gumroad.com/cvghy6bon0iuedqlke0ncu122a2q",
+        "https://public-files.gumroad.com/2f8b8iv8qcf3ep2ngnj301xnuykg"
+      ],
       "url": "https://dtproducts.gumroad.com/l/CozyCat-ReadingBook",
       "category": "books",
       "published": true
     },
     {
       "id": "1PDob0AA1hE9rpKjmRFjcQ==",
+      "createdAt": "",
       "name": "Wallart-Discipline = Freedom Win Your Future Today",
       "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. A clean and powerful motivational wall art designed to keep you focused every single day. This minimalist printable reminds you that discipline today is the key to freedom tomorrow. Perfect for your workspace, study area, or daily routine — helping you stay consistent, productive, and goal-driven. ✔ Instant Digital Download ✔ High Resolution (Print Ready) ✔ Minimalist & Modern Design ✔ Perfect for Students & Entrepreneurs Start building your future today.",
       "price": "$2",
       "image": "https://public-files.gumroad.com/van1tp1dcv1exhbw9coz5fg71m3j",
+      "previews": [
+        "https://public-files.gumroad.com/van1tp1dcv1exhbw9coz5fg71m3j",
+        "https://public-files.gumroad.com/gal1d1jee04gjnx5tvoaevg5py3q"
+      ],
       "url": "https://dtproducts.gumroad.com/l/Wallart-Discipline",
       "category": "art",
+      "published": true
+    },
+    {
+      "id": "ZwQMZNACfp5MxlKbAjHnsw==",
+      "createdAt": "",
+      "name": "The Girl Who Chased the Wind: A Fun Adventure for Kids Ages 6–9",
+      "description": "🌬️✨ What if the wind could lead you to a magical secret? Join a brave young girl on an unforgettable journey in “The Girl Who Chased the Wind” — a beautifully illustrated anime-style story that sparks imagination and wonder. 📖 Perfect for kids aged 6–9 , this heartwarming adventure takes readers into a world full of mystery, courage, and discovery. 🎨 Inside this magical story: ✔ Stunning anime-style illustrations kids will love ✔ A strong, curious girl hero ✔ A story that builds imagination and confidence ✔ Easy-to-read English perfect for young readers 🌟 As she follows the whispering wind, she discovers hidden secrets, faces exciting challenges, and learns that courage can lead to amazing adventures. 💡 Why kids (and parents) love this book: Encourages reading in a fun way 📚 Inspires bravery and curiosity 💪 Perfect bedtime or classroom story 🌙 🎁 A perfect gift for young readers who love adventure, magic, and beautiful illustrations! 🔥 Start the adventure today — and follow the wind!",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/9tbximy1vspgxn8f7d0ps8d23ybo",
+      "previews": [
+        "https://public-files.gumroad.com/9tbximy1vspgxn8f7d0ps8d23ybo",
+        "https://public-files.gumroad.com/56z7np1m1jibx4pn9e3ptx6b6uc5"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/lfevaq",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "bEcNMxf6S_DXY_AVueILhg==",
+      "createdAt": "",
+      "name": "Cute Wild Animals Coloring Book for Kids (Ages 3–8) – Fun & Easy Activity Pages 🐼",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Green Orange and Blue Illustrated Jungle Animal Coloring Booklet 🌿 Let Your Child Explore the Wild in the Most Fun Way! 🦁🐊 Introducing the Wild Animals Coloring Book for Kids — a fun-filled adventure packed with 30 adorable animal pages that spark creativity, imagination, and joy! 🎨 Inside this amazing coloring book: ✔ Cute and friendly animals (lion, giraffe, monkey, crocodile & more!) ✔ Big, simple designs perfect for little hands ✔ Helps improve focus, creativity, and motor skills ✔ Perfect for ages 3–8 ✔ Great gift for birthdays, holidays, or learning time 🌈 Whether at home, school, or on the go — this coloring book keeps kids entertained while they learn and create! 💡 Why parents love it: Screen-free fun 📵 Boosts creativity 🎨 Keeps kids busy for hours ⏳ 🔥 Get your copy today and let your child start their wild coloring adventure!",
+      "price": "$3+",
+      "image": "https://public-files.gumroad.com/zrpgedz8rydopvsn5qpvhh63qy9z",
+      "previews": [
+        "https://public-files.gumroad.com/zrpgedz8rydopvsn5qpvhh63qy9z",
+        "https://public-files.gumroad.com/pitfe8kf33rcn5m9b7fonj2pmsak"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/Jungle_Animal_ColoringBooklet",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "TW6ZH3ZHlOjV8K8Thvr1tQ==",
+      "createdAt": "",
+      "name": "الخطة الرقمية للطالب الكسول – نظام بسيط يقضي على التسويف ويعيدك لطريق الإنجاز!",
+      "description": "هل تواجه صعوبة في بدء مهامك الدراسية؟ هل تشعر أنّ التسويف يسرق وقتك ويمنعك من تحقيق أهدافك؟ تم تصميم الخطة الرقمية للطالب الكسول خصيصًا لمساعدتك على استعادة تركيزك وتنظيم وقتك باستخدام أدوات رقمية بسيطة وسهلة، بدون أي تعقيد. هذه الخطة مناسبة لكل طالب يعاني من: قلة الدافعية التأجيل المستمر عدم القدرة على الالتزام بجدول تشتت الانتباه أثناء الدراسة صعوبة ترتيب المهام كل هذا سيتم حله بطريقة واضحة وسهلة من خلال خطة عملية يمكنك تطبيقها فورًا. 💡 ماذا ستجد داخل الخطة؟ 1. تحديد الأهداف الأسبوعية طريقة بسيطة لتقسيم أهدافك بحيث تصبح قابلة للتحقيق، مع أمثلة جاهزة تساعدك على الانطلاق فورًا. 2. الجدول اليومي الرقمي جدول منظم باستخدام أدوات مثل: Google Keep Notion Canva Google Calendar مع أوقات مقترحة وجاهزة للاستخدام. 3. نظام التحفيز الذاتي آلية نقاط ممتعة + مكافآت تساعدك على الاستمرار وتحويل الإنجاز إلى عادة. 4. أدوات رقمية مساعدة قائمة جاهزة بأفضل التطبيقات التي ستسهل عليك الدراسة وتقلل التشتت. 5. نصائح ذكية لنجاح الخطة خطوات قصيرة وواضحة تسهّل عليك الالتزام وتزيد من فرص نجاحك. 6. نموذج تتبّع أسبوعي جاهز صفحة يمكنك طباعتها أو استخدامها رقميًا لتتبع إنجازاتك يوميًا. 🎯 لمن هذه الخطة؟ طلاب المدرسة والجامعة أصحاب جداول الدراسة الفوضوية من يعانون من التسويف وعدم البدء أي شخص يريد تنظيم يومه بسهولة ⭐ لماذا ستساعدك هذه الخطة؟ سهلة التطبيق مناسبة للمبتدئين تعتمد على أدوات مجانية لا تحتاج خبرة أو مهارات تقنية تُظهر نتائج حقيقية خلال أسبوع واحد فقط \"ابدأ الآن… خطوة صغيرة اليوم قد تغيّر مسار عامٍ كامل من حياتك. أنت لا تحتاج قوة خارقة، فقط خطة بسيطة… وهذه الخطة بين يديك الآن.\"",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/w8ymsw96xxgds5v2idbqjm8rq8r0",
+      "previews": [
+        "https://public-files.gumroad.com/w8ymsw96xxgds5v2idbqjm8rq8r0",
+        "https://public-files.gumroad.com/vatunqr7bv7id1f4azo3066gd5vc"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/lazy-student-digital-planner",
+      "category": "planning",
+      "published": true
+    },
+    {
+      "id": "MfbRddkzysn37yNjVHJLrA==",
+      "createdAt": "",
+      "name": "Knee Pain Relief Guide – Gentle Home Exercises (Printable eBook)",
+      "description": "Soothe your knees with this beautifully designed digital wellness guide! \"Movement is medicine. Every step forward is a step toward healing.\" Great for physical therapists, caregivers, or self-care lovers. Download instantly. Start healing today — one gentle move at a time! 📘 What's Inside: ✔️ 6 informative sections ✔️ 5 illustrated low-impact exercises ✔️ Daily care tips and do's & don'ts ✔️ Motivational guidance ✔️ Pastel, clean, and calming layout – tablet and printer-friendly!",
+      "price": "$1.99",
+      "image": "https://public-files.gumroad.com/snlseondialgf3i28cb5qnnectwq",
+      "previews": [
+        "https://public-files.gumroad.com/snlseondialgf3i28cb5qnnectwq",
+        "https://public-files.gumroad.com/sz927ld9o74d16x3q91fxt6uga4t"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/Knee-PainReliefGuide",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "omU2bYSHOjhq00ipYGh9bQ==",
+      "createdAt": "",
+      "name": "JUST FU’KING TRY FOCUS Portrait Quotes",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. 🖤 Product Description: JUST FU’KING TRY FOCUS – Bold Motivation in One Powerful Quote Sometimes all you need is a loud reminder to block out distractions and get back in the zone . This digital portrait quote is raw, real, and unapologetically motivating — designed for dreamers, doers, and anyone battling procrastination or self-doubt. 🖤 Perfect for: Workspace walls Lock screen backgrounds Daily reminders for hustle mode Creators, entrepreneurs, students & gym lovers ✅ High-quality digital download ✅ Instant motivation ✅ Stylish, minimal design with maximum impact Just Fu’king Try. Focus. Repeat.",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/wf1blvp6dudgqm5gbzzvysbt82vp",
+      "previews": [
+        "https://public-files.gumroad.com/wf1blvp6dudgqm5gbzzvysbt82vp",
+        "https://public-files.gumroad.com/h52w3oj1c6k4dmpleku5j7do80j3",
+        "https://public-files.gumroad.com/m09iwpo42spl6gy4hdj1acmsrbps",
+        "https://public-files.gumroad.com/gc0v4i2om5065oaxlsajl4l5gqp0"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/try-focus",
+      "category": "art",
+      "published": true
+    },
+    {
+      "id": "gAX1X2xA__5pHvTfIkhsIA==",
+      "createdAt": "",
+      "name": "rabiit Portrait art paint - rabiit Print Placed Against a White Wall",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. the rabiit king - art paint Add a Soft Artistic Touch to Your Space! Bring charm and warmth to your home with this Rabbit Portrait Art Print , beautifully illustrated to capture the gentle spirit of nature. Professionally printed and styled against a clean white wall, this piece highlights subtle details and calming tones. 🎨 Perfect for nurseries, reading corners, or as a unique artistic gift. ✨ A lovely addition to boho, minimalist, or nature-inspired interiors. Order now and give your walls a fresh breath of art!",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/fk0wsf3t8tiv5jaat26wbir4dchs",
+      "previews": [
+        "https://public-files.gumroad.com/fk0wsf3t8tiv5jaat26wbir4dchs",
+        "https://public-files.gumroad.com/x9p44395n2r6h0gl82vuxzkmqgpx"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/ozqclb",
+      "category": "art",
+      "published": true
+    },
+    {
+      "id": "-V3xCMwct2K11pgEnmSrTg==",
+      "createdAt": "",
+      "name": "خطة المليون - كيف تصبح أول مليونير في عائلتك؟ خطة عملية لبناء ثروتك من الصفر",
+      "description": "هل حلمت يومًا بأن تكون أول مليونير في عائلتك؟ هل تشعر أن الوقت حان لتكسر دائرة الفقر وتبدأ صفحة جديدة من الثراء والنجاح؟ 📘 نقدم لك هذا الدليل العملي المستوحى من أفضل النصائح والخطوات الواقعية لبناء الثروة، خطوة بخطوة – مستخلص من محتوى قوي لفيديو لاقى تفاعلًا واسعًا على يوتيوب! 🔑 في هذا الكتاب ستتعلم: كيف تبدأ من لا شيء وتصل للقمة أسرار عقلية المليونير وكيف تطورها الطرق الذكية لتوليد الدخل المتعدد خطوات عملية لبناء مشروعك الخاص كيف تتغلب على الخوف والعقبات وتفكر كناجح 💡 هذا ليس مجرد كتاب، بل خطة تحول كاملة لحياتك المالية. بأسلوب بسيط، مباشر، وملهم – مناسب لأي شخص يريد أن يبدأ اليوم، مهما كان وضعه الحالي. احصل عليه الآن وابدأ رحلتك نحو أول مليون في حياتك. هذا هو الوقت. هذه هي فرصتك.",
+      "price": "$5",
+      "image": "https://public-files.gumroad.com/29mth6rxb06uylf8mrnpjaaeiglo",
+      "previews": [
+        "https://public-files.gumroad.com/29mth6rxb06uylf8mrnpjaaeiglo",
+        "https://public-files.gumroad.com/eima9lew9wfdtb5uaajf4apzlu4w"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/million-dollar-plan",
+      "category": "templates",
+      "published": true
+    },
+    {
+      "id": "eqOW7iaK21F80meHqoI2Mg==",
+      "createdAt": "",
+      "name": "خطة لتطوير ذاتك في فترة قصيرة - قواعد لتغيير الوضع الحالي",
+      "description": "🧠💥 هل سئمت من التأجيل؟ هذا الكتاب لك! \"خطة لتطوير ذاتك في فترة قصيرة | قواعد لتغيير الوضع الحالي\" هو دليلك الواقعي والمباشر للخروج من دائرة التبرير، والبدء في التغيير الفعلي لحياتك. 📖 ستكتشف في هذا الكتاب: ✔ كيف تعترف بمشاكلك وتواجهها بثقة ✔ خطوات عملية لتكوين عادات جديدة بسهولة ✔ كيف تتعامل مع الارتباك والخوف من التغيير ✔ تأثير العلاقات والبيئة المحيطة على تطويرك ✔ كيف تدير وقتك وتزكي نفسك لتعيش بسلام داخلي ✔ والأهم… كيف تبدأ اليوم، لا غدًا! 🪄 بلغة بسيطة، محفزة، وقريبة من القلب…",
+      "price": "$5",
+      "image": "https://public-files.gumroad.com/j6h5tyhl5pbbh6pfk3ezx9ypvjhq",
+      "previews": [
+        "https://public-files.gumroad.com/j6h5tyhl5pbbh6pfk3ezx9ypvjhq",
+        "https://public-files.gumroad.com/mv0rqqpk7ru91tmv2ayieogcp058",
+        "https://public-files.gumroad.com/vqfxwr3mptkmd7wc11bm0e7z6u0f"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/self-devalop",
+      "category": "templates",
+      "published": true
+    },
+    {
+      "id": "1AMQ3xFaaACM7wHtyzLIlQ==",
+      "createdAt": "",
+      "name": "Self-Care Hacks for Mompreneurs",
+      "description": "🌸 Self-Care Hacks for Mompreneurs 🌸 Gentle Routines & Real Talk for Postpartum Entrepreneurs Dear Beautiful Mama, This isn’t just a book — it’s your reminder that you matter too. Whether you read this between nap times or midnight work sprints, know this: You’re stronger than you think. You’re building a legacy. And you deserve gentle care every step of the way. Keep growing. Keep resting. Keep shining. With love always. Inside this relatable, uplifting guide, you’ll find: 💫 Quick & gentle self-care routines you can actually fit into your day 💫 5-minute hacks to calm your nervous system and boost your mood 💫 Encouraging words that feel like they came from your best friend 💫 Mindset shifts to help you balance motherhood and business with grace 💫 Honest talk about the guilt, the pressure, and the beauty of this season You don’t need to be perfect. You don’t need a 3-hour morning routine. You just need space to breathe — and this book gives you that. ✨ Perfect for new moms, tired business owners, and anyone trying to do it all (with love). ✨ Digital format for easy reading on your phone or tablet — even during nap time. Let this be your reminder: you matter, mama. And self-care isn’t selfish — it’s essential.",
+      "price": "$3",
+      "image": "https://public-files.gumroad.com/l19zgl6lae38u0vpk750k41jz8ds",
+      "previews": [
+        "https://public-files.gumroad.com/l19zgl6lae38u0vpk750k41jz8ds",
+        "https://public-files.gumroad.com/jeju9ual2qwm6iqqknl85nia0d0c"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/Self-CareHacksforMompreneurs",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "_gNOTcg-WiRP09yeBgNa7g==",
+      "createdAt": "",
+      "name": "High-Converting Landing Page Template – Boost Sales & Capture Leads Fast 🚀",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Boost Your Website Experience with Professional Loading Page Templates! Elevate your website’s first impression with our premium Loading Page Templates — designed to deliver fast, sleek, and visually stunning loading screens. Perfect for any niche, these templates are fully customizable, responsive, and easy to integrate without coding skills. ✅ High-Quality Designs ✅ Fast Loading Speed ✅ Mobile & Desktop Compatible ✅ Easy to Customize ✅ No Coding Required",
+      "price": "$2.95+",
+      "image": "https://public-files.gumroad.com/rxtnzq60em9qh8wr4xqvvmsdldyt",
+      "previews": [
+        "https://public-files.gumroad.com/rxtnzq60em9qh8wr4xqvvmsdldyt",
+        "https://public-files.gumroad.com/nwfbz0130nu1irz61zg5asaaeeob"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/professionalsitetemplate",
+      "category": "planning",
+      "published": true
+    },
+    {
+      "id": "EA-3f-db3d1cp3khc-WNeQ==",
+      "createdAt": "",
+      "name": "Coding For Kids Drawing and Coloring Book",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Unlock Your Child's Creativity & Coding Skills in One Fun Book! 🎨💻 Introducing the Coding Drawing and Coloring Kids Book – a unique digital book designed to spark creativity while introducing kids to the world of coding through fun and interactive activities! ✅ Fun coding-inspired drawing exercises ✅ Engaging coloring pages ✅ Easy step-by-step activities ✅ Perfect for kids aged 6-12 ✅ Printable & Digital Use This book makes learning coding concepts exciting through art and imagination – the perfect blend of education and entertainment! 👉 Download now and let your child explore the magic of coding through creativity!",
+      "price": "$2.99+",
+      "image": "https://public-files.gumroad.com/ipr9b8t657nxh4yhsxacf1kvsbrv",
+      "previews": [
+        "https://public-files.gumroad.com/ipr9b8t657nxh4yhsxacf1kvsbrv",
+        "https://public-files.gumroad.com/b5hc0lv3kyl8l7e0r8ypzlmxu2d7"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/codingfokids",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "AfmQJJyj-hqgQwCjDLBZYA==",
+      "createdAt": "",
+      "name": "Professional Affiliate Landing Page Template!",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Boost Your Affiliate Sales with Our High-Converting Template! Transform your affiliate marketing game with our expertly designed Affiliate Marketing Template . This template is tailored to maximize your conversions and drive more sales effortlessly. Key Features: 💼 Professional Design: Captivate your audience with a sleek, modern layout that builds trust and keeps them engaged. 🎯 Optimized for Conversions: Strategically placed call-to-action buttons and product highlights to drive clicks and purchases. 📱 Mobile-Friendly: Fully responsive design that looks stunning on any device, ensuring seamless user experience. ⚙️ Easy to Customize: No coding skills needed! Edit colors, text, and images to match your brand effortlessly. 🚀 SEO-Ready: Boost your organic traffic with an SEO-optimized structure to attract more buyers. Whether you’re promoting gadgets, fashion, or digital tools, this template is your ultimate solution for scaling your affiliate business. 👉 Don’t miss out! Start turning your traffic into profit today with our Affiliate Marketing Template . Get it now and start earning like a pro!",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/i06n7l6m3cqphhyfk44lso82cnd0",
+      "previews": [
+        "https://public-files.gumroad.com/i06n7l6m3cqphhyfk44lso82cnd0",
+        "https://public-files.gumroad.com/g6udhvkcyujzchsi1m34acm3mpxb"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/AffiliateLoadingPageTemplate",
+      "category": "planning",
+      "published": true
+    },
+    {
+      "id": "8yrvdg6K3uyIOMc4jHMsCw==",
+      "createdAt": "",
+      "name": "The Generous Mouse",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Discover the Heartwarming Tale of \"The Generous Miller and the Wise Mouse\"! A Timeless Story of Kindness, Sharing, and Community! Introduce your young readers to the enchanting world of \"The Generous Miller and the Wise Mouse,\" a beloved tale that has captured the hearts of an entire village. Perfect for children, this story imparts valuable lessons about generosity, wisdom, and the joy of sharing with others. Synopsis: In a quaint village nestled by the river, there lived a kind-hearted miller named Thomas. Known for his generosity, Thomas always shared his flour and bread with those in need. One day, a clever mouse named Max visits the miller, bringing with him not just friendship but wise advice. As Thomas and Max’s friendship blossoms, the village witnesses the incredible power of kindness and sharing. Max's wisdom and Thomas's generosity inspire the villagers to come together and support one another, transforming their small community into a place of love and cooperation. Through their adventures, Thomas and Max show that even the smallest acts of kindness can create a ripple effect of goodness. Why Kids Will Love \"The Generous Miller and the Wise Mouse\": 🌾 Heartwarming Storyline : Each chapter is filled with touching moments, gentle humor, and meaningful lessons that keep kids engaged and inspired. 🧠 Valuable Life Lessons : Through the miller and the mouse's journey, children learn the importance of generosity, wisdom, and the joy of helping others. 📖 Engaging and Easy to Read : Written in a captivating and accessible style, this book is perfect for young readers, fostering a love for reading and storytelling. 🎨 Beautiful Illustrations : Stunning and colorful illustrations bring the charming village and its inhabitants to life, making the story even more enjoyable for kids. 🐭 Relatable Characters : Children will fall in love with Thomas the miller and Max the wise mouse, each teaching important lessons about kindness and community. What Parents and Educators Are Saying: 🌟 \"A beautiful and touching story that teaches valuable lessons. My kids loved it!\" - ★★★★★ 🌟 \"The illustrations are gorgeous, and the story is perfect for teaching kids about generosity and wisdom. Highly recommend!\" - ★★★★★",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/kde7t4i26rx9ljeu3mrtuls419n2",
+      "previews": [
+        "https://public-files.gumroad.com/kde7t4i26rx9ljeu3mrtuls419n2",
+        "https://public-files.gumroad.com/dy6mtg67870gdyfrw7flfv63gxo1"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/generousmouse",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "fJHh21fBIdpVd99OsXEzeA==",
+      "createdAt": "",
+      "name": "The Lost Kitten's Adventure",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Embark on a Heartwarming Journey with \"The Lost Kitten's Adventure\"! Synopsis: Meet Whiskers, an adventurous little kitten who finds herself lost in the big, bustling city. Separated from her family, Whiskers must navigate through unfamiliar streets and face various challenges to find her way back home. Along the way, she encounters a host of charming characters, from friendly birds to wise old alley cats, who help her on her journey. Why Kids Will Love \"The Lost Kitten's Adventure\": 🐾 Engaging Storyline : Each chapter is filled with suspense, excitement, and heartwarming moments that keep kids engaged and eager to turn the page. ❤️ Valuable Life Lessons : Through Whiskers' journey, children learn about bravery, kindness, and the importance of helping others. 📖 Easy to Read : Written in a captivating and accessible style, this book is perfect for young readers, fostering a love for reading and storytelling. 🎨 Charming Illustrations : Beautiful and colorful illustrations bring Whiskers' adventure to life, making the story even more engaging and enjoyable for kids. 🐱 Relatable Characters : Children will fall in love with Whiskers and her newfound friends, each teaching important lessons about loyalty and friendship. What Parents and Educators Are Saying: 🌟 \"An adorable and touching story. My children were captivated by Whiskers' adventure and the beautiful illustrations.\" - ★★★★★ 🌟 \"A delightful book with important messages about kindness and courage. Perfect for young readers!\" - ★★★★★",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/nhdonn3jftd7dpmcp7eict00ni35",
+      "previews": [
+        "https://public-files.gumroad.com/nhdonn3jftd7dpmcp7eict00ni35",
+        "https://public-files.gumroad.com/gcri53q7qcb3zaygzgdnmlsg9p1g"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/KittenAdventure",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "PbDXAGAMQgWGjkyXmgIgCg==",
+      "createdAt": "",
+      "name": "Bubba the Shark's Journey to Self-Acceptance",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Dive into the Heartwarming Tale of \"Bubba the Shark's Journey to Self-Acceptance Adventure\"! A Story of Courage, Friendship, and Embracing Who You Are! Join Bubba the Shark on an unforgettable journey in this enchanting children's book, \"Bubba the Shark's Journey to Self-Acceptance Adventure.\" Perfect for young readers, this story is filled with exciting underwater adventures, lovable characters, and a powerful message about self-acceptance and inner strength. Synopsis: Meet Bubba, a gentle shark who feels different from the other sharks in the ocean. Unlike his fierce counterparts, Bubba loves to explore, play, and make friends with all kinds of sea creatures. But Bubba often feels out of place and wishes he could fit in better with the other sharks. One day, Bubba sets out on a journey to discover what makes him special. Along the way, he encounters a colorful cast of underwater friends who help him see that being different is what makes him unique and wonderful. Through thrilling adventures and heartfelt moments, Bubba learns to embrace who he is and finds the courage to be proud of himself. Why Kids Will Love \"Bubba the Shark's Journey to Self-Acceptance Adventure\": 🌊 Exciting Underwater Adventures : Each page is filled with fun and exciting underwater escapades that captivate young readers and spark their imagination. ❤️ Powerful Message : Bubba's story teaches valuable lessons about self-acceptance, friendship, and celebrating differences, making it a meaningful read for children. 📖 Engaging and Easy to Read : Written in a captivating and accessible style, this book is perfect for young readers and helps foster a love for reading. 🎨 Beautiful Illustrations : Stunning and vibrant illustrations bring Bubba’s underwater world to life, making the story even more engaging and enjoyable. 🐠 Relatable Characters : Children will fall in love with Bubba and his diverse group of friends, each teaching important lessons about kindness, acceptance, and self-love. What Parents and Educators Are Saying: 🌟 \"A beautifully illustrated and touching story. Bubba's journey is inspiring and teaches children to embrace their uniqueness.\" - ★★★★★ 🌟 \"My kids adore Bubba! It's a wonderful book with an important message about self-acceptance and friendship.\" - ★★★★★",
+      "price": "$2",
+      "image": "https://public-files.gumroad.com/lxet39ilwc0qvbn2yje145i0xxty",
+      "previews": [
+        "https://public-files.gumroad.com/lxet39ilwc0qvbn2yje145i0xxty",
+        "https://public-files.gumroad.com/gh9p9k720r8tj8z4rcnrmcjj9k5c"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/BubbatheSharkJourney",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "JpBzUu9vo5wDI3b7ypvrzQ==",
+      "createdAt": "",
+      "name": "Easter ACTIVITY BOOK For Kids",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Hop into Fun with Our Easter Activity Book for Kids! Make This Easter Unforgettable with Hours of Fun and Learning! Introducing the perfect companion for an egg-citing Easter celebration—our \"Activity Book Easter\" for kids! Bursting with a variety of engaging activities, this book is designed to entertain, educate, and spark the creativity of young minds during the festive season. What’s Inside? 🎨 Easter-Themed Coloring Pages : Bring the magic of Easter to life with beautifully illustrated coloring pages featuring bunnies, eggs, chicks, and more. Perfect for unleashing your child's artistic talents. 🧠 Fun Questions to Boost Intelligence : Challenge and stimulate your child's intellect with fun and thought-provoking questions designed to enhance critical thinking and problem-solving skills. 🧩 Exciting Puzzles : Keep young minds active with a selection of puzzles, including mazes, word searches, and matching games that are both fun and educational. 📚 Reading and Storytime : Delight in charming Easter stories and reading exercises that promote literacy and a love for reading. ✏️ Writing Prompts and Activities : Encourage creativity and self-expression with fun writing prompts and journaling pages inspired by Easter themes. 🎲 Interactive Games and Activities : Enjoy a variety of games and activities that are perfect for family fun, playdates, or independent play. Why Choose Our Activity Book Easter? Educational and Entertaining : Each activity is crafted to be both fun and beneficial for your child's development. Vibrant and Engaging : Filled with colorful illustrations and exciting challenges to captivate your child's interest. Perfect for All Ages : Suitable for kids of various ages, making it a great gift for siblings or friends. Portable and Convenient : Ideal for travel, Easter outings, or cozy days at home, ensuring fun wherever you go. What Parents Are Saying: 🌟 \"A fantastic Easter activity book! My kids loved the coloring pages and puzzles. It's a great way to keep them engaged.\" - ★★★★★ 🌟 \"Educational and fun! This book made our Easter holiday extra special. Highly recommend!\" - ★★★★★",
+      "price": "$1.99",
+      "image": "https://public-files.gumroad.com/wkurbnjpv9vkenuh4wyumgglmo7z",
+      "previews": [
+        "https://public-files.gumroad.com/wkurbnjpv9vkenuh4wyumgglmo7z",
+        "https://public-files.gumroad.com/yv6whbglqqz9gpr7ta2dlmndk18n"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/EasterACTIVITYBOOK",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "Aia_-Skbo844U02mKYM3yw==",
+      "createdAt": "",
+      "name": "Activity Book Summer for kids",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Keep Your Kids Engaged and Entertained All Summer Long! Say goodbye to summer boredom with our vibrant and exciting \"Activity Book Summer\" for kids! Packed with a wide variety of fun and educational activities, this book is designed to keep young minds active, creative, and entertained during the sunny season. What’s Inside? 🎨 Creative Coloring Pages : Unleash your child’s inner artist with a plethora of beautiful summer-themed coloring pages that inspire creativity and relaxation. 🧩 Puzzles and Brain Teasers : Challenge young minds with engaging puzzles, mazes, and brain teasers that enhance problem-solving skills and cognitive development. 📚 Reading and Storytelling : Enjoy captivating short stories and reading exercises that encourage a love for reading and improve literacy skills. ✏️ Writing Prompts and Journaling : Spark your child’s imagination with fun writing prompts and journaling pages that help develop their writing skills and self-expression. 🎲 Games and Activities : Discover a variety of interactive games and activities that are perfect for playdates, road trips, and family bonding time. 🌟 DIY Crafts and Projects : Get hands-on with easy-to-follow DIY crafts and projects that foster creativity and provide hours of entertainment. Why Choose Our Activity Book Summer? Educational and Fun : Our activities are designed to be both fun and educational, ensuring that your child learns while they play. Engaging Content : Each page is filled with colorful illustrations and exciting challenges that capture and hold your child’s attention. Perfect for All Ages : Suitable for kids of all ages, our activity book is a great way to keep children of different skill levels entertained. Portable and Convenient : Ideal for travel, vacations, and on-the-go fun, this book is easy to carry and perfect for any summer adventure.",
+      "price": "$1.99",
+      "image": "https://public-files.gumroad.com/1izaoqcpr4sd4qiuz8075rbqsnwb",
+      "previews": [
+        "https://public-files.gumroad.com/1izaoqcpr4sd4qiuz8075rbqsnwb",
+        "https://public-files.gumroad.com/bod7kkv1rtalhwh18gxfc9jhm3fz"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/ActivityBookSummerforkids",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "C-fy1OOstQ9gKB1l2zwWtw==",
+      "createdAt": "",
+      "name": "The Hawk Boy's Adventure story",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Embark on an Epic Journey with \"The Hawk Boy's Adventure\"! Dive into the thrilling world of \"The Hawk Boy's Adventure,\" a spellbinding tale that will captivate readers of all ages. Follow the extraordinary journey of a young boy and his majestic hawk as they navigate through enchanted forests, ancient ruins, and mystical lands. Synopsis: When young Leo discovers a mysterious hawk with a message tied to its leg, he is thrust into an adventure beyond his wildest dreams. Guided by the wise and powerful bird, Leo uncovers secrets about his past and his unique connection to the hidden world of Valoria. Along the way, he encounters loyal friends, formidable foes, and magical creatures that challenge his courage and wit. As Leo and his hawk companion soar through perilous quests and uncover ancient mysteries, they learn about bravery, friendship, and the true meaning of destiny. Will Leo be able to fulfill his destiny and protect the realms from impending darkness? Why Readers Love \"The Hawk Boy's Adventure\": 🦅 Gripping Storyline : Each chapter is packed with suspense, action, and heartwarming moments that keep readers on the edge of their seats. 🌟 Rich World-Building : Immerse yourself in the beautifully crafted world of Valoria, filled with enchanting landscapes, mystical creatures, and ancient lore. 👦 Relatable Characters : Join Leo on his journey of self-discovery and adventure. Readers will connect with his bravery, determination, and the unbreakable bond with his hawk. 📖 Perfect for All Ages : Whether you’re a young reader or young at heart, \"The Hawk Boy’s Adventure\" offers timeless lessons and unforgettable experiences. 🎨 Stunning Illustrations : Featuring breathtaking illustrations that bring the story to life, adding a visual feast to the reading experience. What Readers are Saying: 🌟 \"An enchanting tale that kept me hooked from start to finish. A must-read for adventure lovers!\" - ★★★★★ 🌟 \"Leo's journey is both heartwarming and thrilling. The world of Valoria is so vividly described, it felt like I was there!\" - ★★★★★",
+      "price": "$2.99",
+      "image": "https://public-files.gumroad.com/rmbx30fdamapretwhn0o9zcf8dbv",
+      "previews": [
+        "https://public-files.gumroad.com/rmbx30fdamapretwhn0o9zcf8dbv",
+        "https://public-files.gumroad.com/s5ec9r4yy6ax6oje9nz7mejky8bm"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/hawkboyadventure",
+      "category": "books",
+      "published": true
+    },
+    {
+      "id": "KnHbXuw5HIPIK1SQgH9vUA==",
+      "createdAt": "",
+      "name": "2024 Elegant Floral Monthly Planner",
+      "description": "Create, Sell, and Grow with Premium Digital Products 🚀 Instant downloads. Real results. No fluff. Floral Monthly 2024 Planner - Your Stylish Companion for a Productive Year Stay organized and inspired throughout 2024 with our beautifully designed Floral Monthly Planner. Perfectly blending functionality with aesthetics, this planner is your go-to tool for planning, scheduling, and goal setting. Features: 🌸 Elegant Floral Design : Each month is adorned with unique floral artwork, bringing a touch of nature’s beauty to your daily planning. The vibrant, hand-crafted designs make this planner a joy to use and display. 📅 Monthly Layouts : Spacious monthly spreads provide ample room for marking important dates, appointments, and events. The clean, easy-to-read format helps you see your entire month at a glance. 📝 Goal Setting & Reflection : Each month begins with a dedicated page for goal setting and ends with a reflection page, helping you track your progress and stay motivated. 📖 High-Quality Paper : Our planner is made with premium, thick paper that resists ink bleed-through, ensuring your notes stay neat and legible. 📚 Durable Binding : The sturdy, lay-flat binding allows for easy writing and long-term durability, so your planner remains intact throughout the year. 🎨 Extra Planning Tools : Includes bonus pages for notes, contacts, and yearly overviews, plus inspirational quotes to keep you motivated all year long. 🔖 Compact & Portable : Sized to fit perfectly in your bag, this planner is your portable personal assistant, ready to help you stay organized on-the-go. Why Choose the Floral Monthly 2024 Planner? Perfect Gift : An ideal gift for students, professionals, and anyone who loves staying organized in style. Eco-Friendly : Printed on FSC-certified paper, this planner is as gentle on the environment as it is on your eyes. Customer Satisfaction : Join thousands of satisfied customers who love our planners for their blend of beauty and practicality.",
+      "price": "$3",
+      "image": "https://public-files.gumroad.com/nd1qlu6tqvtf47h0qtwgvf7yfhgk",
+      "previews": [
+        "https://public-files.gumroad.com/nd1qlu6tqvtf47h0qtwgvf7yfhgk",
+        "https://public-files.gumroad.com/zbnvqial9ybq4q1ck0rd7xw5z6v1"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/2024ElegantFloralMonthlyPlanner",
+      "category": "planning",
+      "published": true
+    },
+    {
+      "id": "vlMwc5lhuv5gNcseiywjsg==",
+      "createdAt": "",
+      "name": "30 Days Discover Rio de Janeiro Like Never Before",
+      "description": "Discover Rio de Janeiro Like Never Before with Our 30 Days Itinerary Travel Planner! Planning a month-long adventure in the vibrant city of Rio de Janeiro? Look no further! Our 30 Days Itinerary Travel Planner is your ultimate guide to experiencing the best of what this stunning Brazilian city has to offer. Whether you're a first-time visitor or a seasoned traveler, this planner will help you make the most of every moment in Rio. Features: 🌅 Comprehensive Daily Plans : Each day features a detailed itinerary filled with must-see attractions, local favorites, and hidden gems. From iconic landmarks like Christ the Redeemer and Sugarloaf Mountain to the vibrant beaches of Copacabana and Ipanema, we've got you covered. 🍽️ Dining and Nightlife Guide : Discover the best spots to savor authentic Brazilian cuisine, enjoy fresh seafood, and experience Rio’s famous nightlife. Our planner includes recommendations for every meal, ensuring you taste the true flavors of the city. 🚶 Cultural and Historical Insights : Immerse yourself in Rio's rich history and culture with visits to museums, historic sites, and cultural landmarks. Each entry includes background information and tips to enhance your experience. 🌿 Outdoor Adventures : Explore the natural beauty of Rio with suggested hikes, beach days, and excursions to nearby islands. Our planner ensures you don’t miss out on the breathtaking landscapes and outdoor activities. 🎉 Festivals and Events : Stay updated on Rio's vibrant calendar of festivals and events. From the electrifying Carnival to local street parties, you’ll always know where to go for the best celebrations. 📅 Flexible and Customizable : While our planner offers a structured itinerary, it also provides flexibility for you to customize your experience based on your interests and pace. Mix and match activities to create your perfect trip. 📝 Travel Tips and Safety : Packed with practical advice on transportation, safety, and local customs, our planner helps you navigate Rio with confidence and ease. Why Choose Our 30 Days Itinerary Travel Planner? Expertly Curated : Created by travel experts who know Rio inside and out, ensuring you get an authentic and enriching experience. User-Friendly Layout : Easy-to-follow daily plans and maps make navigating the city a breeze. Save Time and Stress : No more endless research or planning—everything you need is right here in one place. Perfect for All Travelers : Whether you’re traveling solo, as a couple, or with family and friends, this planner is designed to suit all types of travelers.",
+      "price": "$4.99",
+      "image": "https://public-files.gumroad.com/4e6laptxux5h9gpl0ic5vddf0jun",
+      "previews": [
+        "https://public-files.gumroad.com/4e6laptxux5h9gpl0ic5vddf0jun",
+        "https://public-files.gumroad.com/bwn31p2ebuyr3gu4l85cso0p75sc"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/30DaysDiscoverRiodeJaneiro",
+      "category": "planning",
+      "published": true
+    },
+    {
+      "id": "c0-AnctkuH5qdql0bIhDzg==",
+      "createdAt": "",
+      "name": "8 Days Korea Travel Itinerary Planner",
+      "description": "Unlock the Best of Korea with Our 8 Days Itinerary Travel Planner! Dreaming of exploring the vibrant culture, stunning landscapes, and rich history of Korea? Our 8 Days Itinerary Travel Planner is your ultimate guide to experiencing the best that this fascinating country has to offer. Perfectly crafted for both first-time visitors and seasoned travelers, this planner ensures you won't miss a single highlight. Features: 🏯 Detailed Daily Itineraries : Each day is meticulously planned to provide a perfect blend of must-see attractions and hidden gems. From the bustling streets of Seoul to the serene temples of Busan, our planner covers it all. 🍜 Culinary Adventures : Discover Korea’s diverse food scene with recommendations for the best places to enjoy traditional dishes, street food, and contemporary cuisine. Each meal becomes a memorable experience. 🎨 Cultural and Historical Exploration : Dive into Korea’s rich history and vibrant culture with visits to palaces, museums, and cultural landmarks. Our planner includes insightful background information to enhance your understanding and appreciation. 🏞️ Natural Beauty and Outdoor Activities : Experience Korea’s stunning natural landscapes with suggested hikes, beach visits, and scenic spots. Whether it’s the picturesque Bukchon Hanok Village or the breathtaking views from N Seoul Tower, nature lovers will be delighted. 🎉 Festivals and Local Events : Stay in the loop with Korea’s dynamic calendar of festivals and local events. From the colorful celebrations of Seoul’s festivals to the lively markets of Busan, you’ll always know where to go for the best experiences. 📅 Flexible and Customizable : While our planner offers a structured itinerary, it also provides the flexibility to customize your journey. Tailor each day to your interests and pace for a truly personalized adventure. ✈️ Travel Tips and Essential Information : Packed with practical advice on transportation, accommodation, local customs, and safety tips, our planner helps you navigate Korea with ease and confidence. Why Choose Our 8 Days Itinerary Travel Planner? Expertly Curated : Created by travel experts with extensive knowledge of Korea, ensuring an authentic and enriching experience. User-Friendly Layout : Easy-to-follow daily plans and maps make exploring Korea a breeze. Save Time and Stress : Eliminate the hassle of research and planning—everything you need is right here in one place. Ideal for All Travelers : Whether you’re traveling solo, as a couple, or with family and friends, this planner is designed to suit all types of travelers.",
+      "price": "$4.99",
+      "image": "https://public-files.gumroad.com/bnd77q4o1nmxow9wqjjb9ps6aspw",
+      "previews": [
+        "https://public-files.gumroad.com/bnd77q4o1nmxow9wqjjb9ps6aspw",
+        "https://public-files.gumroad.com/ueo06za8lmhm53a93i7944mnszq0"
+      ],
+      "url": "https://dtproducts.gumroad.com/l/8DaysKoreaItinerary",
+      "category": "planning",
       "published": true
     }
   ]
