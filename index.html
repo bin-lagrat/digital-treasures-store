@@ -1944,7 +1944,7 @@ html,body{
    .split(/\n+/)
    .map(line=>line.replace(/^\s*(?:[-*]|\d+[.)])\s*/,'').replace(/\s*---+\s*/g,'').trim())
    .filter(Boolean);
-  const items=[];
+  let items=[];
   lines.forEach(line=>{
    const colon=line.match(/^(.{3,65}:)\s+(.+)$/);
    if(colon){
