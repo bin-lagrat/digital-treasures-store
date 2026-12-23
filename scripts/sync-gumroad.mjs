@@ -14,8 +14,6 @@ async function gumroadGet(url) {
   return payload;
 }
 
-// Gumroad returns ten products per page. Follow next_page_url so older products
-// are never silently left out of the storefront.
 async function getAllProducts() {
   let next = apiBase + "/products";
   const all = [];
@@ -41,18 +39,18 @@ const decode = value => String(value || "")
   .replace(/&#39;|&apos;/gi, "'")
   .replace(/&lt;/gi, "<")
   .replace(/&gt;/gi, ">");
-const clean = (value = "") => decode(value).replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+const clean = (value = "") => decode(value).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const imageUrlsFromHtml = html => {
   const found = [];
-  const pattern = /<img\\b[^>]*(?:src|data-src)\\s*=\\s*["']([^"']+)["'][^>]*>/gi;
+  const pattern = /<img\b[^>]*(?:src|data-src)\s*=\s*["']([^"']+)["'][^>]*>/gi;
   for (const match of String(html || "").matchAll(pattern)) {
     const url = decode(match[1]).trim();
-    if (/^https:\\/\\/public-files\\.gumroad\\.com\\//i.test(url)) found.push(url);
+    if (/^https:\/\/public-files\.gumroad\.com\//i.test(url)) found.push(url);
   }
   return found;
 };
 const uniqueImages = values => [...new Set(values.filter(url =>
-  typeof url === "string" && /^https:\\/\\/public-files\\.gumroad\\.com\\//i.test(url)
+  typeof url === "string" && /^https:\/\/public-files\.gumroad\.com\//i.test(url)
 ))];
 
 const categoryFor = p => {
@@ -113,6 +111,6 @@ await writeFile("gumroad-products.json", JSON.stringify({
   generatedAt: new Date().toISOString(),
   count: products.length,
   products
-}, null, 2) + "\\n");
+}, null, 2) + "\n");
 
 console.log("Synced " + products.length + " published Gumroad products with product galleries.");
