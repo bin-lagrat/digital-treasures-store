@@ -1440,6 +1440,48 @@ html,body{
   #productGrid .card:hover{transform:none!important}
 }
 
+
+/* Payment reassurance ribbon + expanded storefront-style product detail view */
+.payment-assurance{position:relative;z-index:1;padding:23px 24px;background:#fff;border-top:1px solid #f0e7ee;border-bottom:1px solid #eee5ec}
+.payment-assurance-inner{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:18px}
+.payment-assurance-item{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+.payment-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #f0d9e9;border-radius:12px;background:linear-gradient(145deg,#fff8fd,#fff);color:#b45b9d;font:700 20px var(--display);box-shadow:0 5px 14px rgba(150,75,130,.07)}
+.payment-assurance-item b,.payment-assurance-item small{display:block}
+.payment-assurance-item b{color:#29222a;font:700 10px var(--display);letter-spacing:-.01em}
+.payment-assurance-item small{margin-top:4px;color:#89808a;font:500 8px/1.45 var(--sans)}
+.payment-separator{height:30px;width:1px;background:#eee5ec;justify-self:center}
+.dialog{width:min(1120px,100%)!important;max-height:94vh!important;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)!important;gap:30px 42px!important;align-items:start!important;padding:48px!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:23px!important;background:linear-gradient(145deg,#fff 0%,#fff 68%,#fff8fd 100%)!important;box-shadow:0 32px 100px rgba(15,10,16,.34)!important}
+.dialog-visual{align-self:start!important}
+.dialog-image{min-height:440px!important;padding:28px!important;border-radius:19px!important;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f8f0f6 65%,#eee7ed 100%)!important}
+.dialog-image img{height:390px!important}
+.dialog-thumbnails{display:flex;gap:9px;overflow-x:auto;padding:13px 2px 5px;scrollbar-width:thin}
+.dialog-thumb{width:62px!important;height:66px!important;flex:0 0 62px!important;border-radius:9px!important;border:1px solid #eee5ec!important;background:#fff!important;padding:4px!important;cursor:pointer!important;transition:border-color .2s,transform .2s,box-shadow .2s!important}
+.dialog-thumb.active{border:2px solid #d77abd!important;box-shadow:0 4px 13px rgba(185,75,158,.13)!important}
+.dialog-thumb:hover{transform:translateY(-2px)}
+.dialog-thumb img{width:100%;height:100%;object-fit:contain}
+.detail-gallery-note{display:flex;align-items:center;gap:7px;margin:12px 2px 0;color:#8b818a;font:500 9px var(--sans)}
+.detail-gallery-note span{color:#c46aa9}
+.dialog-content{align-self:center!important;padding:10px 0 0!important}
+.dialog-kicker{font-size:8px!important;letter-spacing:.2em!important}
+.dialog-category{margin-top:15px!important}
+.dialog h2{font-size:clamp(30px,3.3vw,45px)!important;line-height:1.08!important;margin:15px 0 10px!important;overflow-wrap:anywhere}
+.detail-rating-note{display:flex;align-items:center;gap:7px;color:#857985;font:500 9px var(--sans)}
+.detail-rating-note span{color:#bd6ba8}
+.dialog-benefits{gap:8px!important;margin-top:24px!important}
+.dialog-benefits span{padding:9px 11px!important;font-size:8px!important;border-radius:9px!important}
+.buy-row{margin-top:27px!important;padding-top:22px!important;gap:15px!important}
+.dialog-price{font:700 30px var(--display)!important;letter-spacing:-.05em}
+.buy-row .btn{min-height:52px!important;padding:0 22px!important;border-radius:999px!important;gap:9px!important;white-space:nowrap}
+.buy-row .btn span{font-size:15px}
+.secure-note{max-width:390px;margin-top:14px!important;font-size:9px!important;line-height:1.75!important}
+.detail-mini-trust{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:17px;padding-top:15px;border-top:1px solid #f0e8ef;color:#807781;font:600 8px var(--sans)}
+.detail-mini-trust span:first-child{color:#a65b91}
+.dialog-details{grid-column:1/-1;display:grid;grid-template-columns:.42fr 1fr;gap:30px;padding:24px 0 0;border-top:1px solid #eee6ed}
+.detail-section-kicker{color:#b36a9f;font:700 8px var(--sans);letter-spacing:.19em}
+.dialog-details h3{margin:8px 0 0;color:#211b20;font:700 19px var(--display);letter-spacing:-.04em}
+.dialog-details p{margin:0!important;color:#69616b!important;font:400 12px/1.95 var(--sans)!important;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:760px){.payment-assurance{padding:18px 15px}.payment-assurance-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}.payment-separator{display:none}.payment-assurance-item{justify-content:flex-start;gap:9px}.payment-symbol{width:33px;height:33px;flex-basis:33px;border-radius:10px;font-size:17px}.payment-assurance-item b{font-size:9px}.payment-assurance-item small{font-size:7px}.dialog{grid-template-columns:1fr!important;gap:16px!important;padding:22px 18px!important;max-height:95vh!important;border-radius:18px!important}.dialog-image{min-height:230px!important;max-height:300px!important;padding:15px!important}.dialog-image img{height:255px!important}.dialog-content{padding:0!important}.dialog h2{font-size:28px!important}.dialog-benefits{margin-top:15px!important}.buy-row{margin-top:17px!important;padding-top:15px!important}.dialog-price{font-size:25px!important}.buy-row .btn{min-height:47px!important;padding:0 15px!important;font-size:8px!important}.dialog-details{grid-column:1;grid-template-columns:1fr;gap:10px;padding-top:18px}.dialog-details p{font-size:11px!important}.detail-mini-trust{margin-top:12px}}
+@media(max-width:390px){.payment-assurance-inner{grid-template-columns:1fr 1fr}.payment-assurance-item{gap:7px}.payment-assurance-item small{font-size:6.5px}.buy-row{align-items:flex-start!important;flex-direction:column!important}.buy-row .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -1479,6 +1521,7 @@ html,body{
 </section>
 </div>
 <div class="marquee"><div class="wrap marquee-track"><span>Plan with intention <i>✳</i></span><span>Learn something new <i>✳</i></span><span>Create a little joy <i>✳</i></span><span>Make everyday count <i>✳</i></span></div></div>
+<div class="payment-assurance" aria-label="Payment and delivery information"><div class="payment-assurance-inner"><div class="payment-assurance-item"><span class="payment-symbol payment-lock">⌑</span><span><b>Secure checkout</b><small>Payments handled by Gumroad</small></span></div><i class="payment-separator"></i><div class="payment-assurance-item"><span class="payment-symbol">↗</span><span><b>Payment options</b><small>Shown at checkout for your location</small></span></div><i class="payment-separator"></i><div class="payment-assurance-item"><span class="payment-symbol">↓</span><span><b>Instant digital access</b><small>Your files, ready after purchase</small></span></div><i class="payment-separator"></i><div class="payment-assurance-item"><span class="payment-symbol">✳</span><span><b>No shipping needed</b><small>Everything is delivered digitally</small></span></div></div></div>
 <section class="editorial-bridge" aria-label="The Digital Treasures approach">
  <div class="editorial-bridge-inner">
   <div class="bridge-intro">
@@ -1743,7 +1786,7 @@ html,body{
   </footer>
  </div>
 </section>
-<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview pages"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span></div><div class="dialog-content"><div class="dialog-kicker">Digital Treasures · A closer look</div><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant delivery</span><span><i>♡</i> Secure checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this digital product ↗</a></div><small class="secure-note">Secure checkout and instant digital delivery are handled by Gumroad.</small></div></section></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><div class="dialog-kicker">THE DIGITAL TREASURES EDIT</div><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure Gumroad checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">You will complete your purchase through Gumroad. Available payment methods are shown at checkout and may vary by location.</small><div class="detail-mini-trust"><span>✓ Secure checkout</span><span>✓ Digital delivery</span><span>✓ No physical shipping</span></div></div><div class="dialog-details"><div><span class="detail-section-kicker">A CLOSER LOOK</span><h3>Product details</h3></div><p id="dialogDescription"></p></div></section></div>
 <div class="preview-lightbox" id="previewLightbox" aria-hidden="true"><button class="preview-lightbox-close" id="closePreview" type="button" aria-label="Close enlarged preview">×</button><img id="lightboxImage" src="" alt=""><span class="lightbox-hint">CLICK OUTSIDE OR PRESS ESC TO CLOSE</span></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
