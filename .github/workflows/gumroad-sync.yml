@@ -2,6 +2,11 @@ name: Sync Gumroad products
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-gumroad.mjs"
+      - ".github/workflows/gumroad-sync.yml"
   schedule:
     - cron: "*/15 * * * *"
 
