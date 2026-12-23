@@ -1915,7 +1915,7 @@ html,body{
  } catch(error){console.warn('Gumroad catalog sync is not available yet:',error);}
  window.__gumroadCatalogReady=true;window.dispatchEvent(new Event('gumroad-catalog-ready'));
  const modal=document.getElementById('modal'),img=document.getElementById('dialogImage'),name=document.getElementById('dialogTitle'),desc=document.getElementById('dialogDescription'),price=document.getElementById('dialogPrice'),buy=document.getElementById('buyLink');let previous=null;
- function renderProductDetails(container,raw){
+ function renderProductDetails(container,raw,excludedItems=[]){
   if(!container)return;
   container.replaceChildren();
   const source=String(raw||'').trim();
@@ -1963,6 +1963,18 @@ html,body{
   });
   const list=document.createElement('ul');
   list.className='detail-heart-list';
+  const excluded=new Set((excludedItems||[]).map(item=>String(item).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim()));
+  items=items.filter(item=>{
+   const normalized=String(item).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+   return normalized&&!excluded.has(normalized)&&!/^inside you will find$|^what'?s inside$|^what'?s included$|^features$/.test(normalized);
+  });
+  if(!items.length){
+   const note=document.createElement('p');
+   note.className='detail-empty';
+   note.textContent='See the What’s Included section above for the contents of this product.';
+   container.appendChild(note);
+   return;
+  }
   items.forEach(item=>{
    const li=document.createElement('li');
    li.textContent=item;
@@ -2012,8 +2024,9 @@ html,body{
    li.textContent=item;
    container.appendChild(li);
   });
+  return items;
  }
- function openProduct(key){const p=products[key];if(!p)return;previous=document.activeElement;img.src=p.image;img.alt=p.title;name.textContent=p.title;renderProductDetails(desc,p.description);renderWhatsIncluded(document.getElementById("dialogIncluded"),p.description);price.textContent=p.price;buy.href=p.url;const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();(p.previews||[]).forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>{img.src=url;thumbs.querySelectorAll('.dialog-thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(caption)caption.textContent='PRODUCT GALLERY · IMAGE '+(index+1)+' OF '+(p.previews||[]).length});thumbs.appendChild(b)});thumbs.hidden=!p.previews||!p.previews.length}if(caption)caption.textContent=p.previews&&p.previews.length?'PRODUCT GALLERY · '+p.previews.length+' IMAGES':'PRODUCT COVER';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
+ function openProduct(key){const p=products[key];if(!p)return;previous=document.activeElement;img.src=p.image;img.alt=p.title;name.textContent=p.title;const includedItems=renderWhatsIncluded(document.getElementById("dialogIncluded"),p.description);renderProductDetails(desc,p.description,includedItems);price.textContent=p.price;buy.href=p.url;const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();(p.previews||[]).forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>{img.src=url;thumbs.querySelectorAll('.dialog-thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(caption)caption.textContent='PRODUCT GALLERY · IMAGE '+(index+1)+' OF '+(p.previews||[]).length});thumbs.appendChild(b)});thumbs.hidden=!p.previews||!p.previews.length}if(caption)caption.textContent=p.previews&&p.previews.length?'PRODUCT GALLERY · '+p.previews.length+' IMAGES':'PRODUCT COVER';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
  function closeProduct(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(previous)previous.focus()}
  document.querySelectorAll('[data-product]').forEach(el=>el.addEventListener('click',()=>openProduct(el.dataset.product)));
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeProduct));
