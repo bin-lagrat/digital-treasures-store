@@ -25,6 +25,11 @@ function createDownloadToken() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+function isDownloadActive(expiresAt) {
+  const expiry = typeof expiresAt === "string" ? Date.parse(expiresAt) : NaN;
+  return Number.isFinite(expiry) && expiry > Date.now();
+}
+
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
   return {
@@ -121,7 +126,7 @@ export default {
       let order;
       try {
         order = await env.DB.prepare(
-          "SELECT id, amount, payment_status, transaction_id, download_token FROM orders WHERE id = ?"
+          "SELECT id, amount, payment_status, transaction_id, download_token, download_expires_at FROM orders WHERE id = ?"
         ).bind(verifyMatch[1]).first();
       } catch {
         return json({ error: "Could not retrieve order." }, 500, request);
@@ -129,10 +134,13 @@ export default {
 
       if (!order) return json({ error: "Order not found." }, 404, request);
       if (order.payment_status === "paid") {
+        const downloadActive = order.download_token && isDownloadActive(order.download_expires_at);
         return json({
           paymentStatus: "paid",
-          message: "This order is already marked as paid.",
-          downloadUrl: order.download_token ? `/api/download/${order.download_token}` : null
+          message: downloadActive
+            ? "This order is already marked as paid."
+            : "The download link has expired. Please contact support.",
+          downloadUrl: downloadActive ? `/api/download/${order.download_token}` : null
         }, 200, request);
       }
 
@@ -190,7 +198,8 @@ export default {
         const update = await env.DB.prepare(
           `UPDATE orders
              SET transaction_id = ?, payment_status = 'paid', paid_at = CURRENT_TIMESTAMP,
-                 download_token = COALESCE(download_token, ?)
+                 download_token = COALESCE(download_token, ?),
+                 download_expires_at = COALESCE(download_expires_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+24 hours'))
            WHERE id = ?
              AND payment_status = 'pending'
              AND transaction_id IS NULL
@@ -199,14 +208,17 @@ export default {
 
         if (update.meta?.changes !== 1) {
           const latest = await env.DB.prepare(
-            "SELECT payment_status, transaction_id, download_token FROM orders WHERE id = ?"
+            "SELECT payment_status, transaction_id, download_token, download_expires_at FROM orders WHERE id = ?"
           ).bind(order.id).first();
 
           if (latest?.payment_status === "paid" && latest.transaction_id === txid.toLowerCase()) {
+            const downloadActive = latest.download_token && isDownloadActive(latest.download_expires_at);
             return json({
               paymentStatus: "paid",
-              message: "Payment confirmed.",
-              downloadUrl: latest.download_token ? `/api/download/${latest.download_token}` : null
+              message: downloadActive
+                ? "Payment confirmed."
+                : "The download link has expired. Please contact support.",
+              downloadUrl: downloadActive ? `/api/download/${latest.download_token}` : null
             }, 200, request);
           }
           return json({ error: "This transaction ID has already been used or the order has changed." }, 409, request);
@@ -230,10 +242,13 @@ export default {
 
       try {
         const order = await env.DB.prepare(
-          "SELECT id FROM orders WHERE download_token = ? AND payment_status = 'paid'"
+          "SELECT id, download_expires_at FROM orders WHERE download_token = ? AND payment_status = 'paid'"
         ).bind(downloadMatch[1]).first();
 
         if (!order) return json({ error: "Download link is invalid or payment is not confirmed." }, 404, request);
+        if (!isDownloadActive(order.download_expires_at)) {
+          return json({ error: "Download link has expired. Please contact support." }, 410, request);
+        }
 
         const blobResponse = await fetch(
           `https://api.github.com/repos/bin-lagrat/digital-treasures-files/git/blobs/${GITHUB_FILE_BLOB_SHA}`,
