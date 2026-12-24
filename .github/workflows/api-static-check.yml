@@ -32,6 +32,9 @@ jobs:
       - name: Run isolated local API runtime smoke tests
         run: node api/tests/runtime-smoke.mjs
 
+      - name: Run isolated Gumroad attachment delivery tests
+        run: node api/tests/gumroad-files-smoke.mjs
+
       - name: Validate published product catalog
         run: |
           node --input-type=module <<'NODE'
