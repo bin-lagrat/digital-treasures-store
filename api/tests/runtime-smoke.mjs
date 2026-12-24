@@ -49,7 +49,7 @@ if (findMatchingUsdtTransfer(null, simulatedTxid, simulatedWallet, simulatedCont
 }
 
 
-async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
+async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidAlreadyUsed = false) {
   const orderId = "66666666-6666-4666-8666-666666666666";
   const txid = "7".repeat(64);
   const order = {
@@ -61,6 +61,7 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
     download_token: "a".repeat(64),
     download_expires_at: null
   };
+  const existingTransactionIds = new Set(txidAlreadyUsed ? [txid] : []);
   const db = {
     prepare(sql) {
       return {
@@ -74,7 +75,8 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
             async run() {
               if (!sql.includes("UPDATE orders")) throw new Error("Unexpected mock D1 run() query: " + sql);
               const [usedTxid, token, id, duplicateTxid] = args;
-              if (order.id === id && order.payment_status === "pending" && !order.transaction_id && usedTxid === duplicateTxid) {
+              if (order.id === id && order.payment_status === "pending" && !order.transaction_id && usedTxid === duplicateTxid && !existingTransactionIds.has(usedTxid)) {
+                existingTransactionIds.add(usedTxid);
                 order.transaction_id = usedTxid;
                 order.payment_status = "paid";
                 order.download_token = order.download_token || token;
@@ -128,8 +130,14 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
         throw new Error("A matching simulated transfer did not complete the paid-order transition.");
       }
       if (payload.downloadUrl !== null) throw new Error("Non-My Planner payment unexpectedly received the legacy download URL.");
-    } else if (payload.paymentStatus !== "pending" || order.payment_status !== "pending" || order.transaction_id !== null) {
-      throw new Error("A mismatched simulated transfer changed the order payment state.");
+    } else if (expectedStatus === 202) {
+      if (payload.paymentStatus !== "pending" || order.payment_status !== "pending" || order.transaction_id !== null) {
+        throw new Error("A mismatched simulated transfer changed the order payment state.");
+      }
+    } else if (expectedStatus === 409) {
+      if (!payload.error?.includes("already been used") || order.payment_status !== "pending" || order.transaction_id !== null) {
+        throw new Error("A reused simulated TXID was not rejected while leaving the order unpaid.");
+      }
     }
   } finally {
     globalThis.fetch = originalFetch;
@@ -139,6 +147,7 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
 const nonPlannerProductIdForVerifyTest = "runtime-test-product";
 await runPaymentVerifyIntegration(19000000, 200);
 await runPaymentVerifyIntegration(18999999, 202);
+await runPaymentVerifyIntegration(19000000, 409, true);
 
 const schema = `CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
@@ -274,7 +283,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching, full Worker payment-verification integration (successful paid transition and mismatched-amount pending state using mocked TronGrid and D1), and one-time TXID claim enforcement in isolated D1.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching, full Worker payment-verification integration (successful paid transition, mismatched-amount pending state, and reused-TXID rejection using mocked TronGrid and D1), and one-time TXID claim enforcement in isolated D1.");
 } finally {
   worker.kill("SIGTERM");
 }
