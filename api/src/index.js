@@ -1,5 +1,6 @@
 import gumroadCatalog from "../../gumroad-products.json";
 import { getFreshGumroadFiles } from "./gumroad-files.mjs";
+import { findMatchingUsdtTransfer } from "./tron-transfer.mjs";
 
 // Build the server-side checkout catalog from published Gumroad products only.
 // Prices are fixed at their listed USD value in USDT; "$3+" uses its $3 minimum.
@@ -220,14 +221,8 @@ if (request.method === "GET" && path === "/health") {
 
           const tronData = await tronResponse.json();
           const transfers = Array.isArray(tronData.data) ? tronData.data : [];
-          matchedTransfer = transfers.find((item) =>
-            item.type === "Transfer" &&
-            typeof item.transaction_id === "string" &&
-            item.transaction_id.toLowerCase() === txid.toLowerCase() &&
-            item.to === RECEIVING_WALLET &&
-            item.token_info?.address === USDT_CONTRACT &&
-            /^\d+$/.test(String(item.value || "")) &&
-            BigInt(item.value) === BigInt(Math.round(Number(order.amount) * (10 ** USDT_DECIMALS)))
+          matchedTransfer = findMatchingUsdtTransfer(
+            transfers, txid, RECEIVING_WALLET, USDT_CONTRACT, order.amount
           );
 
           if (matchedTransfer) break;
