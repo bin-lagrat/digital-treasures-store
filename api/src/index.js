@@ -61,7 +61,37 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(request) });
     }
 
-        if (request.method === "GET" && path === "/health") {
+        if (request.method === "GET" && path === "/health/gumroad-files") {
+  if (!env.GUMROAD_ACCESS_TOKEN) {
+    return json({ ok: false, gumroad: "token_not_configured" }, 503, request);
+  }
+  try {
+    const productId = "C-lYYbH0VxbGVykPvWFdqQ==";
+    const gumroadUrl = new URL("https://api.gumroad.com/v2/products/" + encodeURIComponent(productId));
+    gumroadUrl.searchParams.set("access_token", env.GUMROAD_ACCESS_TOKEN);
+    const response = await fetch(gumroadUrl.toString(), { headers: { "Accept": "application/json" } });
+    if (!response.ok) {
+      return json({ ok: false, gumroad: "product_read_error", status: response.status }, 502, request);
+    }
+    const data = await response.json();
+    const product = data.product || {};
+    const files = Array.isArray(product.files) ? product.files : [];
+    return json({
+      ok: data.success === true,
+      gumroad: data.success === true ? "product_read" : "unexpected_api_response",
+      productFilesReturned: files.length,
+      files: files.map(file => ({
+        name: file.name || null,
+        hasDownloadUrl: typeof file.url === "string" && file.url.startsWith("https://"),
+        hasFileUrl: typeof file.file_url === "string" && file.file_url.startsWith("https://")
+      }))
+    }, 200, request);
+  } catch {
+    return json({ ok: false, gumroad: "connection_failed" }, 503, request);
+  }
+}
+
+if (request.method === "GET" && path === "/health") {
       try {
         await env.DB.prepare("SELECT 1").first();
         return json({ ok: true, database: "connected", paymentVerificationConfigured: Boolean(env.TRONGRID_API_KEY) }, 200, request);
