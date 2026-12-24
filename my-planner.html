@@ -96,6 +96,37 @@ previewImages.forEach((src,index)=>{const b=document.createElement('button');b.t
 
 
 const orderForm=document.getElementById('orderForm');
+const SAVED_ORDER_KEY='digitalTreasuresMyPlannerOrderId';
+
+function showSavedOrder(order){
+  document.getElementById('orderNumber').textContent=order.id;
+  document.getElementById('orderState').textContent='Payment status: '+order.payment_status;
+  document.getElementById('paymentInstructions').hidden=false;
+  orderForm.hidden=true;
+  if(order.payment_status==='paid'){
+    document.getElementById('verifyMessage').textContent='Your order is marked as paid. If the download button is not visible, contact support with your order number.';
+    document.getElementById('verifyPaymentForm').hidden=true;
+  }
+}
+
+async function restoreSavedOrder(){
+  const savedOrderId=localStorage.getItem(SAVED_ORDER_KEY);
+  if(!savedOrderId) return;
+  try{
+    const response=await fetch('https://digital-treasures-api.lionforest2017.workers.dev/api/orders/'+encodeURIComponent(savedOrderId));
+    if(response.status===404){
+      localStorage.removeItem(SAVED_ORDER_KEY);
+      return;
+    }
+    if(!response.ok) throw new Error('Could not restore your saved order.');
+    const data=await response.json();
+    if(data.order && data.order.id===savedOrderId) showSavedOrder(data.order);
+  }catch(error){
+    document.getElementById('orderMessage').textContent='Your saved order could not be loaded right now. Please refresh this page to try again.';
+  }
+}
+restoreSavedOrder();
+
 orderForm.addEventListener('submit',async(event)=>{
   event.preventDefault();
   const button=document.getElementById('createOrder');
@@ -112,6 +143,7 @@ orderForm.addEventListener('submit',async(event)=>{
     });
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||'Could not create your order.');
+    localStorage.setItem(SAVED_ORDER_KEY,data.orderId);
     document.getElementById('orderNumber').textContent=data.orderId;
     document.getElementById('orderState').textContent='Payment status: '+data.paymentStatus;
     document.getElementById('confirmPayment').href='https://www.instagram.com/digital_treasure24/';
