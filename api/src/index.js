@@ -76,15 +76,40 @@ export default {
     const data = await response.json();
     const product = data.product || {};
     const files = Array.isArray(product.files) ? product.files : [];
+    const fileChecks = [];
+    for (const file of files) {
+      const item = {
+        name: file.name || null,
+        hasDownloadUrl: typeof file.url === "string" && file.url.startsWith("https://"),
+        hasFileUrl: typeof file.file_url === "string" && file.file_url.startsWith("https://"),
+        downloadTest: "not_tested"
+      };
+      if (item.hasDownloadUrl) {
+        try {
+          const downloadResponse = await fetch(file.url, {
+            method: "GET",
+            headers: { "Range": "bytes=0-0" },
+            redirect: "follow"
+          });
+          item.downloadTest = {
+            reachable: downloadResponse.ok,
+            status: downloadResponse.status,
+            contentType: downloadResponse.headers.get("content-type"),
+            contentRange: downloadResponse.headers.get("content-range"),
+            contentLength: downloadResponse.headers.get("content-length")
+          };
+          if (downloadResponse.body) await downloadResponse.body.cancel();
+        } catch {
+          item.downloadTest = { reachable: false, error: "download_request_failed" };
+        }
+      }
+      fileChecks.push(item);
+    }
     return json({
       ok: data.success === true,
       gumroad: data.success === true ? "product_read" : "unexpected_api_response",
       productFilesReturned: files.length,
-      files: files.map(file => ({
-        name: file.name || null,
-        hasDownloadUrl: typeof file.url === "string" && file.url.startsWith("https://"),
-        hasFileUrl: typeof file.file_url === "string" && file.file_url.startsWith("https://")
-      }))
+      files: fileChecks
     }, 200, request);
   } catch {
     return json({ ok: false, gumroad: "connection_failed" }, 503, request);
