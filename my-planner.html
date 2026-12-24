@@ -65,6 +65,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
   <button class="cta" id="verifyPaymentButton" type="submit">VERIFY PAYMENT</button>
   <p class="notice" id="verifyMessage" role="status" aria-live="polite">After sending the exact amount, paste your transaction ID here.</p>
 </form>
+<a class="cta" id="downloadPlanner" href="#" style="display:none" rel="nofollow">DOWNLOAD YOUR PLANNER ↓</a>
 <a class="cta" id="confirmPayment" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">CONTACT SUPPORT · SEND TXID ↗</a>
 <p class="notice"><strong>Important:</strong> Your order is currently pending. Payment verification is manual at this stage; automatic blockchain verification and instant file delivery are not active yet. Do not send funds until you are ready.</p>
 </div>
@@ -144,7 +145,14 @@ document.getElementById('verifyPaymentForm').addEventListener('submit',async(eve
     const data=await response.json();
     if(data.paymentStatus==='paid'){
       document.getElementById('orderState').textContent='Payment status: paid';
-      message.textContent='Payment confirmed successfully. Your order is marked as paid. Download delivery will be enabled separately.';
+      const downloadButton=document.getElementById('downloadPlanner');
+      if(data.downloadUrl){
+        downloadButton.href='https://digital-treasures-api.lionforest2017.workers.dev'+data.downloadUrl;
+        downloadButton.style.display='flex';
+        message.textContent='Payment confirmed successfully. Your planner is ready to download below.';
+      }else{
+        message.textContent='Payment is confirmed, but the secure download link is not available yet. Please contact support.';
+      }
       document.getElementById('transactionId').readOnly=true;
       button.hidden=true;
     }else if(response.status===202){
