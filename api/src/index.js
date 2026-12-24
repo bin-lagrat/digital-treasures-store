@@ -1,4 +1,4 @@
-// Redeploy: ensure the production TRONGRID_API_KEY secret is available to this Worker version.
+// Trigger a fresh production deployment after rotating the TRONGRID_API_KEY runtime secret.
 const PRODUCT = {
   "my-planner": {
     name: "My Planner",
