@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "digital-treasures-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-24",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "digital-treasures-db",
+      "database_id": "d418c326-3524-4033-bfa6-b44195fedd20"
+    }
+  ]
+}
