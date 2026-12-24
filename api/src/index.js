@@ -49,7 +49,11 @@ function isDownloadActive(expiresAt) {
 
 function safeDownloadName(value, fallback = "download") {
   const name = String(value || fallback)
-    .replace(/[\\\\/\\r\\n\\0]/g, "_")
+    .replaceAll("/", "_")
+    .replaceAll("\\", "_")
+    .replaceAll("\\r", "_")
+    .replaceAll("\\n", "_")
+    .replaceAll("\\0", "_")
     .replace(/[<>:"|?*]/g, "_")
     .trim()
     .slice(0, 180);
