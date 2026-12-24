@@ -185,7 +185,7 @@ if (request.method === "GET" && path === "/health") {
       let order;
       try {
         order = await env.DB.prepare(
-          "SELECT id, amount, payment_status, transaction_id, download_token, download_expires_at FROM orders WHERE id = ?"
+          "SELECT id, product_id, amount, payment_status, transaction_id, download_token, download_expires_at FROM orders WHERE id = ?"
         ).bind(verifyMatch[1]).first();
       } catch {
         return json({ error: "Could not retrieve order." }, 500, request);
@@ -199,7 +199,7 @@ if (request.method === "GET" && path === "/health") {
           message: downloadActive
             ? "This order is already marked as paid."
             : "The download link has expired. Please contact support.",
-          downloadUrl: downloadActive ? `/api/download/${order.download_token}` : null,
+          downloadUrl: downloadActive && order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${order.download_token}` : null,
           filesUrl: downloadActive ? `/api/download/${order.download_token}/files` : null
         }, 200, request);
       }
@@ -268,7 +268,7 @@ if (request.method === "GET" && path === "/health") {
 
         if (update.meta?.changes !== 1) {
           const latest = await env.DB.prepare(
-            "SELECT payment_status, transaction_id, download_token, download_expires_at FROM orders WHERE id = ?"
+            "SELECT product_id, payment_status, transaction_id, download_token, download_expires_at FROM orders WHERE id = ?"
           ).bind(order.id).first();
 
           if (latest?.payment_status === "paid" && latest.transaction_id === txid.toLowerCase()) {
@@ -278,7 +278,8 @@ if (request.method === "GET" && path === "/health") {
               message: downloadActive
                 ? "Payment confirmed."
                 : "The download link has expired. Please contact support.",
-              downloadUrl: downloadActive ? `/api/download/${latest.download_token}` : null
+              downloadUrl: downloadActive && latest.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${latest.download_token}` : null,
+              filesUrl: downloadActive ? `/api/download/${latest.download_token}/files` : null
             }, 200, request);
           }
           return json({ error: "This transaction ID has already been used or the order has changed." }, 409, request);
