@@ -14,6 +14,7 @@ function run(command, args) {
   if (result.status !== 0) {
     throw new Error(`${command} ${args.join(" ")} failed:\n${result.stdout}\n${result.stderr}`);
   }
+  return result.stdout;
 }
 
 const schema = `CREATE TABLE IF NOT EXISTS orders (
