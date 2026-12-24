@@ -66,8 +66,9 @@ jobs:
           for (const [label, marker] of requiredGuards) {
             if (!api.includes(marker)) throw new Error(`Missing API safety check: ${label}`);
           }
-          if (!api.includes("files.some((file) =>") ||
-              !api.includes("One or more product attachments are missing a secure download URL.")) {
+          const gumroadFiles = fs.readFileSync("api/src/gumroad-files.mjs", "utf8");
+          if (!gumroadFiles.includes("files.some((file) =>") ||
+              !gumroadFiles.includes("One or more product attachments are missing a secure download URL.")) {
             throw new Error("Missing fail-closed validation for product attachments.");
           }
           console.log("API safety check passed: paid-only, expiry, legacy isolation, and complete attachment delivery.");
