@@ -9,5 +9,6 @@
       "database_name": "digital-treasures-db",
       "database_id": "d418c326-3524-4033-bfa6-b44195fedd20"
     }
-  ]
+  ],
+  "keep_vars": true
 }
