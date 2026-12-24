@@ -110,19 +110,41 @@ function showSavedOrder(order){
 }
 
 async function restoreSavedOrder(){
-  const savedOrderId=localStorage.getItem(SAVED_ORDER_KEY);
+  let savedOrderId;
+  try{
+    savedOrderId=localStorage.getItem(SAVED_ORDER_KEY);
+  }catch(error){
+    document.getElementById('orderMessage').textContent='Order recovery is unavailable in this browser. Please enable site storage before creating an order.';
+    document.getElementById('createOrder').disabled=true;
+    return;
+  }
   if(!savedOrderId) return;
+
+  const createButton=document.getElementById('createOrder');
+  createButton.disabled=true;
+  createButton.textContent='CHECKING PREVIOUS ORDER…';
+  document.getElementById('orderMessage').textContent='Checking for your previous order. Please wait…';
+
   try{
     const response=await fetch('https://digital-treasures-api.lionforest2017.workers.dev/api/orders/'+encodeURIComponent(savedOrderId));
     if(response.status===404){
       localStorage.removeItem(SAVED_ORDER_KEY);
+      document.getElementById('orderMessage').textContent='No previous order was found. You can create a new order below.';
       return;
     }
     if(!response.ok) throw new Error('Could not restore your saved order.');
     const data=await response.json();
-    if(data.order && data.order.id===savedOrderId) showSavedOrder(data.order);
+    if(!data.order || data.order.id!==savedOrderId) throw new Error('The saved order response was incomplete.');
+    showSavedOrder(data.order);
   }catch(error){
-    document.getElementById('orderMessage').textContent='Your saved order could not be loaded right now. Please refresh this page to try again.';
+    document.getElementById('orderMessage').textContent='We could not check your previous order. Refresh this page before creating another order to avoid a duplicate.';
+  }finally{
+    if(!orderForm.hidden && !createButton.disabled){
+      createButton.textContent='CREATE MY ORDER · 7 USDT';
+    }else if(!orderForm.hidden && document.getElementById('orderMessage').textContent==='No previous order was found. You can create a new order below.'){
+      createButton.disabled=false;
+      createButton.textContent='CREATE MY ORDER · 7 USDT';
+    }
   }
 }
 restoreSavedOrder();
