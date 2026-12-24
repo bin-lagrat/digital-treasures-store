@@ -1,3 +1,4 @@
+// Redeploy: ensure the production TRONGRID_API_KEY secret is available to this Worker version.
 const PRODUCT = {
   "my-planner": {
     name: "My Planner",
