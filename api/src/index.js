@@ -172,10 +172,6 @@ if (request.method === "GET" && path === "/health") {
 
     const verifyMatch = path.match(/^\/api\/orders\/([0-9a-f-]{36})\/verify$/i);
     if (request.method === "POST" && verifyMatch) {
-      if (!env.TRONGRID_API_KEY) {
-        return json({ error: "Payment verification is not configured." }, 503, request);
-      }
-
       let body;
       try {
         body = await request.json();
@@ -186,6 +182,10 @@ if (request.method === "GET" && path === "/health") {
       const txid = typeof body.txid === "string" ? body.txid.trim() : "";
       if (!/^[a-fA-F0-9]{64}$/.test(txid)) {
         return json({ error: "Enter a valid 64-character transaction ID (TXID)." }, 400, request);
+      }
+
+      if (!env.TRONGRID_API_KEY) {
+        return json({ error: "Payment verification is not configured." }, 503, request);
       }
 
       let order;
