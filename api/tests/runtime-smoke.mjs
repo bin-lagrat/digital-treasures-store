@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { findMatchingUsdtTransfer } from "../src/tron-transfer.mjs";
 
 const config = "api/wrangler.jsonc";
 const database = "digital-treasures-db";
@@ -15,6 +16,32 @@ function run(command, args) {
     throw new Error(`${command} ${args.join(" ")} failed:\n${result.stdout}\n${result.stderr}`);
   }
   return result.stdout;
+}
+
+const simulatedTxid = "9".repeat(64);
+const simulatedWallet = "TTestReceivingWallet";
+const simulatedContract = "TTestUsdtContract";
+const validTransfer = {
+  type: "Transfer",
+  transaction_id: simulatedTxid,
+  to: simulatedWallet,
+  token_info: { address: simulatedContract },
+  value: "19000000"
+};
+const transferCases = [
+  ["valid exact USDT transfer", validTransfer, true],
+  ["wrong amount", { ...validTransfer, value: "18999999" }, false],
+  ["wrong receiving wallet", { ...validTransfer, to: "TWrongWallet" }, false],
+  ["wrong token contract", { ...validTransfer, token_info: { address: "TWrongContract" } }, false],
+  ["wrong transaction ID", { ...validTransfer, transaction_id: "8".repeat(64) }, false],
+  ["non-transfer event", { ...validTransfer, type: "Approval" }, false]
+];
+for (const [label, transfer, expected] of transferCases) {
+  const matched = findMatchingUsdtTransfer([transfer], simulatedTxid, simulatedWallet, simulatedContract, 19);
+  if (Boolean(matched) !== expected) throw new Error("Simulated TronGrid check failed: " + label);
+}
+if (findMatchingUsdtTransfer(null, simulatedTxid, simulatedWallet, simulatedContract, 19) !== null) {
+  throw new Error("Malformed TronGrid transfer list was not rejected.");
 }
 
 const schema = `CREATE TABLE IF NOT EXISTS orders (
@@ -151,7 +178,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, and one-time TXID claim enforcement in isolated D1.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching (amount, wallet, contract, TXID, and event type), and one-time TXID claim enforcement in isolated D1.");
 } finally {
   worker.kill("SIGTERM");
 }
