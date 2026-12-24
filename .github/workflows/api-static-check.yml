@@ -5,6 +5,8 @@ on:
     paths:
       - "api/src/index.js"
       - "api/src/gumroad-files.mjs"
+      - "api/src/tron-transfer.mjs"
+      - "api/src/verify-payment.mjs"
       - "api/tests/**"
       - "api/wrangler.jsonc"
       - "gumroad-products.json"
@@ -69,10 +71,13 @@ jobs:
             ["legacy My Planner-only delivery", 'order.product_id !== "C-lYYbH0VxbGVykPvWFdqQ=="'],
             ["generic download manifest route", "/api/download/([a-f0-9]{64})/files"],
             ["generic file streaming route", "/api/download/([a-f0-9]{64})/([0-9]+)"],
-            ["My Planner-only legacy URL on successful verification", 'order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ?']
           ];
           for (const [label, marker] of requiredGuards) {
             if (!api.includes(marker)) throw new Error(`Missing API safety check: ${label}`);
+          }
+          const verify = fs.readFileSync("api/src/verify-payment.mjs", "utf8");
+          if (!verify.includes('order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ?')) {
+            throw new Error("Missing My Planner-only legacy URL guard in payment verification.");
           }
           const gumroadFiles = fs.readFileSync("api/src/gumroad-files.mjs", "utf8");
           if (!gumroadFiles.includes("files.some((file) =>") ||
