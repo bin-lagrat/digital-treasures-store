@@ -19,3 +19,4 @@ The D1 binding is named `DB` and points to `digital-treasures-db`.
 Orders remain `pending`. This first version does **not** verify TRC20 transactions and does not release or deliver downloads. Do not treat a screenshot or a transaction ID supplied by a customer as proof of payment. The next step is to add server-side verification against a trusted TRON data provider, checking the official USDT contract, receiving wallet, exact amount, transaction success and confirmations, and preventing transaction reuse. Only after that should a protected download-delivery flow be added.
 
 Never put provider API keys or other secrets in frontend code or this repository. Add them as Cloudflare Worker secrets when the verification provider is selected.
+Deployment configuration verified.
