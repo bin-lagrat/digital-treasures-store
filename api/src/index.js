@@ -1,4 +1,5 @@
 import gumroadCatalog from "../../gumroad-products.json";
+import { getFreshGumroadFiles } from "./gumroad-files.mjs";
 
 // Build the server-side checkout catalog from published Gumroad products only.
 // Prices are fixed at their listed USD value in USDT; "$3+" uses its $3 minimum.
@@ -75,25 +76,7 @@ async function getPaidDownloadOrder(env, token) {
   return { order };
 }
 
-async function getFreshGumroadFiles(productId, env) {
-  if (!env.GUMROAD_ACCESS_TOKEN) throw new Error("Gumroad file delivery is not configured.");
-  const endpoint = new URL(`https://api.gumroad.com/v2/products/${encodeURIComponent(productId)}`);
-  endpoint.searchParams.set("access_token", env.GUMROAD_ACCESS_TOKEN);
-  const response = await fetch(endpoint.toString(), { headers: { "Accept": "application/json" } });
-  if (!response.ok) throw new Error("Gumroad product files are temporarily unavailable.");
-  const payload = await response.json();
-  const files = payload?.product?.files;
-  if (!payload?.success || payload?.product?.id !== productId || !Array.isArray(files)) {
-    throw new Error("Gumroad did not return a valid file list for this product.");
-  }
-  // Fail closed rather than silently omitting an attachment from a paid order.
-  if (files.some((file) =>
-    !file || typeof file.download_url !== "string" || !file.download_url.startsWith("https://")
-  )) {
-    throw new Error("One or more product attachments are missing a secure download URL.");
-  }
-  return files;
-}
+
 
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
