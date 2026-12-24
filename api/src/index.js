@@ -293,7 +293,7 @@ if (request.method === "GET" && path === "/health") {
       }
     }
 
-    const downloadFilesMatch = path.match(new RegExp("^/api/download/([a-f0-9]{64})/files$", "i"));
+    const downloadFilesMatch = path.match(new RegExp('^/api/download/([a-f0-9]{64})/files$', 'i'));
     if (request.method === "GET" && downloadFilesMatch) {
       try {
         const access = await getPaidDownloadOrder(env, downloadFilesMatch[1]);
@@ -315,7 +315,7 @@ if (request.method === "GET" && path === "/health") {
       }
     }
 
-    const downloadFileMatch = path.match(new RegExp("^/api/download/([a-f0-9]{64})/([0-9]+)$", "i"));
+    const downloadFileMatch = path.match(new RegExp('^/api/download/([a-f0-9]{64})/([0-9]+)$', 'i'));
     if (request.method === "GET" && downloadFileMatch) {
       try {
         const access = await getPaidDownloadOrder(env, downloadFileMatch[1]);
