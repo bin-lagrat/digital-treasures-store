@@ -32,8 +32,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://digital-treasures-store.lionforest2017.workers.dev"
 ]);
 
-const RECEIVING_WALLET = "TRa5Vsj5F3QuuXQUB2LYispmuE2dTFz8Ab";
-const USDT_CONTRACT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
+export const RECEIVING_WALLET = "TRa5Vsj5F3QuuXQUB2LYispmuE2dTFz8Ab";
+export const USDT_CONTRACT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 const USDT_DECIMALS = 6;
 const GITHUB_FILE_BLOB_SHA = "33f2300aec61f3c2756aa166b18c695362ceb596";
 const DOWNLOAD_FILE_NAME = "My-Planner-A-Quiet-Ride-Through-Every-Day.pdf";
