@@ -85,7 +85,7 @@ const previewImages=[
 ];
 const hero=document.getElementById('heroImage'),thumbs=document.getElementById('thumbs');
 previewImages.forEach((src,index)=>{const b=document.createElement('button');b.type='button';b.className='thumb'+(index===0?' active':'');b.setAttribute('aria-label','Show product preview '+(index+1));const im=document.createElement('img');im.src=src;im.alt='';b.appendChild(im);b.addEventListener('click',()=>{hero.src=src;thumbs.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active')});thumbs.appendChild(b)});
-document.getElementById('copyAddress').addEventListener('click',async()=>{const btn=document.getElementById('copyAddress');try{await navigator.clipboard.writeText(document.getElementById('walletAddress').textContent.trim());btn.textContent='COPIED ✓'}catch(e){btn.textContent='SELECT ADDRESS';const r=document.createRange();r.selectNodeContents(document.getElementById('walletAddress'));const s=window.getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>btn.textContent='COPY ADDRESS',2200)});
+
 
 const orderForm=document.getElementById('orderForm');
 orderForm.addEventListener('submit',async(event)=>{
