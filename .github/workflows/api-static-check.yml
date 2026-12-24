@@ -4,12 +4,15 @@ on:
   push:
     paths:
       - "api/src/index.js"
+      - "api/src/gumroad-files.mjs"
       - "api/tests/**"
       - "gumroad-products.json"
       - ".github/workflows/api-static-check.yml"
   pull_request:
     paths:
       - "api/src/index.js"
+      - "api/src/gumroad-files.mjs"
+      - "api/tests/**"
       - "gumroad-products.json"
       - ".github/workflows/api-static-check.yml"
 
@@ -34,6 +37,9 @@ jobs:
 
       - name: Run isolated Gumroad attachment delivery tests
         run: node api/tests/gumroad-files-smoke.mjs
+
+      - name: Run catalog-wide attachment delivery tests
+        run: node api/tests/gumroad-catalog-files-smoke.mjs
 
       - name: Validate published product catalog
         run: |
