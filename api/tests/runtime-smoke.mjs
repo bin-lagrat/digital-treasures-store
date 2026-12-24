@@ -1,6 +1,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { findMatchingUsdtTransfer } from "../src/tron-transfer.mjs";
+import paymentWorker, { RECEIVING_WALLET, USDT_CONTRACT } from "../src/index.js";
 
 const config = "api/wrangler.jsonc";
 const database = "digital-treasures-db";
@@ -44,6 +45,92 @@ for (const [label, transfer, expected] of transferCases) {
 if (findMatchingUsdtTransfer(null, simulatedTxid, simulatedWallet, simulatedContract, 19) !== null) {
   throw new Error("Malformed TronGrid transfer list was not rejected.");
 }
+
+
+async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
+  const orderId = "66666666-6666-4666-8666-666666666666";
+  const txid = "7".repeat(64);
+  const order = {
+    id: orderId,
+    product_id: nonPlannerProductIdForVerifyTest,
+    amount: 19,
+    payment_status: "pending",
+    transaction_id: null,
+    download_token: "a".repeat(64),
+    download_expires_at: null
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async first() {
+              if (sql.includes("SELECT id, product_id, amount")) return { ...order };
+              if (sql.includes("SELECT product_id, payment_status, transaction_id")) return { ...order };
+              throw new Error("Unexpected mock D1 first() query: " + sql);
+            },
+            async run() {
+              if (!sql.includes("UPDATE orders")) throw new Error("Unexpected mock D1 run() query: " + sql);
+              const [usedTxid, token, id, duplicateTxid] = args;
+              if (order.id === id && order.payment_status === "pending" && !order.transaction_id && usedTxid === duplicateTxid) {
+                order.transaction_id = usedTxid;
+                order.payment_status = "paid";
+                order.download_token = order.download_token || token;
+                order.download_expires_at = "2099-01-01T00:00:00.000Z";
+                return { meta: { changes: 1 } };
+              }
+              return { meta: { changes: 0 } };
+            }
+          };
+        }
+      };
+    }
+  };
+  const originalFetch = globalThis.fetch;
+  let requestedUrl = "";
+  globalThis.fetch = async (url, options) => {
+    requestedUrl = String(url);
+    if (!requestedUrl.startsWith("https://api.trongrid.io/")) throw new Error("Unexpected network request in payment test.");
+    if (options?.headers?.["TRON-PRO-API-KEY"] !== "isolated-test-key") throw new Error("TronGrid API key header was not passed.");
+    return new Response(JSON.stringify({
+      data: [{
+        type: "Transfer",
+        transaction_id: txid,
+        to: RECEIVING_WALLET,
+        token_info: { address: USDT_CONTRACT },
+        value: String(simulatedValue)
+      }],
+      meta: {}
+    }), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  try {
+    const response = await paymentWorker.fetch(new Request("https://unit.test/api/orders/" + orderId + "/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ txid })
+    }), { DB: db, TRONGRID_API_KEY: "isolated-test-key" });
+    const payload = await response.json();
+    if (response.status !== expectedStatus) throw new Error("Payment verify integration returned " + response.status + " instead of " + expectedStatus + ": " + JSON.stringify(payload));
+    const params = new URL(requestedUrl).searchParams;
+    if (params.get("only_confirmed") !== "true" || params.get("contract_address") !== USDT_CONTRACT) {
+      throw new Error("Payment verification did not request confirmed transfers for the configured USDT contract.");
+    }
+    if (expectedStatus === 200) {
+      if (payload.paymentStatus !== "paid" || !payload.filesUrl || order.payment_status !== "paid" || order.transaction_id !== txid) {
+        throw new Error("A matching simulated transfer did not complete the paid-order transition.");
+      }
+      if (payload.downloadUrl !== null) throw new Error("Non-My Planner payment unexpectedly received the legacy download URL.");
+    } else if (payload.paymentStatus !== "pending" || order.payment_status !== "pending" || order.transaction_id !== null) {
+      throw new Error("A mismatched simulated transfer changed the order payment state.");
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+const nonPlannerProductIdForVerifyTest = "runtime-test-product";
+await runPaymentVerifyIntegration(19000000, 200);
+await runPaymentVerifyIntegration(18999999, 202);
 
 const schema = `CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
@@ -179,7 +266,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching (amount, wallet, contract, TXID, and event type), and one-time TXID claim enforcement in isolated D1.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching, full Worker payment-verification integration (successful paid transition and mismatched-amount pending state using mocked TronGrid and D1), and one-time TXID claim enforcement in isolated D1.");
 } finally {
   worker.kill("SIGTERM");
 }
