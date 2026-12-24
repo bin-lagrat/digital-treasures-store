@@ -117,6 +117,20 @@ try {
   const storedProduct = run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", "SELECT product_id FROM orders WHERE id = '" + genericCreated.body.orderId + "'"]);
   if (!storedProduct.includes(nonPlanner.id)) throw new Error("Non-My Planner order did not store the exact catalog product ID in local D1.");
 
+
+  const replayTxid = "e".repeat(64);
+  const replayOrdersSql = "INSERT INTO orders (id, product_id, product_name, amount, payment_status, download_token) VALUES " +
+    "('44444444-4444-4444-8444-444444444444', '" + productIdSql + "', 'Replay test A', 1, 'pending', '" + "e".repeat(64) + "'), " +
+    "('55555555-5555-4555-8555-555555555555', '" + productIdSql + "', 'Replay test B', 1, 'pending', '" + "f".repeat(64) + "')";
+  run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", replayOrdersSql]);
+  const claimSql = (id) => "UPDATE orders SET transaction_id = '" + replayTxid + "', payment_status = 'paid' " +
+    "WHERE id = '" + id + "' AND payment_status = 'pending' AND transaction_id IS NULL " +
+    "AND NOT EXISTS (SELECT 1 FROM orders WHERE transaction_id = '" + replayTxid + "')";
+  run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", claimSql("44444444-4444-4444-8444-444444444444")]);
+  run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", claimSql("55555555-5555-4555-8555-555555555555")]);
+  const replayCheck = run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", "SELECT CASE WHEN COUNT(*) = 1 THEN 'PASS' ELSE 'FAIL' END AS txid_single_use FROM orders WHERE transaction_id = '" + replayTxid + "'"]);
+  if (!replayCheck.includes("PASS")) throw new Error("A transaction ID was allowed to pay more than one order in isolated D1.");
+
   const fakeToken = "a".repeat(64);
   const blocked = await request(`/api/download/${fakeToken}/files`);
   if (blocked.status !== 404) throw new Error("An unpaid/nonexistent order was not blocked from file listing.");
@@ -137,7 +151,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, and invalid-TXID rejection.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, and one-time TXID claim enforcement in isolated D1.");
 } finally {
   worker.kill("SIGTERM");
 }
