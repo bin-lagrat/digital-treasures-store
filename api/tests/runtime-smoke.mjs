@@ -18,7 +18,7 @@ function run(command, args) {
   return result.stdout;
 }
 
-const simulatedTxid = "9".repeat(64);
+// Simulated TronGrid fixtures exercise the same matcher used by the Worker.\nconst simulatedTxid = "9".repeat(64);
 const simulatedWallet = "TTestReceivingWallet";
 const simulatedContract = "TTestUsdtContract";
 const validTransfer = {
