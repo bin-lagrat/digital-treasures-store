@@ -199,7 +199,8 @@ if (request.method === "GET" && path === "/health") {
           message: downloadActive
             ? "This order is already marked as paid."
             : "The download link has expired. Please contact support.",
-          downloadUrl: downloadActive ? `/api/download/${order.download_token}` : null
+          downloadUrl: downloadActive ? `/api/download/${order.download_token}` : null,
+          filesUrl: downloadActive ? `/api/download/${order.download_token}/files` : null
         }, 200, request);
       }
 
@@ -286,7 +287,8 @@ if (request.method === "GET" && path === "/health") {
         return json({
           paymentStatus: "paid",
           message: "Payment confirmed on the TRON network.",
-          downloadUrl: `/api/download/${downloadToken}`
+          downloadUrl: `/api/download/${downloadToken}`,
+          filesUrl: `/api/download/${downloadToken}/files`
         }, 200, request);
       } catch {
         return json({ error: "Could not verify the transaction right now. Please try again later." }, 503, request);
