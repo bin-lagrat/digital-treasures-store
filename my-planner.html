@@ -20,7 +20,7 @@
 .checkout{background:#fff;border:1px solid #e5e2df;padding:24px;border-radius:5px;box-shadow:0 12px 35px #00000008}.checkout h2{font:700 17px var(--display);margin:0 0 7px}.checkout p{font-size:12px;line-height:1.7;color:#666;margin:0 0 18px}.network{display:flex;align-items:center;justify-content:space-between;background:#f7f4f6;border:1px solid #f0e4ed;padding:12px 14px;margin:14px 0 17px;font-size:11px}.network strong{font-size:12px}.address-label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}.address{display:flex;gap:8px;align-items:stretch}.address code{flex:1;min-width:0;overflow-wrap:anywhere;background:#f4f4f0;border:1px solid var(--line);padding:12px;font-size:11px;line-height:1.6}.copy{border:0;background:var(--ink);color:#fff;padding:0 16px;font-size:11px;font-weight:700;cursor:pointer}.copy:hover{background:#333}.amount{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:12px}.amount strong{font:700 19px var(--display)}.steps{padding:17px 0 3px;margin:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 14px 34px;font-size:12px;line-height:1.65;color:#555}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fceafa;color:#9b4f89;font-size:10px;font-weight:700}.cta{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:16px 20px;background:var(--pink);color:#080808;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer;margin-top:10px}.cta:hover{background:#f47cda}.notice{font-size:10px!important;line-height:1.7!important;color:#777!important;margin:12px 0 0!important}.notice strong{color:#333}.trust{display:flex;flex-wrap:wrap;gap:13px;margin-top:18px;color:#666;font-size:10px}.trust span:before{content:'✓';color:#bd66a9;margin-right:6px}
 .details{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}.details h3{font:700 19px var(--display);margin:0 0 15px}.details ul{padding:0;margin:0;list-style:none;display:grid;gap:12px}.details li{font-size:13px;line-height:1.6;color:#555}.details li:before{content:'♡';color:#df7cc9;font-size:17px;margin-right:10px}
 footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px}
-@media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
+#customerEmail{width:100%;border:1px solid var(--line);background:#f4f4f0;padding:14px 13px;font:13px var(--sans);outline:none;margin:0 0 8px}#customerEmail:focus{border-color:#bd66a9}.order-reference{display:grid;gap:6px;padding:14px;background:#f7f4f6;border:1px solid #f0e4ed;margin:18px 0}.order-reference span{font-size:9px;letter-spacing:.13em;color:#777;font-weight:700}.order-reference strong{font:700 13px var(--display);overflow-wrap:anywhere}.order-reference small{font-size:10px;color:#777}#paymentInstructions[hidden]{display:none}@media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
 @media(max-width:480px){.wrap{width:min(100% - 30px,1180px)}.top{height:70px}.brand{font-size:19px}.main-image{padding:12px}.checkout{padding:17px}.address{flex-direction:column}.copy{padding:13px}.crumb{padding-top:20px}}
 </style>
 </head>
@@ -39,20 +39,28 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 <p class="sub">A calm, undated planner for slow and organized days. Bring your daily routines, weekly priorities and monthly goals together in one thoughtful place.</p>
 <div class="price-line"><span class="price">$7.00</span><span class="digital">Instant digital PDF · No shipping</span></div>
 <section class="checkout" aria-labelledby="checkoutTitle">
-<h2 id="checkoutTitle">Complete your purchase</h2>
-<p>Pay directly to our Binance wallet using USDT. Please make sure you select the correct network before sending.</p>
+<h2 id="checkoutTitle">Start your secure order</h2>
+<p>Enter your email to create an order. Your payment instructions will appear after the order is created.</p>
+<form id="orderForm">
+<label class="address-label" for="customerEmail">Email for your download</label>
+<input id="customerEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" autocomplete="email">
+<button class="cta" id="createOrder" type="submit">CREATE MY ORDER · 7 USDT</button>
+<p class="notice" id="orderMessage" role="status" aria-live="polite">No payment is requested at this step.</p>
+</form>
+<div id="paymentInstructions" hidden>
+<div class="order-reference"><span>YOUR ORDER NUMBER</span><strong id="orderNumber"></strong><small id="orderState">Payment status: pending</small></div>
 <div class="network"><span>Payment network</span><strong>USDT · TRC20</strong></div>
 <label class="address-label" for="walletAddress">USDT deposit address</label>
 <div class="address"><code id="walletAddress">TRa5Vsj5F3QuuXQUB2LYispmuE2dTFz8Ab</code><button class="copy" id="copyAddress" type="button">COPY ADDRESS</button></div>
 <div class="amount"><span>Amount to send</span><strong>7.00 USDT</strong></div>
 <ol class="steps">
-<li>Copy the wallet address above.</li>
-<li>Open Binance, choose USDT withdrawal/send, and select <strong>TRC20 (TRON)</strong>.</li>
-<li>Send exactly <strong>7.00 USDT</strong> and keep your transaction ID (TXID) or receipt.</li>
-<li>Contact us with your transaction receipt and the email address where you want the PDF delivered.</li>
+<li>Send exactly <strong>7.00 USDT</strong> using the <strong>TRC20 (TRON)</strong> network.</li>
+<li>Keep your transaction ID (TXID) after sending.</li>
+<li>Contact us with your order number, TXID and email address.</li>
 </ol>
-<a class="cta" id="confirmPayment" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">I’ve sent the payment · Contact us ↗</a>
-<p class="notice"><strong>Important:</strong> Only send USDT on TRC20. Do not send TRC20 funds to another network. Your order is confirmed after we manually verify the transaction. The PDF is delivered after confirmation.</p>
+<a class="cta" id="confirmPayment" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">CONTACT SUPPORT · SEND TXID ↗</a>
+<p class="notice"><strong>Important:</strong> Your order is currently pending. Payment verification is manual at this stage; automatic blockchain verification and instant file delivery are not active yet. Do not send funds until you are ready.</p>
+</div>
 </section>
 <div class="trust"><span>Manual payment verification</span><span>Digital PDF delivery</span><span>Customer support</span></div>
 <section class="details"><h3>What’s inside</h3><ul>
@@ -78,6 +86,44 @@ const previewImages=[
 const hero=document.getElementById('heroImage'),thumbs=document.getElementById('thumbs');
 previewImages.forEach((src,index)=>{const b=document.createElement('button');b.type='button';b.className='thumb'+(index===0?' active':'');b.setAttribute('aria-label','Show product preview '+(index+1));const im=document.createElement('img');im.src=src;im.alt='';b.appendChild(im);b.addEventListener('click',()=>{hero.src=src;thumbs.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active')});thumbs.appendChild(b)});
 document.getElementById('copyAddress').addEventListener('click',async()=>{const btn=document.getElementById('copyAddress');try{await navigator.clipboard.writeText(document.getElementById('walletAddress').textContent.trim());btn.textContent='COPIED ✓'}catch(e){btn.textContent='SELECT ADDRESS';const r=document.createRange();r.selectNodeContents(document.getElementById('walletAddress'));const s=window.getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>btn.textContent='COPY ADDRESS',2200)});
+
+const orderForm=document.getElementById('orderForm');
+orderForm.addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  const button=document.getElementById('createOrder');
+  const message=document.getElementById('orderMessage');
+  const email=document.getElementById('customerEmail').value.trim();
+  button.disabled=true;
+  button.textContent='CREATING ORDER…';
+  message.textContent='Connecting securely to the order system…';
+  try{
+    const response=await fetch('https://digital-treasures-api.lionforest2017.workers.dev/api/orders',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({productId:'my-planner',email})
+    });
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||'Could not create your order.');
+    document.getElementById('orderNumber').textContent=data.orderId;
+    document.getElementById('orderState').textContent='Payment status: '+data.paymentStatus;
+    document.getElementById('confirmPayment').href='https://www.instagram.com/digital_treasure24/';
+    document.getElementById('paymentInstructions').hidden=false;
+    orderForm.querySelector('label').textContent='Order email';
+    document.getElementById('customerEmail').readOnly=true;
+    button.hidden=true;
+    message.textContent='Your order was created. Follow the payment instructions below.';
+  }catch(error){
+    message.textContent=error.message+' Please try again.';
+    button.disabled=false;
+    button.textContent='TRY AGAIN · 7 USDT';
+  }
+});
+document.getElementById('copyAddress').addEventListener('click',async()=>{
+  const btn=document.getElementById('copyAddress');
+  try{await navigator.clipboard.writeText(document.getElementById('walletAddress').textContent.trim());btn.textContent='COPIED ✓'}
+  catch(e){btn.textContent='SELECT ADDRESS';const r=document.createRange();r.selectNodeContents(document.getElementById('walletAddress'));const s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>btn.textContent='COPY ADDRESS',2200);
+});
 
 </script>
 </body>
