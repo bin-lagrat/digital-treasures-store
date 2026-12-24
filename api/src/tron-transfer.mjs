@@ -7,7 +7,7 @@ export function findMatchingUsdtTransfer(transfers, txid, receivingWallet, contr
     item.transaction_id.toLowerCase() === String(txid).toLowerCase() &&
     item.to === receivingWallet &&
     item.token_info?.address === contractAddress &&
-    /^\\d+$/.test(String(item.value || "")) &&
+    /^[0-9]+$/.test(String(item.value || "")) &&
     BigInt(item.value) === expectedValue
   ) || null;
 }
