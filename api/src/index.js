@@ -61,6 +61,29 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(request) });
     }
 
+    if (request.method === "GET" && path === "/health/gumroad") {
+      if (!env.GUMROAD_ACCESS_TOKEN) {
+        return json({ ok: false, gumroad: "token_not_configured" }, 503, request);
+      }
+      try {
+        const gumroadUrl = new URL("https://api.gumroad.com/v2/products");
+        gumroadUrl.searchParams.set("access_token", env.GUMROAD_ACCESS_TOKEN);
+        const gumroadResponse = await fetch(gumroadUrl.toString(), {
+          headers: { "Accept": "application/json" }
+        });
+        if (!gumroadResponse.ok) {
+          return json({ ok: false, gumroad: "authentication_or_api_error", status: gumroadResponse.status }, 502, request);
+        }
+        const gumroadData = await gumroadResponse.json();
+        if (gumroadData.success !== true || !Array.isArray(gumroadData.products)) {
+          return json({ ok: false, gumroad: "unexpected_api_response" }, 502, request);
+        }
+        return json({ ok: true, gumroad: "connected", productCount: gumroadData.products.length }, 200, request);
+      } catch {
+        return json({ ok: false, gumroad: "connection_failed" }, 503, request);
+      }
+    }
+
     if (request.method === "GET" && path === "/health") {
       try {
         await env.DB.prepare("SELECT 1").first();
