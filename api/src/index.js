@@ -289,6 +289,7 @@ export default {
         return json({ error: "Could not retrieve order" }, 500, request);
       }
     }
+    
 
     return json({ error: "Not found" }, 404, request);
   }
