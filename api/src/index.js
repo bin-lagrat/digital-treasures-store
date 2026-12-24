@@ -288,7 +288,7 @@ if (request.method === "GET" && path === "/health") {
         return json({
           paymentStatus: "paid",
           message: "Payment confirmed on the TRON network.",
-          downloadUrl: `/api/download/${downloadToken}`,
+          downloadUrl: order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${downloadToken}` : null,
           filesUrl: `/api/download/${downloadToken}/files`
         }, 200, request);
       } catch {
