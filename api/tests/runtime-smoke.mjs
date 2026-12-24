@@ -1,7 +1,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { findMatchingUsdtTransfer } from "../src/tron-transfer.mjs";
-import paymentWorker, { RECEIVING_WALLET, USDT_CONTRACT } from "../src/index.js";
+import { verifyOrderPayment } from "../src/verify-payment.mjs";
 
 const config = "api/wrangler.jsonc";
 const database = "digital-treasures-db";
@@ -96,23 +96,22 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
       data: [{
         type: "Transfer",
         transaction_id: txid,
-        to: RECEIVING_WALLET,
-        token_info: { address: USDT_CONTRACT },
+        to: "TTestReceivingWallet",
+        token_info: { address: "TTestUsdtContract" },
         value: String(simulatedValue)
       }],
       meta: {}
     }), { status: 200, headers: { "Content-Type": "application/json" } });
   };
   try {
-    const response = await paymentWorker.fetch(new Request("https://unit.test/api/orders/" + orderId + "/verify", {
+    const response = await verifyOrderPayment({ request: new Request("https://unit.test/api/orders/" + orderId + "/verify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ txid })
-    }), { DB: db, TRONGRID_API_KEY: "isolated-test-key" });
-    const payload = await response.json();
+    }), env: { DB: db, TRONGRID_API_KEY: "isolated-test-key" }, orderId,\n      json: (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } }),\n      isDownloadActive: (value) => Date.parse(value) > Date.now(),\n      createDownloadToken: () => "8".repeat(64),\n      receivingWallet: "TTestReceivingWallet",\n      usdtContract: "TTestUsdtContract"\n    });\n    const payload = await response.json();
     if (response.status !== expectedStatus) throw new Error("Payment verify integration returned " + response.status + " instead of " + expectedStatus + ": " + JSON.stringify(payload));
     const params = new URL(requestedUrl).searchParams;
-    if (params.get("only_confirmed") !== "true" || params.get("contract_address") !== USDT_CONTRACT) {
+    if (params.get("only_confirmed") !== "true" || params.get("contract_address") !== "TTestUsdtContract") {
       throw new Error("Payment verification did not request confirmed transfers for the configured USDT contract.");
     }
     if (expectedStatus === 200) {
