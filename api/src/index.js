@@ -51,7 +51,7 @@ export default {
     if (request.method === "GET" && path === "/health") {
       try {
         await env.DB.prepare("SELECT 1").first();
-        return json({ ok: true, database: "connected" }, 200, request);
+        return json({ ok: true, database: "connected", paymentVerificationConfigured: Boolean(env.TRONGRID_API_KEY) }, 200, request);
       } catch {
         return json({ ok: false, error: "Database connection failed" }, 500, request);
       }
