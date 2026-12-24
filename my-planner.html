@@ -58,6 +58,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 <li>Keep your transaction ID (TXID) after sending.</li>
 <li>Contact us with your order number, TXID and email address.</li>
 </ol>
+
+<form id="verifyPaymentForm" style="margin:18px 0 8px">
+  <label class="address-label" for="transactionId">Transaction ID (TXID)</label>
+  <input id="transactionId" name="txid" type="text" required minlength="64" maxlength="64" pattern="[A-Fa-f0-9]{64}" autocomplete="off" spellcheck="false" placeholder="Paste your 64-character TXID">
+  <button class="cta" id="verifyPaymentButton" type="submit">VERIFY PAYMENT</button>
+  <p class="notice" id="verifyMessage" role="status" aria-live="polite">After sending the exact amount, paste your transaction ID here.</p>
+</form>
 <a class="cta" id="confirmPayment" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">CONTACT SUPPORT · SEND TXID ↗</a>
 <p class="notice"><strong>Important:</strong> Your order is currently pending. Payment verification is manual at this stage; automatic blockchain verification and instant file delivery are not active yet. Do not send funds until you are ready.</p>
 </div>
@@ -118,6 +125,42 @@ orderForm.addEventListener('submit',async(event)=>{
     button.textContent='TRY AGAIN · 7 USDT';
   }
 });
+
+document.getElementById('verifyPaymentForm').addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  const button=document.getElementById('verifyPaymentButton');
+  const message=document.getElementById('verifyMessage');
+  const txid=document.getElementById('transactionId').value.trim();
+  const orderId=document.getElementById('orderNumber').textContent.trim();
+  button.disabled=true;
+  button.textContent='CHECKING ON TRON…';
+  message.textContent='Checking the confirmed blockchain transaction securely…';
+  try{
+    const response=await fetch('https://digital-treasures-api.lionforest2017.workers.dev/api/orders/'+encodeURIComponent(orderId)+'/verify',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({txid})
+    });
+    const data=await response.json();
+    if(data.paymentStatus==='paid'){
+      document.getElementById('orderState').textContent='Payment status: paid';
+      message.textContent='Payment confirmed successfully. Your order is marked as paid. Download delivery will be enabled separately.';
+      document.getElementById('transactionId').readOnly=true;
+      button.hidden=true;
+    }else if(response.status===202){
+      message.textContent=data.message||'Payment is not confirmed yet. Please try again later.';
+      button.disabled=false;
+      button.textContent='VERIFY PAYMENT';
+    }else{
+      throw new Error(data.error||data.message||'Could not verify payment.');
+    }
+  }catch(error){
+    message.textContent=error.message+' Please check the TXID and try again.';
+    button.disabled=false;
+    button.textContent='TRY AGAIN';
+  }
+});
+
 document.getElementById('copyAddress').addEventListener('click',async()=>{
   const btn=document.getElementById('copyAddress');
   try{await navigator.clipboard.writeText(document.getElementById('walletAddress').textContent.trim());btn.textContent='COPIED ✓'}
