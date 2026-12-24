@@ -1,0 +1,48 @@
+name: API static checks
+
+on:
+  push:
+    paths:
+      - "api/src/index.js"
+      - "gumroad-products.json"
+      - ".github/workflows/api-static-check.yml"
+  pull_request:
+    paths:
+      - "api/src/index.js"
+      - "gumroad-products.json"
+      - ".github/workflows/api-static-check.yml"
+
+jobs:
+  syntax-and-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check API JavaScript syntax
+        run: node --input-type=module --check < api/src/index.js
+
+      - name: Validate published product catalog
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const catalog = JSON.parse(fs.readFileSync("gumroad-products.json", "utf8"));
+          if (!Array.isArray(catalog.products)) throw new Error("Catalog products must be an array.");
+          const published = catalog.products.filter((p) => p && p.published === true);
+          const ids = published.map((p) => p.id);
+          if (published.length !== 31) throw new Error(`Expected 31 published products, found ${published.length}.`);
+          if (ids.some((id) => typeof id !== "string" || !id.trim())) throw new Error("A published product has a missing ID.");
+          if (new Set(ids).size !== ids.length) throw new Error("Published product IDs are not unique.");
+          const invalidPrices = published.filter((p) => {
+            const match = String(p.price || "").match(/\$\s*(\d+(?:\.\d{1,6})?)/);
+            return !match || !Number.isFinite(Number(match[1])) || Number(match[1]) <= 0;
+          });
+          if (invalidPrices.length) throw new Error("One or more published products have an invalid minimum price.");
+          if (!ids.includes("C-lYYbH0VxbGVykPvWFdqQ==")) throw new Error("My Planner is missing from the published catalog.");
+          console.log(`Catalog check passed: ${published.length} published products, unique IDs, valid minimum prices.`);
+          NODE
