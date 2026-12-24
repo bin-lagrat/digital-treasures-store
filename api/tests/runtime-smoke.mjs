@@ -110,9 +110,11 @@ try {
     throw new Error("Non-My Planner order creation returned unexpected data: " + JSON.stringify(genericCreated.body));
   }
   const genericFetched = await request("/api/orders/" + genericCreated.body.orderId);
-  if (genericFetched.status !== 200 || genericFetched.body.order?.product_id !== nonPlanner.id || genericFetched.body.order?.amount !== expectedNonPlannerAmount || genericFetched.body.order?.payment_status !== "pending") {
-    throw new Error("Non-My Planner order was not stored and retrieved with its exact product ID and price.");
+  if (genericFetched.status !== 200 || genericFetched.body.order?.product_name !== nonPlanner.name || genericFetched.body.order?.amount !== expectedNonPlannerAmount || genericFetched.body.order?.payment_status !== "pending") {
+    throw new Error("Non-My Planner order was not retrieved with its exact product name, price, and pending status.");
   }
+  const storedProduct = run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", "SELECT product_id FROM orders WHERE id = '" + genericCreated.body.orderId + "'"]);
+  if (!storedProduct.includes(nonPlanner.id)) throw new Error("Non-My Planner order did not store the exact catalog product ID in local D1.");
 
   const fakeToken = "a".repeat(64);
   const blocked = await request(`/api/download/${fakeToken}/files`);
