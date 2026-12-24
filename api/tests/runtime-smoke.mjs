@@ -14,7 +14,9 @@ function run(command, args) {
     env: { ...process.env, CI: "true", CLOUDFLARE_SEND_METRICS: "false" }
   });
   if (result.status !== 0) {
-    throw new Error(`${command} ${args.join(" ")} failed:\n${result.stdout}\n${result.stderr}`);
+    throw new Error(`${command} ${args.join(" ")} failed:
+${result.stdout}
+${result.stderr}`);
   }
   return result.stdout;
 }
@@ -108,7 +110,14 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ txid })
-    }), env: { DB: db, TRONGRID_API_KEY: "isolated-test-key" }, orderId,\n      json: (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } }),\n      isDownloadActive: (value) => Date.parse(value) > Date.now(),\n      createDownloadToken: () => "8".repeat(64),\n      receivingWallet: "TTestReceivingWallet",\n      usdtContract: "TTestUsdtContract"\n    });\n    const payload = await response.json();
+    }), env: { DB: db, TRONGRID_API_KEY: "isolated-test-key" }, orderId,
+      json: (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } }),
+      isDownloadActive: (value) => Date.parse(value) > Date.now(),
+      createDownloadToken: () => "8".repeat(64),
+      receivingWallet: "TTestReceivingWallet",
+      usdtContract: "TTestUsdtContract"
+    });
+    const payload = await response.json();
     if (response.status !== expectedStatus) throw new Error("Payment verify integration returned " + response.status + " instead of " + expectedStatus + ": " + JSON.stringify(payload));
     const params = new URL(requestedUrl).searchParams;
     if (params.get("only_confirmed") !== "true" || params.get("contract_address") !== "TTestUsdtContract") {
