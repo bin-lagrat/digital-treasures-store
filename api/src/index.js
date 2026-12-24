@@ -51,9 +51,9 @@ function safeDownloadName(value, fallback = "download") {
   const name = String(value || fallback)
     .replaceAll("/", "_")
     .replaceAll("\\", "_")
-    .replaceAll("\\r", "_")
-    .replaceAll("\\n", "_")
-    .replaceAll("\\0", "_")
+    .replaceAll("\r", "_")
+    .replaceAll("\n", "_")
+    .replaceAll("\0", "_")
     .replace(/[<>:"|?*]/g, "_")
     .trim()
     .slice(0, 180);
@@ -293,7 +293,7 @@ if (request.method === "GET" && path === "/health") {
       }
     }
 
-    const downloadFilesMatch = path.match(/^\\/api\\/download\\/([a-f0-9]{64})\\/files$/i);
+    const downloadFilesMatch = path.match(new RegExp("^/api/download/([a-f0-9]{64})/files$", "i"));
     if (request.method === "GET" && downloadFilesMatch) {
       try {
         const access = await getPaidDownloadOrder(env, downloadFilesMatch[1]);
@@ -315,7 +315,7 @@ if (request.method === "GET" && path === "/health") {
       }
     }
 
-    const downloadFileMatch = path.match(/^\\/api\\/download\\/([a-f0-9]{64})\\/(\\d+)$/i);
+    const downloadFileMatch = path.match(new RegExp("^/api/download/([a-f0-9]{64})/([0-9]+)$", "i"));
     if (request.method === "GET" && downloadFileMatch) {
       try {
         const access = await getPaidDownloadOrder(env, downloadFileMatch[1]);
@@ -341,7 +341,7 @@ if (request.method === "GET" && path === "/health") {
           ...corsHeaders(request)
         };
         const contentLength = fileResponse.headers.get("Content-Length");
-        if (contentLength && /^\\d+$/.test(contentLength)) headers["Content-Length"] = contentLength;
+        if (contentLength && /^[0-9]+$/.test(contentLength)) headers["Content-Length"] = contentLength;
 
         return new Response(fileResponse.body, { status: 200, headers });
       } catch {
