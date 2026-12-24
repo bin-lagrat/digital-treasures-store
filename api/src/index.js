@@ -47,6 +47,44 @@ function isDownloadActive(expiresAt) {
   return Number.isFinite(expiry) && expiry > Date.now();
 }
 
+function safeDownloadName(value, fallback = "download") {
+  const name = String(value || fallback)
+    .replace(/[\\\\/\\r\\n\\0]/g, "_")
+    .replace(/[<>:"|?*]/g, "_")
+    .trim()
+    .slice(0, 180);
+  return name || fallback;
+}
+
+async function getPaidDownloadOrder(env, token) {
+  const order = await env.DB.prepare(
+    "SELECT id, product_id, download_expires_at FROM orders WHERE download_token = ? AND payment_status = 'paid'"
+  ).bind(token).first();
+
+  if (!order) return { error: "Download link is invalid or payment is not confirmed.", status: 404 };
+  if (!isDownloadActive(order.download_expires_at)) {
+    return { error: "Download link has expired. Please contact support.", status: 410 };
+  }
+  if (!order.product_id || !PRODUCT[order.product_id]) {
+    return { error: "The product is not available for secure delivery.", status: 409 };
+  }
+  return { order };
+}
+
+async function getFreshGumroadFiles(productId, env) {
+  if (!env.GUMROAD_ACCESS_TOKEN) throw new Error("Gumroad file delivery is not configured.");
+  const endpoint = new URL(`https://api.gumroad.com/v2/products/${encodeURIComponent(productId)}`);
+  endpoint.searchParams.set("access_token", env.GUMROAD_ACCESS_TOKEN);
+  const response = await fetch(endpoint.toString(), { headers: { "Accept": "application/json" } });
+  if (!response.ok) throw new Error("Gumroad product files are temporarily unavailable.");
+  const payload = await response.json();
+  const files = payload?.product?.files;
+  if (!payload?.success || !Array.isArray(files)) throw new Error("Gumroad did not return a valid file list.");
+  return files.filter((file) =>
+    file && typeof file.download_url === "string" && file.download_url.startsWith("https://")
+  );
+}
+
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
   return {
@@ -248,6 +286,62 @@ if (request.method === "GET" && path === "/health") {
         }, 200, request);
       } catch {
         return json({ error: "Could not verify the transaction right now. Please try again later." }, 503, request);
+      }
+    }
+
+    const downloadFilesMatch = path.match(/^\\/api\\/download\\/([a-f0-9]{64})\\/files$/i);
+    if (request.method === "GET" && downloadFilesMatch) {
+      try {
+        const access = await getPaidDownloadOrder(env, downloadFilesMatch[1]);
+        if (access.error) return json({ error: access.error }, access.status, request);
+        const files = await getFreshGumroadFiles(access.order.product_id, env);
+        if (!files.length) return json({ error: "No downloadable files are currently available for this product." }, 404, request);
+
+        return json({
+          productId: access.order.product_id,
+          files: files.map((file, index) => ({
+            index,
+            name: safeDownloadName(file.name, `file-${index + 1}`),
+            size: Number.isFinite(Number(file.size)) ? Number(file.size) : null,
+            downloadUrl: `/api/download/${downloadFilesMatch[1]}/${index}`
+          }))
+        }, 200, request);
+      } catch {
+        return json({ error: "Could not retrieve the secure file list. Please try again later." }, 503, request);
+      }
+    }
+
+    const downloadFileMatch = path.match(/^\\/api\\/download\\/([a-f0-9]{64})\\/(\\d+)$/i);
+    if (request.method === "GET" && downloadFileMatch) {
+      try {
+        const access = await getPaidDownloadOrder(env, downloadFileMatch[1]);
+        if (access.error) return json({ error: access.error }, access.status, request);
+        const files = await getFreshGumroadFiles(access.order.product_id, env);
+        const index = Number(downloadFileMatch[2]);
+        if (!Number.isSafeInteger(index) || index < 0 || index >= files.length) {
+          return json({ error: "File not found." }, 404, request);
+        }
+
+        const file = files[index];
+        const fileResponse = await fetch(file.download_url, { redirect: "follow" });
+        if (!fileResponse.ok || !fileResponse.body) {
+          return json({ error: "The requested file is temporarily unavailable." }, 502, request);
+        }
+
+        const filename = safeDownloadName(file.name, `download-${index + 1}`);
+        const headers = {
+          "Content-Type": fileResponse.headers.get("Content-Type") || "application/octet-stream",
+          "Content-Disposition": `attachment; filename="download"; filename*=UTF-8''${encodeURIComponent(filename)}`,
+          "Cache-Control": "private, no-store",
+          "X-Content-Type-Options": "nosniff",
+          ...corsHeaders(request)
+        };
+        const contentLength = fileResponse.headers.get("Content-Length");
+        if (contentLength && /^\\d+$/.test(contentLength)) headers["Content-Length"] = contentLength;
+
+        return new Response(fileResponse.body, { status: 200, headers });
+      } catch {
+        return json({ error: "Could not prepare the secure download. Please try again later." }, 503, request);
       }
     }
 
