@@ -154,7 +154,7 @@ if (request.method === "GET" && path === "/health") {
       }
     }
 
-    const verifyMatch = path.match(/^\\/api\\/orders\\/([0-9a-f-]{36})\\/verify$/i);
+    const verifyMatch = path.match(/^\/api\/orders\/([0-9a-f-]{36})\/verify$/i);
     if (request.method === "POST" && verifyMatch) {
       return verifyOrderPayment({
         request,
