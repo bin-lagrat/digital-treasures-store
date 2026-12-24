@@ -98,6 +98,22 @@ try {
     throw new Error("Created order could not be retrieved with the expected pending status.");
   }
 
+  const nonPlannerPrice = String(nonPlanner.price || "").match(/\$\s*(\d+(?:\.\d{1,6})?)/);
+  if (!nonPlannerPrice) throw new Error("Selected non-My Planner product has no valid listed price.");
+  const expectedNonPlannerAmount = Number(nonPlannerPrice[1]);
+  const genericCreated = await request("/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ productId: nonPlanner.id, email: "runtime-test@example.invalid" })
+  });
+  if (genericCreated.status !== 201 || genericCreated.body.paymentStatus !== "pending" || genericCreated.body.amount !== expectedNonPlannerAmount || genericCreated.body.productName !== nonPlanner.name) {
+    throw new Error("Non-My Planner order creation returned unexpected data: " + JSON.stringify(genericCreated.body));
+  }
+  const genericFetched = await request("/api/orders/" + genericCreated.body.orderId);
+  if (genericFetched.status !== 200 || genericFetched.body.order?.product_id !== nonPlanner.id || genericFetched.body.order?.amount !== expectedNonPlannerAmount || genericFetched.body.order?.payment_status !== "pending") {
+    throw new Error("Non-My Planner order was not stored and retrieved with its exact product ID and price.");
+  }
+
   const fakeToken = "a".repeat(64);
   const blocked = await request(`/api/download/${fakeToken}/files`);
   if (blocked.status !== 404) throw new Error("An unpaid/nonexistent order was not blocked from file listing.");
@@ -118,7 +134,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, order creation/read, unpaid and expired manifest/file download denial, and invalid-TXID rejection.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, and invalid-TXID rejection.");
 } finally {
   worker.kill("SIGTERM");
 }
