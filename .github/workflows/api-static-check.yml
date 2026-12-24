@@ -45,4 +45,22 @@ jobs:
           if (invalidPrices.length) throw new Error("One or more published products have an invalid minimum price.");
           if (!ids.includes("C-lYYbH0VxbGVykPvWFdqQ==")) throw new Error("My Planner is missing from the published catalog.");
           console.log(`Catalog check passed: ${published.length} published products, unique IDs, valid minimum prices.`);
+
+          const api = fs.readFileSync("api/src/index.js", "utf8");
+          const requiredGuards = [
+            ["paid-order requirement", "payment_status = 'paid'"],
+            ["download expiry validation", "isDownloadActive(order.download_expires_at)"],
+            ["legacy My Planner-only delivery", 'order.product_id !== "C-lYYbH0VxbGVykPvWFdqQ=="'],
+            ["generic download manifest route", "/api/download/([a-f0-9]{64})/files"],
+            ["generic file streaming route", "/api/download/([a-f0-9]{64})/([0-9]+)"],
+            ["My Planner-only legacy URL on successful verification", 'order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ?']
+          ];
+          for (const [label, marker] of requiredGuards) {
+            if (!api.includes(marker)) throw new Error(`Missing API safety check: ${label}`);
+          }
+          if (!api.includes("files.some((file) =>") ||
+              !api.includes("One or more product attachments are missing a secure download URL.")) {
+            throw new Error("Missing fail-closed validation for product attachments.");
+          }
+          console.log("API safety check passed: paid-only, expiry, legacy isolation, and complete attachment delivery.");
           NODE
