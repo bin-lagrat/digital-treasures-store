@@ -1,12 +1,29 @@
-// Trigger a fresh production deployment after rotating the TRONGRID_API_KEY runtime secret.
-const PRODUCT = {
-  "my-planner": {
-    name: "My Planner",
-    amount: 7,
-    currency: "USDT",
-    network: "TRC20"
-  }
-};
+import gumroadCatalog from "../../gumroad-products.json";
+
+// Build the server-side checkout catalog from published Gumroad products only.
+// Prices are fixed at their listed USD value in USDT; "$3+" uses its $3 minimum.
+function parseUsdtPrice(value) {
+  const match = String(value || "").match(/\$\s*(\d+(?:\.\d{1,6})?)/);
+  if (!match) return null;
+  const amount = Number(match[1]);
+  return Number.isFinite(amount) && amount > 0 ? amount : null;
+}
+
+const PRODUCT = Object.fromEntries(
+  (Array.isArray(gumroadCatalog.products) ? gumroadCatalog.products : [])
+    .filter((item) => item && item.published === true && typeof item.id === "string")
+    .map((item) => [item.id, {
+      id: item.id,
+      name: String(item.name || "Digital product").slice(0, 200),
+      amount: parseUsdtPrice(item.price),
+      currency: "USDT",
+      network: "TRC20"
+    }])
+    .filter(([, product]) => product.amount !== null)
+);
+
+// Keep the existing My Planner checkout identifier working.
+PRODUCT["my-planner"] = PRODUCT["C-lYYbH0VxbGVykPvWFdqQ=="];
 
 const ALLOWED_ORIGINS = new Set([
   "https://bin-lagrat.github.io",
@@ -88,9 +105,9 @@ if (request.method === "GET" && path === "/health") {
       try {
         await env.DB.prepare(
           `INSERT INTO orders
-            (id, product_name, amount, currency, network, customer_email, payment_status, download_token)
-           VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)`
-        ).bind(id, product.name, product.amount, product.currency, product.network, email || null, downloadToken).run();
+            (id, product_id, product_name, amount, currency, network, customer_email, payment_status, download_token)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`
+        ).bind(id, product.id, product.name, product.amount, product.currency, product.network, email || null, downloadToken).run();
 
         return json({
           orderId: id,
