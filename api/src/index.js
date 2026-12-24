@@ -359,10 +359,14 @@ if (request.method === "GET" && path === "/health") {
 
       try {
         const order = await env.DB.prepare(
-          "SELECT id, download_expires_at FROM orders WHERE download_token = ? AND payment_status = 'paid'"
+          "SELECT id, product_id, download_expires_at FROM orders WHERE download_token = ? AND payment_status = 'paid'"
         ).bind(downloadMatch[1]).first();
 
         if (!order) return json({ error: "Download link is invalid or payment is not confirmed." }, 404, request);
+        // This legacy endpoint is reserved exclusively for the original My Planner file.
+        if (order.product_id !== "C-lYYbH0VxbGVykPvWFdqQ==") {
+          return json({ error: "This download link is not valid for the requested file." }, 404, request);
+        }
         if (!isDownloadActive(order.download_expires_at)) {
           return json({ error: "Download link has expired. Please contact support." }, 410, request);
         }
