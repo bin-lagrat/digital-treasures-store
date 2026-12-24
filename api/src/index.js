@@ -16,6 +16,14 @@ const ALLOWED_ORIGINS = new Set([
 const RECEIVING_WALLET = "TRa5Vsj5F3QuuXQUB2LYispmuE2dTFz8Ab";
 const USDT_CONTRACT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 const USDT_DECIMALS = 6;
+const GITHUB_FILE_BLOB_SHA = "33f2300aec61f3c2756aa166b18c695362ceb596";
+const DOWNLOAD_FILE_NAME = "My-Planner-A-Quiet-Ride-Through-Every-Day.pdf";
+
+function createDownloadToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
 
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
@@ -70,13 +78,14 @@ export default {
 
       const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : null;
       const id = crypto.randomUUID();
+      const downloadToken = createDownloadToken();
 
       try {
         await env.DB.prepare(
           `INSERT INTO orders
-            (id, product_name, amount, currency, network, customer_email, payment_status)
-           VALUES (?, ?, ?, ?, ?, ?, 'pending')`
-        ).bind(id, product.name, product.amount, product.currency, product.network, email || null).run();
+            (id, product_name, amount, currency, network, customer_email, payment_status, download_token)
+           VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)`
+        ).bind(id, product.name, product.amount, product.currency, product.network, email || null, downloadToken).run();
 
         return json({
           orderId: id,
@@ -112,7 +121,7 @@ export default {
       let order;
       try {
         order = await env.DB.prepare(
-          "SELECT id, amount, payment_status, transaction_id FROM orders WHERE id = ?"
+          "SELECT id, amount, payment_status, transaction_id, download_token FROM orders WHERE id = ?"
         ).bind(verifyMatch[1]).first();
       } catch {
         return json({ error: "Could not retrieve order." }, 500, request);
@@ -120,7 +129,11 @@ export default {
 
       if (!order) return json({ error: "Order not found." }, 404, request);
       if (order.payment_status === "paid") {
-        return json({ paymentStatus: "paid", message: "This order is already marked as paid." }, 200, request);
+        return json({
+          paymentStatus: "paid",
+          message: "This order is already marked as paid.",
+          downloadUrl: order.download_token ? `/api/download/${order.download_token}` : null
+        }, 200, request);
       }
 
       try {
@@ -173,32 +186,93 @@ export default {
         }
 
         // The conditional update prevents one TXID from paying two orders, including concurrent requests.
+        const downloadToken = order.download_token || createDownloadToken();
         const update = await env.DB.prepare(
           `UPDATE orders
-             SET transaction_id = ?, payment_status = 'paid', paid_at = CURRENT_TIMESTAMP
+             SET transaction_id = ?, payment_status = 'paid', paid_at = CURRENT_TIMESTAMP,
+                 download_token = COALESCE(download_token, ?)
            WHERE id = ?
              AND payment_status = 'pending'
              AND transaction_id IS NULL
              AND NOT EXISTS (SELECT 1 FROM orders WHERE transaction_id = ?)`
-        ).bind(txid.toLowerCase(), order.id, txid.toLowerCase()).run();
+        ).bind(txid.toLowerCase(), downloadToken, order.id, txid.toLowerCase()).run();
 
         if (update.meta?.changes !== 1) {
           const latest = await env.DB.prepare(
-            "SELECT payment_status, transaction_id FROM orders WHERE id = ?"
+            "SELECT payment_status, transaction_id, download_token FROM orders WHERE id = ?"
           ).bind(order.id).first();
 
           if (latest?.payment_status === "paid" && latest.transaction_id === txid.toLowerCase()) {
-            return json({ paymentStatus: "paid", message: "Payment confirmed." }, 200, request);
+            return json({
+              paymentStatus: "paid",
+              message: "Payment confirmed.",
+              downloadUrl: latest.download_token ? `/api/download/${latest.download_token}` : null
+            }, 200, request);
           }
           return json({ error: "This transaction ID has already been used or the order has changed." }, 409, request);
         }
 
         return json({
           paymentStatus: "paid",
-          message: "Payment confirmed on the TRON network."
+          message: "Payment confirmed on the TRON network.",
+          downloadUrl: `/api/download/${downloadToken}`
         }, 200, request);
       } catch {
         return json({ error: "Could not verify the transaction right now. Please try again later." }, 503, request);
+      }
+    }
+
+    const downloadMatch = path.match(/^\/api\/download\/([a-f0-9]{64})$/i);
+    if (request.method === "GET" && downloadMatch) {
+      if (!env.GITHUB_FILES_TOKEN) {
+        return json({ error: "Secure file delivery is not configured." }, 503, request);
+      }
+
+      try {
+        const order = await env.DB.prepare(
+          "SELECT id FROM orders WHERE download_token = ? AND payment_status = 'paid'"
+        ).bind(downloadMatch[1]).first();
+
+        if (!order) return json({ error: "Download link is invalid or payment is not confirmed." }, 404, request);
+
+        const blobResponse = await fetch(
+          `https://api.github.com/repos/bin-lagrat/digital-treasures-files/git/blobs/${GITHUB_FILE_BLOB_SHA}`,
+          {
+            headers: {
+              "Authorization": `Bearer ${env.GITHUB_FILES_TOKEN}`,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "Digital-Treasures-Private-Delivery"
+            }
+          }
+        );
+
+        if (!blobResponse.ok) {
+          return json({ error: "The private download file is temporarily unavailable." }, 502, request);
+        }
+
+        const blob = await blobResponse.json();
+        if (blob.encoding !== "base64" || typeof blob.content !== "string") {
+          return json({ error: "The private download file could not be read." }, 502, request);
+        }
+
+        const binary = atob(blob.content.replace(/\s/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+
+        return new Response(bytes, {
+          status: 200,
+          headers: {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": `attachment; filename="${DOWNLOAD_FILE_NAME}"`,
+            "Content-Length": String(bytes.byteLength),
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+            ...corsHeaders(request)
+          }
+        });
+      } catch {
+        return json({ error: "Could not prepare the secure download. Please try again later." }, 503, request);
       }
     }
 
