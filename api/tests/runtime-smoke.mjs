@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
+import fs from "node:fs";
 
 const config = "api/wrangler.jsonc";
 const database = "digital-treasures-db";
@@ -32,6 +33,20 @@ const schema = `CREATE TABLE IF NOT EXISTS orders (
 );`;
 
 run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", schema]);
+
+const catalog = JSON.parse(fs.readFileSync("gumroad-products.json", "utf8"));
+const nonPlanner = catalog.products.find((item) =>
+  item?.published === true && item.id !== "C-lYYbH0VxbGVykPvWFdqQ==" && typeof item.id === "string"
+);
+if (!nonPlanner) throw new Error("No published non-My Planner product is available for download-route tests.");
+const productIdSql = nonPlanner.id.replaceAll("'", "''");
+const seedSql =
+  "INSERT OR REPLACE INTO orders " +
+  "(id, product_id, product_name, amount, currency, network, customer_email, payment_status, download_token, download_expires_at) VALUES " +
+  "('11111111-1111-4111-8111-111111111111', '" + productIdSql + "', 'Runtime test paid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "b".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
+  "('22222222-2222-4222-8222-222222222222', '" + productIdSql + "', 'Runtime test expired product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "c".repeat(64) + "', '2000-01-01T00:00:00.000Z'), " +
+  "('33333333-3333-4333-8333-333333333333', '" + productIdSql + "', 'Runtime test unpaid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "d".repeat(64) + "', '2099-01-01T00:00:00.000Z')";
+run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", seedSql]);
 
 const worker = spawn("npx", ["--yes", "wrangler@4", "dev", "--local", "--config", config, "--port", String(port), "--ip", "127.0.0.1"], {
   stdio: "ignore",
@@ -87,6 +102,15 @@ try {
   const blocked = await request(`/api/download/${fakeToken}/files`);
   if (blocked.status !== 404) throw new Error("An unpaid/nonexistent order was not blocked from file listing.");
 
+  const unpaidFiles = await request(`/api/download/${"d".repeat(64)}/files`);
+  if (unpaidFiles.status !== 404) throw new Error("A pending order was not blocked from file listing.");
+
+  const expiredFiles = await request(`/api/download/${"c".repeat(64)}/files`);
+  if (expiredFiles.status !== 410) throw new Error("An expired paid download link was not rejected.");
+
+  const expiredFile = await request(`/api/download/${"c".repeat(64)}/0`);
+  if (expiredFile.status !== 410) throw new Error("An expired individual file download was not rejected.");
+
   const invalidVerify = await request(`/api/orders/${created.body.orderId}/verify`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -94,7 +118,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, order creation/read, unpaid-download denial, and invalid-TXID rejection.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, order creation/read, unpaid and expired manifest/file download denial, and invalid-TXID rejection.");
 } finally {
   worker.kill("SIGTERM");
 }
