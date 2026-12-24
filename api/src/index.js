@@ -61,61 +61,6 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(request) });
     }
 
-        if (request.method === "GET" && path === "/health/gumroad-files") {
-  if (!env.GUMROAD_ACCESS_TOKEN) {
-    return json({ ok: false, gumroad: "token_not_configured" }, 503, request);
-  }
-  try {
-    const productId = "C-lYYbH0VxbGVykPvWFdqQ==";
-    const gumroadUrl = new URL("https://api.gumroad.com/v2/products/" + encodeURIComponent(productId));
-    gumroadUrl.searchParams.set("access_token", env.GUMROAD_ACCESS_TOKEN);
-    const response = await fetch(gumroadUrl.toString(), { headers: { "Accept": "application/json" } });
-    if (!response.ok) {
-      return json({ ok: false, gumroad: "product_read_error", status: response.status }, 502, request);
-    }
-    const data = await response.json();
-    const product = data.product || {};
-    const files = Array.isArray(product.files) ? product.files : [];
-    const fileChecks = [];
-    for (const file of files) {
-      const item = {
-        name: file.name || null,
-        hasDownloadUrl: typeof file.url === "string" && file.url.startsWith("https://"),
-        hasFileUrl: typeof file.file_url === "string" && file.file_url.startsWith("https://"),
-        downloadTest: "not_tested"
-      };
-      if (item.hasDownloadUrl) {
-        try {
-          const downloadResponse = await fetch(file.url, {
-            method: "GET",
-            headers: { "Range": "bytes=0-0" },
-            redirect: "follow"
-          });
-          item.downloadTest = {
-            reachable: downloadResponse.ok,
-            status: downloadResponse.status,
-            contentType: downloadResponse.headers.get("content-type"),
-            contentRange: downloadResponse.headers.get("content-range"),
-            contentLength: downloadResponse.headers.get("content-length")
-          };
-          if (downloadResponse.body) await downloadResponse.body.cancel();
-        } catch {
-          item.downloadTest = { reachable: false, error: "download_request_failed" };
-        }
-      }
-      fileChecks.push(item);
-    }
-    return json({
-      ok: data.success === true,
-      gumroad: data.success === true ? "product_read" : "unexpected_api_response",
-      productFilesReturned: files.length,
-      files: fileChecks
-    }, 200, request);
-  } catch {
-    return json({ ok: false, gumroad: "connection_failed" }, 503, request);
-  }
-}
-
 if (request.method === "GET" && path === "/health") {
       try {
         await env.DB.prepare("SELECT 1").first();
