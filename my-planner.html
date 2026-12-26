@@ -22,6 +22,34 @@
 footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px}
 #customerEmail{width:100%;border:1px solid var(--line);background:#f4f4f0;padding:14px 13px;font:13px var(--sans);outline:none;margin:0 0 8px}#customerEmail:focus{border-color:#bd66a9}.order-reference{display:grid;gap:6px;padding:14px;background:#f7f4f6;border:1px solid #f0e4ed;margin:18px 0}.order-reference span{font-size:9px;letter-spacing:.13em;color:#777;font-weight:700}.order-reference strong{font:700 13px var(--display);overflow-wrap:anywhere}.order-reference small{font-size:10px;color:#777}#paymentInstructions[hidden]{display:none}@media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
 @media(max-width:480px){.wrap{width:min(100% - 30px,1180px)}.top{height:70px}.brand{font-size:19px}.main-image{padding:12px}.checkout{padding:17px}.address{flex-direction:column}.copy{padding:13px}.crumb{padding-top:20px}}
+
+/* Shared premium checkout styling — visual only; payment logic remains unchanged. */
+.checkout{padding:clamp(20px,3vw,30px);border:1px solid #e8e3e7;border-radius:12px;box-shadow:0 18px 50px #2413260d}
+.checkout-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.checkout-step{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#fceafa;color:#9b4f89;font-size:11px;font-weight:800}
+.checkout-kicker{display:block;font-size:9px;letter-spacing:.16em;font-weight:800;color:#a75b96;text-transform:uppercase;margin-bottom:4px}
+.checkout h2{font-size:20px;letter-spacing:-.035em;margin:0 0 5px}
+.checkout-intro{font-size:12px!important;color:#68636a!important;line-height:1.75!important;margin:0 0 20px!important}
+.checkout .address-label{font-size:10px;letter-spacing:.1em;margin:0 0 8px}
+.checkout input.field,#customerEmail,#transactionId{border-radius:7px;padding:14px 15px;background:#fbfaf9;border:1px solid #e6e0e5;width:100%;font:13px var(--sans);outline:none}
+.checkout input:focus,#customerEmail:focus,#transactionId:focus{border-color:#c46ab0;box-shadow:0 0 0 3px #ff90e822}
+.checkout .cta{border-radius:7px;min-height:49px;margin-top:13px;background:#f58cde;transition:transform .18s ease,background .18s ease}
+.checkout .cta:hover:not(:disabled){background:#ee79d3;transform:translateY(-1px)}
+.checkout .notice{margin-top:12px!important}
+#paymentInstructions[hidden]{display:none}
+#paymentInstructions{border-top:1px solid #eee7ed;margin-top:22px;padding-top:22px}
+.payment-heading{margin-bottom:16px}
+.payment-heading h3{font:700 19px var(--display);letter-spacing:-.035em;margin:5px 0}
+.payment-heading p{font-size:11px;color:#777;line-height:1.7;margin:0}
+.payment-step{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#a75b96;font-weight:800}
+.order-reference{border-radius:8px;background:#faf6f9;border-color:#f0e3ed;padding:16px}
+.network,.amount{padding:15px 2px}
+.address code{border-radius:6px}
+.copy{border-radius:6px}
+.steps{padding:18px 0 8px}
+.steps li{padding-bottom:15px}
+#verifyPaymentForm{border-top:1px solid #eee7ed;padding-top:16px;margin-top:5px}
+@media(max-width:760px){.product{grid-template-columns:1fr;gap:28px;padding-top:24px}.gallery{position:static}.main-image{min-height:300px}.main-image img{max-height:390px}.wrap{width:min(100% - 28px,560px)}.checkout{padding:20px}}
 </style>
 </head>
 <body>
@@ -39,15 +67,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 <p class="sub">A calm, undated planner for slow and organized days. Bring your daily routines, weekly priorities and monthly goals together in one thoughtful place.</p>
 <div class="price-line"><span class="price">$7.00</span><span class="digital">Instant digital PDF · No shipping</span></div>
 <section class="checkout" aria-labelledby="checkoutTitle">
-<h2 id="checkoutTitle">Start your secure order</h2>
-<p>Enter your email to create an order. Your payment instructions will appear after the order is created.</p>
+<div class="checkout-head"><span class="checkout-step">01</span><div><span class="checkout-kicker">SECURE CHECKOUT</span><h2 id="checkoutTitle">Get your digital download</h2></div></div>
+<p class="checkout-intro">Enter your email to create your order. Your payment details will appear securely in the next step.</p>
 <form id="orderForm">
 <label class="address-label" for="customerEmail">Email for your download</label>
 <input id="customerEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" autocomplete="email">
-<button class="cta" id="createOrder" type="submit">CREATE MY ORDER · 7 USDT</button>
+<button class="cta" id="createOrder" type="submit">CONTINUE TO PAYMENT&nbsp; →</button>
 <p class="notice" id="orderMessage" role="status" aria-live="polite">No payment is requested at this step.</p>
 </form>
 <div id="paymentInstructions" hidden>
+<div class="payment-heading"><span class="payment-step">02 · PAYMENT DETAILS</span><h3>Complete your payment</h3><p>Your order is ready. Follow the details below, then verify your confirmed transfer.</p></div>
 <div class="order-reference"><span>YOUR ORDER NUMBER</span><strong id="orderNumber"></strong><small id="orderState">Payment status: pending</small></div>
 <div class="network"><span>Payment network</span><strong>USDT · TRC20</strong></div>
 <label class="address-label" for="walletAddress">USDT deposit address</label>
