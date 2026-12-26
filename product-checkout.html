@@ -16,6 +16,30 @@
 .product{display:grid;grid-template-columns:1fr .9fr;gap:clamp(32px,6vw,76px);align-items:start;padding:44px 0 80px}.gallery{position:sticky;top:24px}.main-image{background:#fff;border:1px solid #e8e8e2;border-radius:5px;padding:22px;min-height:440px;display:grid;place-items:center}.main-image img{width:100%;max-height:470px;object-fit:contain}.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}.thumb{border:1px solid var(--line);background:#fff;padding:5px;cursor:pointer;aspect-ratio:1;border-radius:3px}.thumb.active{border:2px solid var(--pink)}.thumb img{width:100%;height:100%;object-fit:contain}
 .kicker{font-size:10px;letter-spacing:.19em;font-weight:700;color:#bd66a9;text-transform:uppercase}.info h1{font:600 clamp(30px,4vw,45px)/1.12 var(--display);letter-spacing:-.06em;margin:14px 0}.sub{color:#666;font-size:13px;line-height:1.9;white-space:pre-line}.price-line{display:flex;align-items:center;gap:14px;margin:23px 0;padding-bottom:20px;border-bottom:1px solid var(--line)}.price{font:700 27px var(--display)}.digital{font-size:10px;letter-spacing:.1em;color:#666;text-transform:uppercase}
 .checkout{background:#fff;border:1px solid #e5e2df;padding:23px;border-radius:5px;box-shadow:0 12px 35px #00000008}.checkout h2{font:700 17px var(--display);margin:0 0 7px}.checkout p{font-size:12px;line-height:1.7;color:#666;margin:0 0 16px}.address-label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 8px}.field{width:100%;border:1px solid var(--line);background:#f4f4f0;padding:13px;font:13px var(--sans);outline:none}.field:focus{border-color:#bd66a9}.cta{display:flex;justify-content:center;align-items:center;width:100%;padding:15px 18px;background:var(--pink);color:#080808;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer;margin-top:10px}.cta:disabled{opacity:.55;cursor:not-allowed}.notice{font-size:10px!important;line-height:1.7!important;color:#777!important;margin:12px 0 0!important}.order-reference{display:grid;gap:6px;padding:14px;background:#f7f4f6;border:1px solid #f0e4ed;margin:16px 0}.order-reference span{font-size:9px;letter-spacing:.13em;color:#777;font-weight:700}.order-reference strong{font:700 13px var(--display);overflow-wrap:anywhere}.order-reference small{font-size:10px;color:#777}.network,.amount{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.network strong{font-size:12px}.amount strong{font:700 19px var(--display)}.address{display:flex;gap:8px;align-items:stretch}.address code{flex:1;min-width:0;overflow-wrap:anywhere;background:#f4f4f0;border:1px solid var(--line);padding:12px;font-size:11px;line-height:1.6}.copy{border:0;background:var(--ink);color:#fff;padding:0 13px;font-size:10px;font-weight:700;cursor:pointer}.steps{padding:16px 0 3px;margin:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 13px 32px;font-size:11px;line-height:1.65;color:#555}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#fceafa;color:#9b4f89;font-size:10px;font-weight:700}.files{display:grid;gap:9px;margin-top:16px}.file-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#f7f4f6;border:1px solid #f0e4ed;font-size:11px;font-weight:700}.file-link span{overflow-wrap:anywhere}.trust{display:flex;flex-wrap:wrap;gap:13px;margin-top:17px;color:#666;font-size:10px}.trust span:before{content:'✓';color:#bd66a9;margin-right:6px}footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px}
+.checkout{padding:clamp(20px,3vw,30px);border:1px solid #e8e3e7;border-radius:12px;box-shadow:0 18px 50px #2413260d}
+.checkout-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.checkout-step{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#fceafa;color:#9b4f89;font-size:11px;font-weight:800}
+.checkout-kicker{display:block;font-size:9px;letter-spacing:.16em;font-weight:800;color:#a75b96;text-transform:uppercase;margin-bottom:4px}
+.checkout h2{font-size:20px;letter-spacing:-.035em;margin:0 0 5px}
+.checkout-intro{font-size:12px!important;color:#68636a!important;line-height:1.75!important;margin:0 0 20px!important}
+.checkout .address-label{font-size:10px;letter-spacing:.1em;margin:0 0 8px}
+.checkout .field{border-radius:7px;padding:14px 15px;background:#fbfaf9;border-color:#e6e0e5}
+.checkout .field:focus{border-color:#c46ab0;box-shadow:0 0 0 3px #ff90e822}
+.checkout .cta{border-radius:7px;min-height:49px;margin-top:13px;background:#f58cde;transition:transform .18s ease,background .18s ease}
+.checkout .cta:hover:not(:disabled){background:#ee79d3;transform:translateY(-1px)}
+.checkout .notice{margin-top:12px!important}
+#paymentInstructions{border-top:1px solid #eee7ed;margin-top:22px;padding-top:22px}
+.payment-heading{margin-bottom:16px}
+.payment-heading h3{font:700 19px var(--display);letter-spacing:-.035em;margin:5px 0}
+.payment-heading p{font-size:11px;color:#777;line-height:1.7;margin:0}
+.payment-step{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#a75b96;font-weight:800}
+.order-reference{border-radius:8px;background:#faf6f9;border-color:#f0e3ed;padding:16px}
+.network,.amount{padding:15px 2px}
+.address code{border-radius:6px}
+.copy{border-radius:6px}
+.steps{padding:18px 0 8px}
+.steps li{padding-bottom:15px}
+#verifyPaymentForm{border-top:1px solid #eee7ed;padding-top:16px;margin-top:5px}
 #paymentInstructions[hidden],#productContent[hidden],#loadError[hidden]{display:none}
 @media(max-width:800px){.product{grid-template-columns:1fr;gap:30px;padding:28px 0 55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:420px}.info h1{font-size:34px}}
 @media(max-width:480px){.wrap{width:min(100% - 30px,1120px)}.top{height:70px}.brand{font-size:19px}.main-image{padding:12px}.checkout{padding:17px}.address{flex-direction:column}.copy{padding:13px}}
@@ -32,9 +56,11 @@
 <h1 id="productName"></h1><p class="sub" id="productDescription"></p>
 <div class="price-line"><span class="price" id="productPrice"></span><span class="digital">Instant digital download · No shipping</span></div>
 <section class="checkout" aria-labelledby="checkoutTitle">
-<h2 id="checkoutTitle">Start your secure order</h2><p>Enter your email to create an order. Payment instructions will appear after the order is created.</p>
-<form id="orderForm"><label class="address-label" for="customerEmail">Email for your download</label><input class="field" id="customerEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" autocomplete="email"><button class="cta" id="createOrder" type="submit">CREATE MY ORDER</button><p class="notice" id="orderMessage" role="status" aria-live="polite">No payment is requested at this step.</p></form>
+<div class="checkout-head"><span class="checkout-step">01</span><div><span class="checkout-kicker">SECURE CHECKOUT</span><h2 id="checkoutTitle">Get your digital download</h2></div></div>
+<p class="checkout-intro">Enter your email to create your order. Your payment details will appear securely in the next step.</p>
+<form id="orderForm"><label class="address-label" for="customerEmail">EMAIL ADDRESS</label><input class="field" id="customerEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com" autocomplete="email"><button class="cta" id="createOrder" type="submit">CONTINUE TO PAYMENT&nbsp; →</button><p class="notice" id="orderMessage" role="status" aria-live="polite">No payment is requested yet. You will review the payment details before sending anything.</p></form>
 <div id="paymentInstructions" hidden>
+<div class="payment-heading"><span class="payment-step">02 · PAYMENT DETAILS</span><h3>Complete your payment</h3><p>Your order is ready. Follow the details below, then verify your confirmed transfer.</p></div>
 <div class="order-reference"><span>YOUR ORDER NUMBER</span><strong id="orderNumber"></strong><small id="orderState">Payment status: pending</small></div>
 <div class="network"><span>Payment network</span><strong>USDT · TRC20</strong></div>
 <label class="address-label" for="walletAddress">USDT deposit address</label><div class="address"><code id="walletAddress">TRa5Vsj5F3QuuXQUB2LYispmuE2dTFz8Ab</code><button class="copy" id="copyAddress" type="button">COPY ADDRESS</button></div>
