@@ -26,7 +26,7 @@ const mockFetch = async (url, options) => {
     signedDownloadCalls.push(String(url));
     return new Response("SIMULATED-ATTACHMENT-CONTENT", {
       status: 200,
-      headers: { "Content-Type": "application/pdf", "Content-Length": "27" }
+      headers: { "Content-Type": "application/pdf", "Content-Length": "28" }
     });
   }
   throw new Error("Unexpected external request in isolated delivery test: " + url);
@@ -38,6 +38,7 @@ const paidAccess = async (_env, suppliedToken) => suppliedToken === token
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
+const corsHeaders = () => ({ "Access-Control-Allow-Origin": "https://bin-lagrat.github.io", "Vary": "Origin" });
 const safeName = (value, fallback = "download") => String(value || fallback)
   .replace(/[<>:"/\\|?*\r\n\0]/g, "_").slice(0, 180) || fallback;
 const request = new Request("https://worker.test/api/download/" + token + "/files", {
@@ -47,7 +48,7 @@ const request = new Request("https://worker.test/api/download/" + token + "/file
 const manifestResponse = await createDownloadManifestResponse({
   request, token, env, getPaidDownloadOrder: paidAccess,
   getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
-  json, safeDownloadName: safeName
+  json, safeDownloadName: safeName, corsHeaders
 });
 const manifest = await manifestResponse.json();
 if (manifestResponse.status !== 200 || manifest.files?.length !== 13) {
@@ -66,7 +67,7 @@ if (JSON.stringify(manifest).includes("signed-files.example.invalid") ||
 const streamedResponse = await createDownloadFileResponse({
   request, token, indexText: "12", env, getPaidDownloadOrder: paidAccess,
   getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
-  json, safeDownloadName: safeName, fetchImpl: mockFetch
+  json, safeDownloadName: safeName, corsHeaders, fetchImpl: mockFetch
 });
 const streamedBody = await streamedResponse.text();
 if (streamedResponse.status !== 200 || streamedBody !== "SIMULATED-ATTACHMENT-CONTENT" ||
@@ -84,14 +85,14 @@ if (signedDownloadCalls.length !== 1 ||
 const invalidIndex = await createDownloadFileResponse({
   request, token, indexText: "13", env, getPaidDownloadOrder: paidAccess,
   getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
-  json, safeDownloadName: safeName, fetchImpl: mockFetch
+  json, safeDownloadName: safeName, corsHeaders, fetchImpl: mockFetch
 });
 if (invalidIndex.status !== 404) throw new Error("An out-of-range attachment index was not rejected.");
 
 const blockedManifest = await createDownloadManifestResponse({
   request, token: "c".repeat(64), env, getPaidDownloadOrder: paidAccess,
   getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
-  json, safeDownloadName: safeName
+  json, safeDownloadName: safeName, corsHeaders
 });
 if (blockedManifest.status !== 404) throw new Error("A token without paid-order authorization was allowed to list files.");
 
@@ -99,7 +100,7 @@ const expiredAccess = async () => ({ error: "Download link has expired. Please c
 const expiredFile = await createDownloadFileResponse({
   request, token, indexText: "0", env, getPaidDownloadOrder: expiredAccess,
   getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
-  json, safeDownloadName: safeName, fetchImpl: mockFetch
+  json, safeDownloadName: safeName, corsHeaders, fetchImpl: mockFetch
 });
 if (expiredFile.status !== 410) throw new Error("An expired download token was allowed to stream a file.");
 
