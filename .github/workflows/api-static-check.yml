@@ -10,6 +10,9 @@ on:
       - "api/tests/**"
       - "api/wrangler.jsonc"
       - "gumroad-products.json"
+      - "index.html"
+      - "my-planner.html"
+      - "product-checkout.html"
       - ".github/workflows/api-static-check.yml"
   pull_request:
     paths:
@@ -20,6 +23,9 @@ on:
       - "api/tests/**"
       - "api/wrangler.jsonc"
       - "gumroad-products.json"
+      - "index.html"
+      - "my-planner.html"
+      - "product-checkout.html"
       - ".github/workflows/api-static-check.yml"
 
 jobs:
@@ -87,6 +93,30 @@ jobs:
             throw new Error("Missing fail-closed validation for product attachments.");
           }
           console.log("API safety check passed: paid-only, expiry, legacy isolation, and complete attachment delivery.");
+          NODE
+
+      - name: Validate checkout pages and shared payment flow
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const catalog = JSON.parse(fs.readFileSync("gumroad-products.json", "utf8"));
+          const published = catalog.products.filter((p) => p && p.published === true);
+          const pages = [
+            ["product-checkout.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", "id=\\"paymentInstructions\\" hidden", "async function restoreOrder", "verifyPaymentForm", "downloadFiles"]],
+            ["my-planner.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", "id=\\"paymentInstructions\\" hidden", "restoreSavedOrder", "verifyPaymentForm", "downloadPlanner"]],
+          ];
+          for (const [path, markers] of pages) {
+            const html = fs.readFileSync(path, "utf8");
+            for (const marker of markers) {
+              if (!html.includes(marker)) throw new Error(path + " is missing required checkout element: " + marker);
+            }
+            if (html.includes("Payment verification is manual")) throw new Error(path + " contains obsolete manual-verification messaging.");
+            console.log(path + ": shared checkout structure and payment controls verified.");
+          }
+          if (published.length !== 31) throw new Error("Expected 31 published products for shared checkout.");
+          const ids = published.map((p) => p.id);
+          if (new Set(ids).size !== ids.length || ids.some((id) => !id)) throw new Error("Published catalog IDs must be present and unique.");
+          console.log("Shared checkout catalog check passed for all " + published.length + " published products.");
           NODE
 
       - name: Build Cloudflare Worker without deploying
