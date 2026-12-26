@@ -246,6 +246,23 @@ try {
   if (genericFetched.status !== 200 || genericFetched.body.order?.product_name !== nonPlanner.name || genericFetched.body.order?.amount !== expectedNonPlannerAmount || genericFetched.body.order?.payment_status !== "pending") {
     throw new Error("Non-My Planner order was not retrieved with its exact product name, price, and pending status.");
   }
+
+  const minimumPriceProduct = catalog.products.find((item) =>
+    item?.published === true && typeof item.price === "string" && /\\+\\s*$/.test(item.price)
+  );
+  if (!minimumPriceProduct) throw new Error("No published pay-what-you-want minimum-price product is available.");
+  const minimumPriceMatch = minimumPriceProduct.price.match(/\\$\\s*(\\d+(?:\\.\\d{1,6})?)/);
+  if (!minimumPriceMatch) throw new Error("The selected minimum-price product has no valid minimum.");
+  const expectedMinimumAmount = Number(minimumPriceMatch[1]);
+  const minimumCreated = await request("/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ productId: minimumPriceProduct.id, email: "runtime-test@example.invalid" })
+  });
+  if (minimumCreated.status !== 201 || minimumCreated.body.amount !== expectedMinimumAmount ||
+      minimumCreated.body.productName !== minimumPriceProduct.name || minimumCreated.body.paymentStatus !== "pending") {
+    throw new Error("Pay-what-you-want order did not use the exact listed minimum: " + JSON.stringify(minimumCreated.body));
+  }
   const storedProduct = run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", "SELECT product_id FROM orders WHERE id = '" + genericCreated.body.orderId + "'"]);
   if (!storedProduct.includes(nonPlanner.id)) throw new Error("Non-My Planner order did not store the exact catalog product ID in local D1.");
 
