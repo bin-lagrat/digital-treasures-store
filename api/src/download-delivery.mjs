@@ -1,5 +1,5 @@
 export async function createDownloadManifestResponse({
-  request, token, env, getPaidDownloadOrder, getFreshGumroadFiles, json, safeDownloadName
+  request, token, env, getPaidDownloadOrder, getFreshGumroadFiles, json, safeDownloadName, corsHeaders
 }) {
   try {
     const access = await getPaidDownloadOrder(env, token);
@@ -23,7 +23,7 @@ export async function createDownloadManifestResponse({
 
 export async function createDownloadFileResponse({
   request, token, indexText, env, getPaidDownloadOrder, getFreshGumroadFiles,
-  json, safeDownloadName, fetchImpl = fetch
+  json, safeDownloadName, corsHeaders, fetchImpl = fetch
 }) {
   try {
     const access = await getPaidDownloadOrder(env, token);
@@ -46,13 +46,7 @@ export async function createDownloadFileResponse({
       "Content-Disposition": `attachment; filename="download"; filename*=UTF-8''${encodeURIComponent(filename)}`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
-      ...Object.fromEntries(new Headers({
-        "Access-Control-Allow-Origin": request.headers.get("Origin") || "https://bin-lagrat.github.io",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
-        "Access-Control-Max-Age": "86400",
-        "Vary": "Origin"
-      }))
+      ...corsHeaders(request)
     };
     const contentLength = fileResponse.headers.get("Content-Length");
     if (contentLength && /^[0-9]+$/.test(contentLength)) headers["Content-Length"] = contentLength;
