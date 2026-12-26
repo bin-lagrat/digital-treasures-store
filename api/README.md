@@ -1,22 +1,49 @@
 # Digital Treasures API
 
-This folder contains a separate Cloudflare Worker API. It is intentionally isolated from the storefront files in the repository root.
+This Cloudflare Worker powers secure USDT TRC20 checkout and digital-file delivery for the Digital Treasures storefront.
 
-## Current endpoints
+## Production endpoints
 
-- `GET /health` — checks that the Worker can reach the D1 database.
-- `POST /api/orders` — creates a pending order. The server sets the My Planner price to 7 USDT; it does not trust a price sent by the browser.
-- `GET /api/orders/:id` — returns the order's payment status.
+- `GET /health` — checks Worker and D1 connectivity and reports whether payment verification is configured.
+- `POST /api/orders` — creates a pending order using the published product catalog and the server-side USDT price. The browser cannot choose the amount.
+- `GET /api/orders/:id` — retrieves the payment state for an order.
+- `POST /api/orders/:id/verify` — checks a submitted transaction against confirmed TRON USDT transfers, validates the receiving wallet, official token contract and exact amount, and prevents transaction-ID reuse.
+- `GET /api/download/:token` — legacy download endpoint reserved exclusively for My Planner.
+- `GET /api/download/:token/files` — returns the complete attachment list for a paid, unexpired non-legacy product order. Gumroad's temporary signed URLs are not exposed.
+- `GET /api/download/:token/:index` — streams the selected attachment through the Worker after checking paid status and link expiry.
 
-## Deploy configuration
+## Checkout behavior
 
-In the Cloudflare project for **digital-treasures-api**, set the build/deploy root directory to `api` (not the repository root), and use Wrangler deployment with `api/wrangler.jsonc`. Keep the existing storefront project pointed at the repository root.
+- My Planner uses `my-planner.html`.
+- Other published products use `product-checkout.html?id=<Gumroad product ID>`.
+- Only published products in `gumroad-products.json` are eligible for checkout.
+- Pay-what-you-want products use their published minimum as a fixed USDT amount.
+- A successful generic-product payment unlocks every attached Gumroad file, preserving attachment order and repeated filenames.
+- Downloads are served only while the order's download token is active. Missing, mismatched, or unsafe Gumroad attachment URLs fail closed.
 
-The D1 binding is named `DB` and points to `digital-treasures-db`.
+## Cloudflare configuration
 
-## Important payment limitation
+Deploy from the repository's `api` directory using `api/wrangler.jsonc`:
 
-Orders remain `pending`. This first version does **not** verify TRC20 transactions and does not release or deliver downloads. Do not treat a screenshot or a transaction ID supplied by a customer as proof of payment. The next step is to add server-side verification against a trusted TRON data provider, checking the official USDT contract, receiving wallet, exact amount, transaction success and confirmations, and preventing transaction reuse. Only after that should a protected download-delivery flow be added.
+```bash
+npx wrangler deploy --config api/wrangler.jsonc
+```
 
-Never put provider API keys or other secrets in frontend code or this repository. Add them as Cloudflare Worker secrets when the verification provider is selected.
-Deployment configuration verified.
+The Worker is named `digital-treasures-api`. Its D1 binding is `DB`, connected to `digital-treasures-db`.
+
+Required Production Worker secrets:
+- `TRONGRID_API_KEY`
+- `GUMROAD_ACCESS_TOKEN`
+- `GITHUB_FILES_TOKEN` (used by the legacy My Planner file path)
+
+Keep `keep_vars: true` enabled so existing runtime variables are preserved during deployment. Never place secrets in source files, frontend code, logs, or this repository.
+
+## Database
+
+The `orders` table stores the product ID, order amount, payment status, transaction ID, download token and expiry. Apply committed SQL migrations to the intended D1 database before deploying a schema-dependent change.
+
+## Safe testing
+
+The GitHub Actions workflow runs isolated simulations for payment verification, duplicate transaction rejection, attachment validation, complete multi-file manifests, indexed streaming, expiry checks, checkout structure, catalog integrity and a Wrangler dry-run build. These tests do not send real USDT and do not deploy the Worker.
+
+A passing simulation or dry-run is not a substitute for a controlled production verification. Never use a real customer's payment or a real transaction ID for test cases.
