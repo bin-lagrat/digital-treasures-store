@@ -103,6 +103,9 @@ async function restoreOrder(){
   const data=await res.json();
   if(!data.order||data.order.id!==saved||data.order.product_name!==product.name)throw new Error('The saved order does not match this product. Please contact support before creating another order.');
   showOrder(data.order);
+  if(data.order.payment_status==='paid'){
+   try{const previousFiles=localStorage.getItem(orderKey()+':files');if(previousFiles)await showDownloads(previousFiles);}catch(e){}
+  }
  }catch(e){$('orderMessage').textContent=e.message+' Refresh this page before creating another order.';}
  finally{if(!orderForm.hidden&&$('orderMessage').textContent==='No previous order was found. You can create a new order.'){btn.disabled=false;btn.textContent='CREATE MY ORDER';}}
 }
@@ -123,9 +126,11 @@ orderForm.addEventListener('submit',async event=>{
  try{
   const res=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId:product.id,email:$('customerEmail').value.trim()})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||'Could not create your order.');
-  orderId=data.orderId;localStorage.setItem(orderKey(),orderId);
+  orderId=data.orderId;
+  let stored=true;try{localStorage.setItem(orderKey(),orderId);}catch(e){stored=false;}
   showOrder({id:orderId,amount:data.amount,payment_status:data.paymentStatus});
-  $('customerEmail').readOnly=true;$('orderMessage').textContent='Your order was created. Follow the payment instructions below.';
+  $('customerEmail').readOnly=true;
+  $('orderMessage').textContent=stored?'Your order was created. Follow the payment instructions below.':'Your order was created. Keep this page open and save your order number; browser storage is unavailable.';
  }catch(e){$('orderMessage').textContent=e.message+' Please try again.';btn.disabled=false;btn.textContent='TRY AGAIN';}
 });
 $('verifyPaymentForm').addEventListener('submit',async event=>{
