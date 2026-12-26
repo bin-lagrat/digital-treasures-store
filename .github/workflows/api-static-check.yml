@@ -102,8 +102,8 @@ jobs:
           const catalog = JSON.parse(fs.readFileSync("gumroad-products.json", "utf8"));
           const published = catalog.products.filter((p) => p && p.published === true);
           const pages = [
-            ["product-checkout.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", "id=\\"paymentInstructions\\" hidden", "async function restoreOrder", "verifyPaymentForm", "downloadFiles"]],
-            ["my-planner.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", "id=\\"paymentInstructions\\" hidden", "restoreSavedOrder", "verifyPaymentForm", "downloadPlanner"]],
+            ["product-checkout.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "async function restoreOrder", "verifyPaymentForm", "downloadFiles"]],
+            ["my-planner.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "restoreSavedOrder", "verifyPaymentForm", "downloadPlanner"]],
           ];
           for (const [path, markers] of pages) {
             const html = fs.readFileSync(path, "utf8");
