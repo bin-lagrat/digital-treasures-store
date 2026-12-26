@@ -248,10 +248,10 @@ try {
   }
 
   const minimumPriceProduct = catalog.products.find((item) =>
-    item?.published === true && typeof item.price === "string" && /\\+\\s*$/.test(item.price)
+    item?.published === true && typeof item.price === "string" && /\+\s*$/.test(item.price)
   );
   if (!minimumPriceProduct) throw new Error("No published pay-what-you-want minimum-price product is available.");
-  const minimumPriceMatch = minimumPriceProduct.price.match(/\\$\\s*(\\d+(?:\\.\\d{1,6})?)/);
+  const minimumPriceMatch = minimumPriceProduct.price.match(/\$\s*(\d+(?:\.\d{1,6})?)/);
   if (!minimumPriceMatch) throw new Error("The selected minimum-price product has no valid minimum.");
   const expectedMinimumAmount = Number(minimumPriceMatch[1]);
   const minimumCreated = await request("/api/orders", {
