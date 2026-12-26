@@ -47,6 +47,9 @@ jobs:
       - name: Run isolated local API runtime smoke tests
         run: node api/tests/runtime-smoke.mjs
 
+      - name: Run isolated paid download manifest and streaming tests
+        run: node api/tests/download-delivery-smoke.mjs
+
       - name: Run isolated Gumroad attachment delivery tests
         run: node api/tests/gumroad-files-smoke.mjs
 
