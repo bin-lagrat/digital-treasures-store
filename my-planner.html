@@ -169,10 +169,10 @@ async function restoreSavedOrder(){
     document.getElementById('orderMessage').textContent='We could not check your previous order. Refresh this page before creating another order to avoid a duplicate.';
   }finally{
     if(!orderForm.hidden && !createButton.disabled){
-      createButton.textContent='CREATE MY ORDER · 7 USDT';
+      createButton.textContent='CONTINUE TO PAYMENT →';
     }else if(!orderForm.hidden && document.getElementById('orderMessage').textContent==='No previous order was found. You can create a new order below.'){
       createButton.disabled=false;
-      createButton.textContent='CREATE MY ORDER · 7 USDT';
+      createButton.textContent='CONTINUE TO PAYMENT →';
     }
   }
 }
@@ -206,7 +206,7 @@ orderForm.addEventListener('submit',async(event)=>{
   }catch(error){
     message.textContent=error.message+' Please try again.';
     button.disabled=false;
-    button.textContent='TRY AGAIN · 7 USDT';
+    button.textContent='TRY AGAIN';
   }
 });
 
