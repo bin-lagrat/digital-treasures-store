@@ -5,6 +5,7 @@ on:
     paths:
       - "api/src/index.js"
       - "api/src/gumroad-files.mjs"
+      - "api/src/download-delivery.mjs"
       - "api/src/tron-transfer.mjs"
       - "api/src/verify-payment.mjs"
       - "api/tests/**"
@@ -18,6 +19,7 @@ on:
     paths:
       - "api/src/index.js"
       - "api/src/gumroad-files.mjs"
+      - "api/src/download-delivery.mjs"
       - "api/src/tron-transfer.mjs"
       - "api/src/verify-payment.mjs"
       - "api/tests/**"
