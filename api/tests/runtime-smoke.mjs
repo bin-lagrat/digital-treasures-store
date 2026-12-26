@@ -130,6 +130,23 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidA
         throw new Error("A matching simulated transfer did not complete the paid-order transition.");
       }
       if (payload.downloadUrl !== null) throw new Error("Non-My Planner payment unexpectedly received the legacy download URL.");
+      const firstRequestedUrl = requestedUrl;
+      const restoredResponse = await verifyOrderPayment({ request: new Request("https://unit.test/api/orders/" + orderId + "/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ txid: "0".repeat(64) })
+      }), env: { DB: db, TRONGRID_API_KEY: "isolated-test-key" }, orderId,
+        json: (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } }),
+        isDownloadActive: (value) => Date.parse(value) > Date.now(),
+        createDownloadToken: () => "9".repeat(64),
+        receivingWallet: "TTestReceivingWallet",
+        usdtContract: "TTestUsdtContract"
+      });
+      const restoredPayload = await restoredResponse.json();
+      if (restoredResponse.status !== 200 || restoredPayload.paymentStatus !== "paid" ||
+          !restoredPayload.filesUrl || restoredPayload.downloadUrl !== null || requestedUrl !== firstRequestedUrl) {
+        throw new Error("An already-paid generic order did not restore its file manifest without another blockchain lookup.");
+      }
     } else if (expectedStatus === 202) {
       if (payload.paymentStatus !== "pending" || order.payment_status !== "pending" || order.transaction_id !== null) {
         throw new Error("A mismatched simulated transfer changed the order payment state.");
