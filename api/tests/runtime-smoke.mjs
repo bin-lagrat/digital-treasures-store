@@ -202,7 +202,8 @@ const seedSql =
   "('11111111-1111-4111-8111-111111111111', '" + productIdSql + "', 'Runtime test paid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "b".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
   "('22222222-2222-4222-8222-222222222222', '" + productIdSql + "', 'Runtime test expired product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "c".repeat(64) + "', '2000-01-01T00:00:00.000Z'), " +
   "('33333333-3333-4333-8333-333333333333', '" + productIdSql + "', 'Runtime test unpaid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "d".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
-  "('66666666-6666-4666-8666-666666666666', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner paid', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "9".repeat(64) + "', '2099-01-01T00:00:00.000Z')";
+  "('66666666-6666-4666-8666-666666666666', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner paid', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "9".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
+  "('77777777-7777-4777-8777-777777777777', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner pending', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "8".repeat(64) + "', '2099-01-01T00:00:00.000Z')";
 run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", seedSql]);
 
 const worker = spawn("npx", ["--yes", "wrangler@4", "dev", "--local", "--config", config, "--port", String(port), "--ip", "127.0.0.1"], {
@@ -405,6 +406,10 @@ try {
 
   const unpaidFiles = await request(`/api/download/${"d".repeat(64)}/files`);
   if (unpaidFiles.status !== 404) throw new Error("A pending order was not blocked from file listing.");
+  const unpaidIndividualFile = await request(`/api/download/${"d".repeat(64)}/0`);
+  if (unpaidIndividualFile.status !== 404) throw new Error("A pending order was not blocked from individual file download.");
+  const unpaidPlannerFile = await request(`/api/download/${"8".repeat(64)}`);
+  if (unpaidPlannerFile.status !== 404) throw new Error("An unpaid My Planner order was not blocked from its legacy file download.");
 
   const expiredFiles = await request(`/api/download/${"c".repeat(64)}/files`);
   if (expiredFiles.status !== 410) throw new Error("An expired paid download link was not rejected.");
