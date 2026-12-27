@@ -11,6 +11,10 @@ export async function verifyOrderPayment({
     return json({ error: "Invalid JSON body" }, 400, request);
   }
 
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "Enter a valid transaction ID." }, 400, request);
+  }
+
   const txid = typeof body.txid === "string" ? body.txid.trim() : "";
   if (!/^[a-fA-F0-9]{64}$/.test(txid)) {
     return json({ error: "Enter a valid 64-character transaction ID (TXID)." }, 400, request);
