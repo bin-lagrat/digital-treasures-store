@@ -46,7 +46,8 @@ export async function recoverOrder({ request, env, json, isDownloadActive }) {
         created_at: order.created_at,
         paid_at: order.paid_at
       },
-      filesUrl: downloadActive ? `/api/download/${order.download_token}/files` : null,
+      filesUrl: downloadActive && order.product_id !== "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${order.download_token}/files` : null,
+      downloadUrl: downloadActive && order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${order.download_token}` : null,
       downloadExpired: order.payment_status === "paid" && !downloadActive
     }, 200, request);
   } catch {
