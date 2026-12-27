@@ -6,6 +6,10 @@ export async function recoverOrder({ request, env, json, isDownloadActive }) {
     return json({ error: "Enter a valid order number and email address." }, 400, request);
   }
 
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "Enter the order number and email address." }, 400, request);
+  }
+
   const orderId = typeof body.orderId === "string" ? body.orderId.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const productId = typeof body.productId === "string" ? body.productId : "";
