@@ -275,6 +275,14 @@ try {
   if (fetched.status !== 200 || fetched.body.order?.payment_status !== "pending" || fetched.body.order?.amount !== 7) {
     throw new Error("Created order could not be retrieved with the expected pending status.");
   }
+  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(fetched.body.order?.created_at || "")) {
+    throw new Error("New orders must store an ISO timestamp with millisecond precision.");
+  }
+  const preciseTimestamp = run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config,
+    "--command", "SELECT CAST((julianday(created_at) - 2440587.5) * 86400000 AS INTEGER) AS created_at_ms FROM orders WHERE id = '" + created.body.orderId + "'"]);
+  if (!/created_at_ms/.test(preciseTimestamp) || !/\\d{13}/.test(preciseTimestamp)) {
+    throw new Error("D1 did not convert the stored order timestamp into millisecond precision.");
+  }
 
   const recoveredCreated = await request("/api/orders/recover", {
     method: "POST",
