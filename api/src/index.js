@@ -133,10 +133,17 @@ if (request.method === "GET" && path === "/health") {
         return json({ error: "Invalid JSON body" }, 400, request);
       }
 
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return json({ error: "Enter a valid product and email address." }, 400, request);
+      }
+
       const product = PRODUCT[body.productId];
       if (!product) return json({ error: "Unknown product" }, 400, request);
 
-      const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : null;
+      const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return json({ error: "Enter a valid email address so you can recover your order." }, 400, request);
+      }
       const id = crypto.randomUUID();
       const downloadToken = createDownloadToken();
 
