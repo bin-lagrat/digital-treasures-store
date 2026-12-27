@@ -60,7 +60,8 @@ export async function verifyOrderPayment({
       );
       if (fingerprint) pageUrl.searchParams.set("fingerprint", fingerprint);
       const tronResponse = await fetch(pageUrl.toString(), {
-        headers: { "TRON-PRO-API-KEY": env.TRONGRID_API_KEY }
+        headers: { "TRON-PRO-API-KEY": env.TRONGRID_API_KEY },
+        redirect: "error"
       });
       if (!tronResponse.ok) {
         return json({ error: "The blockchain provider is temporarily unavailable. Please try again later." }, 503, request);
