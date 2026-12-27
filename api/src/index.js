@@ -2,6 +2,7 @@ import gumroadCatalog from "../../gumroad-products.json";
 import { getFreshGumroadFiles } from "./gumroad-files.mjs";
 import { createDownloadFileResponse, createDownloadManifestResponse } from "./download-delivery.mjs";
 import { verifyOrderPayment } from "./verify-payment.mjs";
+import { recoverOrder } from "./order-recovery.mjs";
 
 // Build the server-side checkout catalog from published Gumroad products only.
 // Prices are fixed at their listed USD value in USDT; "$3+" uses its $3 minimum.
@@ -153,6 +154,10 @@ if (request.method === "GET" && path === "/health") {
       } catch {
         return json({ error: "Could not create order" }, 500, request);
       }
+    }
+
+    if (request.method === "POST" && path === "/api/orders/recover") {
+      return recoverOrder({ request, env, json, isDownloadActive });
     }
 
     const verifyMatch = path.match(/^\/api\/orders\/([0-9a-f-]{36})\/verify$/i);
