@@ -3,6 +3,7 @@ import { getFreshGumroadFiles } from "./gumroad-files.mjs";
 import { createDownloadFileResponse, createDownloadManifestResponse } from "./download-delivery.mjs";
 import { verifyOrderPayment } from "./verify-payment.mjs";
 import { recoverOrder } from "./order-recovery.mjs";
+import { rateLimitResponse } from "./rate-limit.mjs";
 
 // Build the server-side checkout catalog from published Gumroad products only.
 // Prices are fixed at their listed USD value in USDT; "$3+" uses its $3 minimum.
@@ -126,6 +127,8 @@ if (request.method === "GET" && path === "/health") {
     }
 
     if (request.method === "POST" && path === "/api/orders") {
+      const limited = await rateLimitResponse({ request, env, scope: "create-order", weight: 3, json });
+      if (limited) return limited;
       let body;
       try {
         body = await request.json();
@@ -169,11 +172,15 @@ if (request.method === "GET" && path === "/health") {
     }
 
     if (request.method === "POST" && path === "/api/orders/recover") {
+      const limited = await rateLimitResponse({ request, env, scope: "recover-order", weight: 6, json });
+      if (limited) return limited;
       return recoverOrder({ request, env, json, isDownloadActive });
     }
 
     const verifyMatch = path.match(/^\/api\/orders\/([0-9a-f-]{36})\/verify$/i);
     if (request.method === "POST" && verifyMatch) {
+      const limited = await rateLimitResponse({ request, env, scope: "verify-payment", weight: 10, json });
+      if (limited) return limited;
       return verifyOrderPayment({
         request,
         env,
