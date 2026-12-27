@@ -1,8 +1,10 @@
-export function findMatchingUsdtTransfer(transfers, txid, receivingWallet, contractAddress, amountUsdt) {
-  if (!Array.isArray(transfers)) return null;
+export function findMatchingUsdtTransfer(transfers, txid, receivingWallet, contractAddress, amountUsdt, orderCreatedAtMs) {
+  if (!Array.isArray(transfers) || !Number.isSafeInteger(Number(orderCreatedAtMs))) return null;
   const expectedValue = BigInt(Math.round(Number(amountUsdt) * 1_000_000));
   return transfers.find((item) =>
     item?.type === "Transfer" &&
+    Number.isSafeInteger(Number(item.block_timestamp)) &&
+    Number(item.block_timestamp) >= Number(orderCreatedAtMs) &&
     typeof item.transaction_id === "string" &&
     item.transaction_id.toLowerCase() === String(txid).toLowerCase() &&
     item.to === receivingWallet &&
