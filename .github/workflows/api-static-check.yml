@@ -111,6 +111,10 @@ jobs:
           if (!recovery.includes("lower(trim(customer_email)) = ?") || !recovery.includes("downloadExpired")) {
             throw new Error("Missing email-matched order recovery or download-expiry safeguards.");
           }
+          const legacyDownload = api.slice(api.indexOf('https://api.github.com/repos/bin-lagrat/digital-treasures-files/git/blobs/'));
+          if (!legacyDownload.includes('redirect: "error"')) {
+            throw new Error("Authenticated GitHub private-file requests must reject redirects.");
+          }
           const verify = fs.readFileSync("api/src/verify-payment.mjs", "utf8");
           if (!verify.includes('order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ?')) {
             throw new Error("Missing My Planner-only legacy URL guard in payment verification.");
