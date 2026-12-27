@@ -30,7 +30,8 @@ const validTransfer = {
   transaction_id: simulatedTxid,
   to: simulatedWallet,
   token_info: { address: simulatedContract },
-  value: "19000000"
+  value: "19000000",
+  block_timestamp: 2_000_000
 };
 const transferCases = [
   ["valid exact USDT transfer", validTransfer, true],
@@ -38,18 +39,20 @@ const transferCases = [
   ["wrong receiving wallet", { ...validTransfer, to: "TWrongWallet" }, false],
   ["wrong token contract", { ...validTransfer, token_info: { address: "TWrongContract" } }, false],
   ["wrong transaction ID", { ...validTransfer, transaction_id: "8".repeat(64) }, false],
-  ["non-transfer event", { ...validTransfer, type: "Approval" }, false]
+  ["non-transfer event", { ...validTransfer, type: "Approval" }, false],
+  ["transfer before order creation", { ...validTransfer, block_timestamp: 999_999 }, false],
+  ["missing transfer timestamp", (({ block_timestamp, ...rest }) => rest)(validTransfer), false]
 ];
 for (const [label, transfer, expected] of transferCases) {
-  const matched = findMatchingUsdtTransfer([transfer], simulatedTxid, simulatedWallet, simulatedContract, 19);
+  const matched = findMatchingUsdtTransfer([transfer], simulatedTxid, simulatedWallet, simulatedContract, 19, 1_000_000);
   if (Boolean(matched) !== expected) throw new Error("Simulated TronGrid check failed: " + label);
 }
-if (findMatchingUsdtTransfer(null, simulatedTxid, simulatedWallet, simulatedContract, 19) !== null) {
+if (findMatchingUsdtTransfer(null, simulatedTxid, simulatedWallet, simulatedContract, 19, 1_000_000) !== null) {
   throw new Error("Malformed TronGrid transfer list was not rejected.");
 }
 
 
-async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidAlreadyUsed = false) {
+async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidAlreadyUsed = false, simulatedTimestamp = 2_000_000) {
   const orderId = "66666666-6666-4666-8666-666666666666";
   const txid = "7".repeat(64);
   const order = {
@@ -59,7 +62,8 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidA
     payment_status: "pending",
     transaction_id: null,
     download_token: "a".repeat(64),
-    download_expires_at: null
+    download_expires_at: null,
+    created_at_ms: 1_000_000
   };
   const existingTransactionIds = new Set(txidAlreadyUsed ? [txid] : []);
   const db = {
@@ -102,7 +106,8 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidA
         transaction_id: txid,
         to: "TTestReceivingWallet",
         token_info: { address: "TTestUsdtContract" },
-        value: String(simulatedValue)
+        value: String(simulatedValue),
+        block_timestamp: simulatedTimestamp
       }],
       meta: {}
     }), { status: 200, headers: { "Content-Type": "application/json" } });
@@ -165,6 +170,7 @@ const nonPlannerProductIdForVerifyTest = "runtime-test-product";
 await runPaymentVerifyIntegration(19000000, 200);
 await runPaymentVerifyIntegration(18999999, 202);
 await runPaymentVerifyIntegration(19000000, 409, true);
+await runPaymentVerifyIntegration(19000000, 202, false, 999_999);
 
 const schema = `CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY,
@@ -401,7 +407,7 @@ try {
   });
   if (invalidVerify.status !== 400) throw new Error("Invalid TXID was not rejected before payment lookup.");
 
-  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching, full Worker payment-verification integration (successful paid transition, mismatched-amount pending state, and reused-TXID rejection using mocked TronGrid and D1), and one-time TXID claim enforcement in isolated D1.");
+  console.log("Runtime smoke tests passed against Wrangler's isolated local D1 database: health, unknown-product rejection, My Planner and non-My Planner order creation/read with exact catalog IDs and prices, unpaid and expired manifest/file download denial, invalid-TXID rejection, exact simulated USDT transfer matching, full Worker payment-verification integration (successful post-order transfer, pre-order transfer rejection, mismatched-amount pending state, and reused-TXID rejection using mocked TronGrid and D1), and one-time TXID claim enforcement in isolated D1.");
 } finally {
   worker.kill("SIGTERM");
 }
