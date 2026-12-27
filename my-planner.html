@@ -215,7 +215,10 @@ async function recoverPlannerOrder(orderNumber,email){
   const data=await response.json();
   if(!response.ok||!data.order)throw new Error(data.error||'Could not recover this order.');
   showSavedOrder(data.order);
-  if(data.downloadUrl){
+  if(data.order.payment_status!=='paid'){
+    document.getElementById('verifyMessage').textContent='This order is still pending. Follow the payment details below when you are ready.';
+    document.getElementById('recoverPanel').hidden=true;
+  }else if(data.downloadUrl){
     const downloadButton=document.getElementById('downloadPlanner');
     downloadButton.href='https://digital-treasures-api.lionforest2017.workers.dev'+data.downloadUrl;
     downloadButton.style.display='flex';
