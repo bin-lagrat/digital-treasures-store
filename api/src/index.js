@@ -146,13 +146,14 @@ if (request.method === "GET" && path === "/health") {
       }
       const id = crypto.randomUUID();
       const downloadToken = createDownloadToken();
+      const createdAt = new Date().toISOString();
 
       try {
         await env.DB.prepare(
           `INSERT INTO orders
-            (id, product_id, product_name, amount, currency, network, customer_email, payment_status, download_token)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`
-        ).bind(id, product.id, product.name, product.amount, product.currency, product.network, email || null, downloadToken).run();
+            (id, product_id, product_name, amount, currency, network, customer_email, payment_status, download_token, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`
+        ).bind(id, product.id, product.name, product.amount, product.currency, product.network, email, downloadToken, createdAt).run();
 
         return json({
           orderId: id,
