@@ -36,7 +36,7 @@ export async function verifyOrderPayment({
         ? "This order is already marked as paid."
         : "The download link has expired. Please contact support.",
       downloadUrl: downloadActive && order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${order.download_token}` : null,
-      filesUrl: downloadActive ? `/api/download/${order.download_token}/files` : null
+      filesUrl: downloadActive && order.product_id !== "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${order.download_token}/files` : null
     }, 200, request);
   }
 
@@ -102,7 +102,7 @@ export async function verifyOrderPayment({
             ? "Payment confirmed."
             : "The download link has expired. Please contact support.",
           downloadUrl: downloadActive && latest.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${latest.download_token}` : null,
-          filesUrl: downloadActive ? `/api/download/${latest.download_token}/files` : null
+          filesUrl: downloadActive && latest.product_id !== "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${latest.download_token}/files` : null
         }, 200, request);
       }
       return json({ error: "This transaction ID has already been used or the order has changed." }, 409, request);
@@ -112,7 +112,7 @@ export async function verifyOrderPayment({
       paymentStatus: "paid",
       message: "Payment confirmed on the TRON network.",
       downloadUrl: order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? `/api/download/${downloadToken}` : null,
-      filesUrl: `/api/download/${downloadToken}/files`
+      filesUrl: order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ? null : `/api/download/${downloadToken}/files`
     }, 200, request);
   } catch {
     return json({ error: "Could not verify the transaction right now. Please try again later." }, 503, request);
