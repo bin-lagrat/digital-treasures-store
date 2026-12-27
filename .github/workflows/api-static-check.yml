@@ -1,6 +1,7 @@
 name: API static checks
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - "api/src/index.js"
