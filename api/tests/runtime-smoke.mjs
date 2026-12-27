@@ -256,10 +256,18 @@ try {
   const created = await request("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ productId: "my-planner", email: "runtime-test@example.invalid" })
+    body: JSON.stringify({
+      productId: "my-planner",
+      email: "runtime-test@example.invalid",
+      amount: 0.01,
+      productName: "Forged product name",
+      currency: "FAKE",
+      network: "FAKE-NETWORK"
+    })
   });
-  if (created.status !== 201 || created.body.paymentStatus !== "pending" || created.body.amount !== 7) {
-    throw new Error(`My Planner order creation failed: ${JSON.stringify(created.body)}`);
+  if (created.status !== 201 || created.body.paymentStatus !== "pending" || created.body.amount !== 7 ||
+      created.body.productName !== "My Planner" || created.body.currency !== "USDT" || created.body.network !== "TRC20") {
+    throw new Error(`Checkout trusted client-supplied price or product details: ${JSON.stringify(created.body)}`);
   }
   if (typeof created.body.orderId !== "string") throw new Error("Order ID was not returned.");
 
@@ -274,8 +282,10 @@ try {
   if (malformedRecovery.status !== 400) throw new Error("A null order recovery body was not safely rejected.");
 
   const fetched = await request(`/api/orders/${created.body.orderId}`);
-  if (fetched.status !== 200 || fetched.body.order?.payment_status !== "pending" || fetched.body.order?.amount !== 7) {
-    throw new Error("Created order could not be retrieved with the expected pending status.");
+  if (fetched.status !== 200 || fetched.body.order?.payment_status !== "pending" ||
+      fetched.body.order?.product_name !== "My Planner" || fetched.body.order?.amount !== 7 ||
+      fetched.body.order?.currency !== "USDT" || fetched.body.order?.network !== "TRC20") {
+    throw new Error("Created order stored forged client-supplied price or product details.");
   }
   if ("customer_email" in fetched.body.order || "download_token" in fetched.body.order ||
       "transaction_id" in fetched.body.order) {
