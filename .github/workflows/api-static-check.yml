@@ -114,7 +114,7 @@ jobs:
           const published = catalog.products.filter((p) => p && p.published === true);
           const pages = [
             ["product-checkout.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "async function restoreOrder", "recoverForm", "/api/orders/recover", "verifyPaymentForm", "downloadFiles"]],
-            ["my-planner.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "restoreSavedOrder", "verifyPaymentForm", "downloadPlanner"]],
+            ["my-planner.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "restoreSavedOrder", "recoverForm", "api/orders/recover", "verifyPaymentForm", "downloadPlanner"]],
           ];
           for (const [path, markers] of pages) {
             const html = fs.readFileSync(path, "utf8");
