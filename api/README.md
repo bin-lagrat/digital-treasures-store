@@ -7,6 +7,7 @@ This Cloudflare Worker powers secure USDT TRC20 checkout and digital-file delive
 - `GET /health` — checks Worker and D1 connectivity and reports whether payment verification is configured.
 - `POST /api/orders` — creates a pending order using the published product catalog and the server-side USDT price. The browser cannot choose the amount.
 - `GET /api/orders/:id` — retrieves the payment state for an order.
+- `POST /api/orders/recover` — restores an order using its order number, checkout email, and product ID; returns secure download access only for paid, unexpired orders. My Planner keeps its legacy download route.
 - `POST /api/orders/:id/verify` — checks a submitted transaction against confirmed TRON USDT transfers, validates the receiving wallet, official token contract and exact amount, and prevents transaction-ID reuse.
 - `GET /api/download/:token` — legacy download endpoint reserved exclusively for My Planner.
 - `GET /api/download/:token/files` — returns the complete attachment list for a paid, unexpired non-legacy product order. Gumroad's temporary signed URLs are not exposed.
@@ -16,6 +17,7 @@ This Cloudflare Worker powers secure USDT TRC20 checkout and digital-file delive
 
 - My Planner uses `my-planner.html`.
 - Other published products use `product-checkout.html?id=<Gumroad product ID>`.
+- Both checkout pages offer cross-device order recovery using the original order number and checkout email; recovery never creates a new order.
 - Only published products in `gumroad-products.json` are eligible for checkout.
 - Pay-what-you-want products use their published minimum as a fixed USDT amount.
 - A successful generic-product payment unlocks every attached Gumroad file, preserving attachment order and repeated filenames.
