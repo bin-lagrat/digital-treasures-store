@@ -8,8 +8,10 @@ const attachments = Array.from({ length: 13 }, (_, index) => ({
   download_url: `https://files.example.invalid/${index + 1}?signed=test`
 }));
 let requestedUrl;
+let requestedOptions;
 const mockFetch = async (url, options) => {
   requestedUrl = new URL(url);
+  requestedOptions = options;
   assert.equal(options.headers.Accept, "application/json");
   return new Response(JSON.stringify({ success: true, product: { id: productId, files: attachments } }), {
     status: 200, headers: { "Content-Type": "application/json" }
@@ -21,6 +23,7 @@ assert.equal(result.length, 13, "all attachments must be retained");
 assert.deepEqual(result.map((file) => file.name), attachments.map((file) => file.name), "attachment order and duplicate names must be preserved");
 assert.equal(result[12].download_url, attachments[12].download_url, "signed URL must be retained for each file");
 assert.equal(requestedUrl.pathname, `/v2/products/${productId}`);
+assert.equal(requestedOptions.redirect, "error", "Gumroad API credentials must not follow redirects");
 assert.equal(requestedUrl.searchParams.get("access_token"), "test-token");
 
 await assert.rejects(
