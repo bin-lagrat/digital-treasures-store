@@ -217,10 +217,6 @@ if (request.method === "GET" && path === "/health") {
 
     const downloadMatch = path.match(/^\/api\/download\/([a-f0-9]{64})$/i);
     if (request.method === "GET" && downloadMatch) {
-      if (!env.GITHUB_FILES_TOKEN) {
-        return json({ error: "Secure file delivery is not configured." }, 503, request);
-      }
-
       try {
         const order = await env.DB.prepare(
           "SELECT id, product_id, download_expires_at FROM orders WHERE download_token = ? AND payment_status = 'paid'"
@@ -233,6 +229,10 @@ if (request.method === "GET" && path === "/health") {
         }
         if (!isDownloadActive(order.download_expires_at)) {
           return json({ error: "Download link has expired. Please contact support." }, 410, request);
+        }
+
+        if (!env.GITHUB_FILES_TOKEN) {
+          return json({ error: "Secure file delivery is not configured." }, 503, request);
         }
 
         const blobResponse = await fetch(
