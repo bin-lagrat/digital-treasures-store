@@ -76,6 +76,10 @@ async function getPaidDownloadOrder(env, token) {
   if (!order.product_id || !PRODUCT[order.product_id]) {
     return { error: "The product is not available for secure delivery.", status: 409 };
   }
+  // My Planner keeps its original private-file endpoint; never expose it through generic Gumroad delivery.
+  if (order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==") {
+    return { error: "This product uses its dedicated download route.", status: 404 };
+  }
   return { order };
 }
 
