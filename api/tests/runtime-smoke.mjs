@@ -279,6 +279,48 @@ try {
   }
   if (!ready) throw new Error("Local Worker did not become healthy within 40 seconds.");
 
+  const allowedOrigin = "https://bin-lagrat.github.io";
+  const preflight = await fetch(base + "/api/orders/recover", {
+    method: "OPTIONS",
+    headers: {
+      Origin: allowedOrigin,
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    }
+  });
+  if (preflight.status !== 204 ||
+      preflight.headers.get("Access-Control-Allow-Origin") !== allowedOrigin ||
+      !preflight.headers.get("Access-Control-Allow-Methods")?.includes("POST") ||
+      preflight.headers.get("Access-Control-Allow-Headers") !== "Content-Type" ||
+      preflight.headers.get("Access-Control-Allow-Origin") === "*" ||
+      preflight.headers.get("Vary") !== "Origin") {
+    throw new Error("Allowed-origin CORS preflight returned unsafe or incomplete headers.");
+  }
+
+  const rejectedOrigin = "https://attacker.invalid";
+  const rejectedPreflight = await fetch(base + "/api/orders/recover", {
+    method: "OPTIONS",
+    headers: {
+      Origin: rejectedOrigin,
+      "Access-Control-Request-Method": "POST"
+    }
+  });
+  if (rejectedPreflight.status !== 204 ||
+      rejectedPreflight.headers.get("Access-Control-Allow-Origin") === rejectedOrigin ||
+      rejectedPreflight.headers.get("Access-Control-Allow-Origin") === "*") {
+    throw new Error("CORS unexpectedly authorized an unlisted origin.");
+  }
+
+  const healthWithOrigin = await fetch(base + "/health", {
+    headers: { Origin: allowedOrigin }
+  });
+  if (healthWithOrigin.status !== 200 ||
+      healthWithOrigin.headers.get("Access-Control-Allow-Origin") !== allowedOrigin ||
+      healthWithOrigin.headers.get("Cache-Control") !== "no-store" ||
+      healthWithOrigin.headers.get("Vary") !== "Origin") {
+    throw new Error("API JSON response is missing the expected CORS or no-store headers.");
+  }
+
   const malformedCreate = await request("/api/orders", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: "null"
   });
