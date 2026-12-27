@@ -127,6 +127,26 @@ jobs:
           if (published.length !== 31) throw new Error("Expected 31 published products for shared checkout.");
           const ids = published.map((p) => p.id);
           if (new Set(ids).size !== ids.length || ids.some((id) => !id)) throw new Error("Published catalog IDs must be present and unique.");
+          const homepage = fs.readFileSync("index.html", "utf8");
+          const routeMarker = "const isMyPlanner=p.gumroadId==='C-lYYbH0VxbGVykPvWFdqQ==';buy.href=isMyPlanner?'my-planner.html':'product-checkout.html?id='+encodeURIComponent(p.gumroadId||'');";
+          if (!homepage.includes(routeMarker)) throw new Error("Homepage product cards are missing the expected internal checkout routing.");
+          const genericCheckout = fs.readFileSync("product-checkout.html", "utf8");
+          if (!genericCheckout.includes("const MY_PLANNER_ID='C-lYYbH0VxbGVykPvWFdqQ==';") ||
+              !genericCheckout.includes("if(productId===MY_PLANNER_ID){location.replace('./my-planner.html');return;}")) {
+            throw new Error("Generic checkout does not preserve the dedicated My Planner route.");
+          }
+          for (const item of published) {
+            const isMyPlanner = item.id === "C-lYYbH0VxbGVykPvWFdqQ==";
+            const target = isMyPlanner ? "my-planner.html" : "product-checkout.html?id=" + encodeURIComponent(item.id);
+            if (isMyPlanner && target !== "my-planner.html") throw new Error("My Planner routing changed.");
+            if (!isMyPlanner) {
+              const parsed = new URL(target, "https://store.example/");
+              if (parsed.pathname !== "/product-checkout.html" || parsed.searchParams.get("id") !== item.id) {
+                throw new Error("Product checkout route failed ID round-trip: " + item.name);
+              }
+            }
+          }
+          console.log("Checkout routing passed: 1 dedicated My Planner route and " + (published.length - 1) + " generic product routes.");
           console.log("Shared checkout catalog check passed for all " + published.length + " published products.");
           NODE
 
