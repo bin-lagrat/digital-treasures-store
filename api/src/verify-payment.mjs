@@ -26,7 +26,7 @@ export async function verifyOrderPayment({
   let order;
   try {
     order = await env.DB.prepare(
-      "SELECT id, product_id, amount, payment_status, transaction_id, download_token, download_expires_at, CAST(strftime('%s', created_at) AS INTEGER) * 1000 AS created_at_ms FROM orders WHERE id = ?"
+      "SELECT id, product_id, amount, payment_status, transaction_id, download_token, download_expires_at, CAST((julianday(created_at) - 2440587.5) * 86400000 AS INTEGER) AS created_at_ms FROM orders WHERE id = ?"
     ).bind(orderId).first();
   } catch {
     return json({ error: "Could not retrieve order." }, 500, request);
