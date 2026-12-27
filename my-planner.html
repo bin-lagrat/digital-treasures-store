@@ -145,6 +145,7 @@ previewImages.forEach((src,index)=>{const b=document.createElement('button');b.t
 
 const orderForm=document.getElementById('orderForm');
 const SAVED_ORDER_KEY='digitalTreasuresMyPlannerOrderId';
+try{localStorage.removeItem(SAVED_ORDER_KEY+':email');}catch(error){}
 
 function showSavedOrder(order){
   document.getElementById('orderNumber').textContent=order.id;
@@ -188,13 +189,10 @@ async function restoreSavedOrder(){
     if(!data.order || data.order.id!==savedOrderId) throw new Error('The saved order response was incomplete.');
     showSavedOrder(data.order);
     if(data.order.payment_status==='paid'){
-      let savedEmail='';try{savedEmail=localStorage.getItem(SAVED_ORDER_KEY+':email')||'';}catch(error){}
-      if(savedEmail){
-        try{await recoverPlannerOrder(savedOrderId,savedEmail);}
-        catch(error){document.getElementById('recoverPanel').hidden=false;document.getElementById('recoverOrderId').value=savedOrderId;document.getElementById('recoverEmail').value=savedEmail;document.getElementById('recoverMessage').textContent=error.message;}
-      }else{
-        document.getElementById('recoverOrderId').value=savedOrderId;
-      }
+      document.getElementById('recoverPanel').hidden=false;
+      document.getElementById('recoverOrderId').value=savedOrderId;
+      document.getElementById('recoverEmail').value='';
+      document.getElementById('recoverMessage').textContent='Your paid order was restored. Enter your checkout email to securely recover your planner download.';
     }
   }catch(error){
     document.getElementById('orderMessage').textContent='We could not check your previous order. Refresh this page before creating another order to avoid a duplicate.';
@@ -230,7 +228,7 @@ async function recoverPlannerOrder(orderNumber,email){
   }else{
     throw new Error('Payment is marked as paid, but the secure download is not available. Please contact support.');
   }
-  try{localStorage.setItem(SAVED_ORDER_KEY,orderNumber);localStorage.setItem(SAVED_ORDER_KEY+':email',email.trim());}catch(error){}
+  try{localStorage.setItem(SAVED_ORDER_KEY,orderNumber);localStorage.removeItem(SAVED_ORDER_KEY+':email');}catch(error){}
   return data;
 }
 
@@ -267,7 +265,7 @@ orderForm.addEventListener('submit',async(event)=>{
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||'Could not create your order.');
     localStorage.setItem(SAVED_ORDER_KEY,data.orderId);
-    localStorage.setItem(SAVED_ORDER_KEY+':email',email);
+    localStorage.removeItem(SAVED_ORDER_KEY+':email');
     document.getElementById('orderNumber').textContent=data.orderId;
     document.getElementById('orderState').textContent='Payment status: '+data.paymentStatus;
     document.getElementById('confirmPayment').href='https://www.instagram.com/digital_treasure24/';
