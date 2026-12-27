@@ -293,7 +293,11 @@ try {
       !preflight.headers.get("Access-Control-Allow-Methods")?.includes("POST") ||
       preflight.headers.get("Access-Control-Allow-Headers") !== "Content-Type" ||
       preflight.headers.get("Access-Control-Allow-Origin") === "*" ||
-      preflight.headers.get("Vary") !== "Origin") {
+      preflight.headers.get("Vary") !== "Origin" ||
+      preflight.headers.get("X-Content-Type-Options") !== "nosniff" ||
+      preflight.headers.get("X-Frame-Options") !== "DENY" ||
+      preflight.headers.get("Referrer-Policy") !== "no-referrer" ||
+      preflight.headers.get("Permissions-Policy") !== "camera=(), microphone=(), geolocation=()") {
     throw new Error("Allowed-origin CORS preflight returned unsafe or incomplete headers.");
   }
 
@@ -317,7 +321,11 @@ try {
   if (healthWithOrigin.status !== 200 ||
       healthWithOrigin.headers.get("Access-Control-Allow-Origin") !== allowedOrigin ||
       healthWithOrigin.headers.get("Cache-Control") !== "no-store" ||
-      healthWithOrigin.headers.get("Vary") !== "Origin") {
+      healthWithOrigin.headers.get("Vary") !== "Origin" ||
+      healthWithOrigin.headers.get("X-Content-Type-Options") !== "nosniff" ||
+      healthWithOrigin.headers.get("X-Frame-Options") !== "DENY" ||
+      healthWithOrigin.headers.get("Referrer-Policy") !== "no-referrer" ||
+      healthWithOrigin.headers.get("Permissions-Policy") !== "camera=(), microphone=(), geolocation=()") {
     throw new Error("API JSON response is missing the expected CORS or no-store headers.");
   }
 
