@@ -259,7 +259,8 @@ if (request.method === "GET" && path === "/health") {
               "Accept": "application/vnd.github+json",
               "X-GitHub-Api-Version": "2022-11-28",
               "User-Agent": "Digital-Treasures-Private-Delivery"
-            }
+            },
+            redirect: "error"
           }
         );
 
