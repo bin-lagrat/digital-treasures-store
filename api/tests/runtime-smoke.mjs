@@ -203,7 +203,8 @@ const seedSql =
   "('22222222-2222-4222-8222-222222222222', '" + productIdSql + "', 'Runtime test expired product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "c".repeat(64) + "', '2000-01-01T00:00:00.000Z'), " +
   "('33333333-3333-4333-8333-333333333333', '" + productIdSql + "', 'Runtime test unpaid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "d".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
   "('66666666-6666-4666-8666-666666666666', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner paid', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "9".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
-  "('77777777-7777-4777-8777-777777777777', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner pending', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "7".repeat(64) + "', '2099-01-01T00:00:00.000Z')";
+  "('77777777-7777-4777-8777-777777777777', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner pending', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "7".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
+  "('88888888-8888-4888-8888-888888888888', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner expired', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "8".repeat(64) + "', '2000-01-01T00:00:00.000Z')";
 run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", seedSql]);
 
 const worker = spawn("npx", ["--yes", "wrangler@4", "dev", "--local", "--config", config, "--port", String(port), "--ip", "127.0.0.1"], {
@@ -410,6 +411,18 @@ try {
   if (unpaidIndividualFile.status !== 404) throw new Error("A pending order was not blocked from individual file download.");
   const unpaidPlannerFile = await request(`/api/download/${"7".repeat(64)}`);
   if (unpaidPlannerFile.status !== 404) throw new Error("An unpaid My Planner order was not blocked from its legacy file download.");
+
+  const genericPaidLegacyFile = await request(`/api/download/${"b".repeat(64)}`);
+  if (genericPaidLegacyFile.status !== 404) throw new Error("A paid non-My Planner order was allowed through the legacy My Planner download route.");
+
+  const expiredPlannerFile = await request(`/api/download/${"8".repeat(64)}`);
+  if (expiredPlannerFile.status !== 410) throw new Error("An expired My Planner download token was not rejected.");
+
+  const authorizedPlannerMissingConfig = await request(`/api/download/${"9".repeat(64)}`);
+  if (authorizedPlannerMissingConfig.status !== 503 ||
+      authorizedPlannerMissingConfig.body.error !== "Secure file delivery is not configured.") {
+    throw new Error("A paid, active My Planner order did not reach the secure-delivery configuration check after authorization.");
+  }
 
   const expiredFiles = await request(`/api/download/${"c".repeat(64)}/files`);
   if (expiredFiles.status !== 410) throw new Error("An expired paid download link was not rejected.");
