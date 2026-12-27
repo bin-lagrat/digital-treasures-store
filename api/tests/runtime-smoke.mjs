@@ -303,7 +303,7 @@ try {
   if (plannerRecovery.status !== 200 || plannerRecovery.body.order?.payment_status !== "paid" ||
       plannerRecovery.body.downloadUrl !== "/api/download/" + "g".repeat(64) ||
       plannerRecovery.body.filesUrl !== null) {
-    throw new Error("My Planner recovery did not preserve its exclusive legacy download route.");
+    throw new Error("My Planner recovery did not preserve its exclusive legacy download route: " + JSON.stringify(plannerRecovery));
   }
 
   const nonPlannerPrice = String(nonPlanner.price || "").match(/\$\s*(\d+(?:\.\d{1,6})?)/);
