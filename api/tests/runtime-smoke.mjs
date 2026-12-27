@@ -248,6 +248,53 @@ try {
     throw new Error("Created order could not be retrieved with the expected pending status.");
   }
 
+  const recoveredCreated = await request("/api/orders/recover", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: created.body.orderId, productId: "C-lYYbH0VxbGVykPvWFdqQ==", email: " RUNTIME-TEST@example.invalid " })
+  });
+  if (recoveredCreated.status !== 200 || recoveredCreated.body.order?.id !== created.body.orderId ||
+      recoveredCreated.body.order?.payment_status !== "pending" || recoveredCreated.body.filesUrl !== null ||
+      "customer_email" in recoveredCreated.body.order || "download_token" in recoveredCreated.body.order) {
+    throw new Error("Order recovery did not safely restore a pending My Planner order using the matching email.");
+  }
+  const wrongEmailRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: created.body.orderId, productId: "C-lYYbH0VxbGVykPvWFdqQ==", email: "wrong@example.invalid" })
+  });
+  if (wrongEmailRecovery.status !== 404) throw new Error("Order recovery exposed an order when the checkout email did not match.");
+  const wrongProductRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: created.body.orderId, productId: nonPlanner.id, email: "runtime-test@example.invalid" })
+  });
+  if (wrongProductRecovery.status !== 404) throw new Error("Order recovery allowed an order to be recovered from a different product page.");
+
+  const paidRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: "11111111-1111-4111-8111-111111111111", productId: nonPlanner.id, email: "runtime-test@example.invalid" })
+  });
+  if (paidRecovery.status !== 200 || paidRecovery.body.order?.payment_status !== "paid" ||
+      paidRecovery.body.filesUrl !== "/api/download/" + "b".repeat(64) + "/files" ||
+      paidRecovery.body.downloadExpired !== false) {
+    throw new Error("A paid order did not recover its active secure download manifest.");
+  }
+  const expiredRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: "22222222-2222-4222-8222-222222222222", productId: nonPlanner.id, email: "runtime-test@example.invalid" })
+  });
+  if (expiredRecovery.status !== 200 || expiredRecovery.body.order?.payment_status !== "paid" ||
+      expiredRecovery.body.filesUrl !== null || expiredRecovery.body.downloadExpired !== true) {
+    throw new Error("An expired paid order did not recover safely without exposing an expired download link.");
+  }
+  const unpaidSeedRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: "33333333-3333-4333-8333-333333333333", productId: nonPlanner.id, email: "runtime-test@example.invalid" })
+  });
+  if (unpaidSeedRecovery.status !== 200 || unpaidSeedRecovery.body.order?.payment_status !== "pending" ||
+      unpaidSeedRecovery.body.filesUrl !== null) {
+    throw new Error("An unpaid order recovery unexpectedly exposed download access.");
+  }
+
   const nonPlannerPrice = String(nonPlanner.price || "").match(/\$\s*(\d+(?:\.\d{1,6})?)/);
   if (!nonPlannerPrice) throw new Error("Selected non-My Planner product has no valid listed price.");
   const expectedNonPlannerAmount = Number(nonPlannerPrice[1]);
