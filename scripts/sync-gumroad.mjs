@@ -6,8 +6,16 @@ if (!token) throw new Error("Missing GUMROAD_ACCESS_TOKEN secret");
 const apiBase = "https://api.gumroad.com/v2";
 async function gumroadGet(url) {
   const target = new URL(url, apiBase);
+  const apiOrigin = new URL(apiBase).origin;
+  if (target.origin !== apiOrigin ||
+      !/^\/v2\/products(?:\/[^/]+)?$/.test(target.pathname)) {
+    throw new Error("Blocked an unexpected Gumroad API destination.");
+  }
   target.searchParams.set("access_token", token);
-  const response = await fetch(target, { headers: { Accept: "application/json" } });
+  const response = await fetch(target, {
+    headers: { Accept: "application/json" },
+    redirect: "error"
+  });
   if (!response.ok) throw new Error("Gumroad API returned HTTP " + response.status);
   const payload = await response.json();
   if (!payload.success) throw new Error("Gumroad API request failed: " + (payload.message || "unknown error"));
