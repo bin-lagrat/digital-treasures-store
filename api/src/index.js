@@ -230,6 +230,10 @@ if (request.method === "GET" && path === "/health") {
         if (!isDownloadActive(order.download_expires_at)) {
           return json({ error: "Download link has expired. Please contact support." }, 410, request);
         }
+        // Check delivery configuration only after authorization, so unpaid requests are consistently denied.
+        if (!env.GITHUB_FILES_TOKEN) {
+          return json({ error: "Secure file delivery is not configured." }, 503, request);
+        }
 
         if (!env.GITHUB_FILES_TOKEN) {
           return json({ error: "Secure file delivery is not configured." }, 503, request);
