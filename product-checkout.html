@@ -123,6 +123,7 @@ function renderProduct(item){
  contentBox.hidden=false;
 }
 function orderKey(){return 'digitalTreasuresOrder:'+product.id;}
+try{localStorage.removeItem(orderKey()+':email');localStorage.removeItem(orderKey()+':files');}catch(e){}
 function recoveryPayload(orderNumber,email){return {orderId:orderNumber.trim(),email:email.trim(),productId:product.id};}
 async function recoverExistingOrder(orderNumber,email){
  const res=await fetch(API+'/api/orders/recover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(recoveryPayload(orderNumber,email))});
@@ -130,7 +131,7 @@ async function recoverExistingOrder(orderNumber,email){
  if(!res.ok||!data.order)throw new Error(data.error||'Could not recover this order.');
  if(data.order.product_name!==product.name||data.order.product_id!==product.id)throw new Error('This order does not match the product currently open.');
  orderId=data.order.id;
- try{localStorage.setItem(orderKey(),orderId);localStorage.setItem(orderKey()+':email',email.trim());}catch(e){}
+ try{localStorage.setItem(orderKey(),orderId);localStorage.removeItem(orderKey()+':email');localStorage.removeItem(orderKey()+':files');}catch(e){}
  $('customerEmail').value=email.trim();
  $('customerEmail').readOnly=true;
  showOrder(data.order);
@@ -169,13 +170,10 @@ async function restoreOrder(){
   if(!data.order||data.order.id!==saved||data.order.product_name!==product.name)throw new Error('The saved order does not match this product. Please contact support before creating another order.');
   showOrder(data.order);
   if(data.order.payment_status==='paid'){
-   let restored=false;
-   try{const previousFiles=localStorage.getItem(orderKey()+':files');if(previousFiles){await showDownloads(previousFiles);restored=true;}}catch(e){}
-   if(!restored){
-    let savedEmail='';try{savedEmail=localStorage.getItem(orderKey()+':email')||'';}catch(e){}
-    if(savedEmail){try{await recoverExistingOrder(saved,savedEmail);restored=true;}catch(e){$('verifyMessage').textContent=e.message+' You can also use the recovery form below.';}}
-    if(!restored){$('recoverPanel').hidden=false;$('recoverOrderId').value=saved;$('recoverEmail').value=savedEmail;}
-   }
+   $('recoverPanel').hidden=false;
+   $('recoverOrderId').value=saved;
+   $('recoverEmail').value='';
+   $('verifyMessage').textContent='Your paid order was restored. Enter your checkout email below to securely recover your download links.';
   }else{$('recoverPanel').hidden=true;}
  }catch(e){$('orderMessage').textContent=e.message+' Refresh this page before creating another order.';}
  finally{if(!orderForm.hidden&&$('orderMessage').textContent==='No previous order was found. You can create a new order.'){btn.disabled=false;btn.textContent='CREATE MY ORDER';}}
@@ -184,7 +182,6 @@ async function showDownloads(filesUrl){
  const list=$('downloadFiles');list.replaceChildren();
  if(!filesUrl){$('verifyMessage').textContent='Payment confirmed, but the secure file list is unavailable. Please contact support with your order number.';return;}
  savedFilesUrl=filesUrl;
- try{localStorage.setItem(orderKey()+':files',filesUrl);}catch(e){}
  const res=await fetch(API+filesUrl);
  const data=await res.json();
  if(!res.ok||!Array.isArray(data.files)||!data.files.length)throw new Error(data.error||'Secure files are not available yet.');
@@ -208,7 +205,7 @@ orderForm.addEventListener('submit',async event=>{
   const res=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId:product.id,email:$('customerEmail').value.trim()})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||'Could not create your order.');
   orderId=data.orderId;
-  let stored=true;try{localStorage.setItem(orderKey(),orderId);localStorage.setItem(orderKey()+':email',$('customerEmail').value.trim());}catch(e){stored=false;}
+  let stored=true;try{localStorage.setItem(orderKey(),orderId);localStorage.removeItem(orderKey()+':email');localStorage.removeItem(orderKey()+':files');}catch(e){stored=false;}
   showOrder({id:orderId,amount:data.amount,payment_status:data.paymentStatus});
   $('customerEmail').readOnly=true;$('recoverPanel').hidden=true;
   $('orderMessage').textContent=stored?'Your order was created. Follow the payment instructions below.':'Your order was created. Keep this page open and save your order number; browser storage is unavailable.';
