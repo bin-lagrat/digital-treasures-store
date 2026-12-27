@@ -195,7 +195,8 @@ const seedSql =
   "(id, product_id, product_name, amount, currency, network, customer_email, payment_status, download_token, download_expires_at) VALUES " +
   "('11111111-1111-4111-8111-111111111111', '" + productIdSql + "', 'Runtime test paid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "b".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
   "('22222222-2222-4222-8222-222222222222', '" + productIdSql + "', 'Runtime test expired product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "c".repeat(64) + "', '2000-01-01T00:00:00.000Z'), " +
-  "('33333333-3333-4333-8333-333333333333', '" + productIdSql + "', 'Runtime test unpaid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "d".repeat(64) + "', '2099-01-01T00:00:00.000Z')";
+  "('33333333-3333-4333-8333-333333333333', '" + productIdSql + "', 'Runtime test unpaid product', 1, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'pending', '" + "d".repeat(64) + "', '2099-01-01T00:00:00.000Z'), " +
+  "('66666666-6666-4666-8666-666666666666', 'C-lYYbH0VxbGVykPvWFdqQ==', 'Runtime test My Planner paid', 7, 'USDT', 'TRC20', 'runtime-test@example.invalid', 'paid', '" + "g".repeat(64) + "', '2099-01-01T00:00:00.000Z')";
 run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", seedSql]);
 
 const worker = spawn("npx", ["--yes", "wrangler@4", "dev", "--local", "--config", config, "--port", String(port), "--ip", "127.0.0.1"], {
@@ -293,6 +294,16 @@ try {
   if (unpaidSeedRecovery.status !== 200 || unpaidSeedRecovery.body.order?.payment_status !== "pending" ||
       unpaidSeedRecovery.body.filesUrl !== null) {
     throw new Error("An unpaid order recovery unexpectedly exposed download access.");
+  }
+
+  const plannerRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orderId: "66666666-6666-4666-8666-666666666666", productId: "C-lYYbH0VxbGVykPvWFdqQ==", email: "runtime-test@example.invalid" })
+  });
+  if (plannerRecovery.status !== 200 || plannerRecovery.body.order?.payment_status !== "paid" ||
+      plannerRecovery.body.downloadUrl !== "/api/download/" + "g".repeat(64) ||
+      plannerRecovery.body.filesUrl !== null) {
+    throw new Error("My Planner recovery did not preserve its exclusive legacy download route.");
   }
 
   const nonPlannerPrice = String(nonPlanner.price || "").match(/\$\s*(\d+(?:\.\d{1,6})?)/);
