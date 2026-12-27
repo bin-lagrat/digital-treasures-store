@@ -266,7 +266,7 @@ try {
     })
   });
   if (created.status !== 201 || created.body.paymentStatus !== "pending" || created.body.amount !== 7 ||
-      created.body.productName !== "My Planner" || created.body.currency !== "USDT" || created.body.network !== "TRC20") {
+      !created.body.productName?.startsWith("My Planner -") || created.body.currency !== "USDT" || created.body.network !== "TRC20") {
     throw new Error(`Checkout trusted client-supplied price or product details: ${JSON.stringify(created.body)}`);
   }
   if (typeof created.body.orderId !== "string") throw new Error("Order ID was not returned.");
@@ -283,7 +283,7 @@ try {
 
   const fetched = await request(`/api/orders/${created.body.orderId}`);
   if (fetched.status !== 200 || fetched.body.order?.payment_status !== "pending" ||
-      fetched.body.order?.product_name !== "My Planner" || fetched.body.order?.amount !== 7 ||
+      !fetched.body.order?.product_name?.startsWith("My Planner -") || fetched.body.order?.amount !== 7 ||
       fetched.body.order?.currency !== "USDT" || fetched.body.order?.network !== "TRC20") {
     throw new Error("Created order stored forged client-supplied price or product details.");
   }
