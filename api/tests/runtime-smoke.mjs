@@ -2,8 +2,52 @@ import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { findMatchingUsdtTransfer } from "../src/tron-transfer.mjs";
 import { verifyOrderPayment } from "../src/verify-payment.mjs";
+import { rateLimitResponse } from "../src/rate-limit.mjs";
 
 const config = "api/wrangler.jsonc";
+
+async function testRateLimitGuard() {
+  const request = new Request("https://unit.test/api/orders", {
+    method: "POST",
+    headers: { "CF-Connecting-IP": "203.0.113.9" }
+  });
+  let received;
+  const allowed = await rateLimitResponse({
+    request,
+    env: { API_RATE_LIMITER: { async limit(args) { received = args; return { success: true }; } } },
+    scope: "create-order",
+    weight: 3,
+    json: (data, status = 200) => new Response(JSON.stringify(data), { status })
+  });
+  if (allowed !== null || received?.key !== "create-order:203.0.113.9" || received?.delta !== 3) {
+    throw new Error("Rate limiter did not use the scoped client key and expected request weight.");
+  }
+  const blocked = await rateLimitResponse({
+    request,
+    env: { API_RATE_LIMITER: { async limit() { return { success: false }; } } },
+    scope: "verify-payment",
+    weight: 10,
+    json: (data, status = 200) => new Response(JSON.stringify(data), { status })
+  });
+  if (blocked?.status !== 429) throw new Error("Rate-limited requests were not rejected with HTTP 429.");
+  const missingIp = await rateLimitResponse({
+    request: new Request("https://unit.test/api/orders"),
+    env: { API_RATE_LIMITER: { async limit() { return { success: true }; } } },
+    scope: "create-order",
+    weight: 3,
+    json: (data, status = 200) => new Response(JSON.stringify(data), { status })
+  });
+  if (missingIp?.status !== 503) throw new Error("Requests without a trusted Cloudflare client IP were not failed closed.");
+  const unavailable = await rateLimitResponse({
+    request,
+    env: { API_RATE_LIMITER: { async limit() { throw new Error("simulated limiter outage"); } } },
+    scope: "create-order",
+    weight: 3,
+    json: (data, status = 200) => new Response(JSON.stringify(data), { status })
+  });
+  if (unavailable?.status !== 503) throw new Error("Rate limiter failures were not handled fail-closed.");
+}
+await testRateLimitGuard();
 const database = "digital-treasures-db";
 const port = 8793;
 const base = `http://127.0.0.1:${port}`;
@@ -213,7 +257,9 @@ const worker = spawn("npx", ["--yes", "wrangler@4", "dev", "--local", "--config"
 });
 
 async function request(path, options) {
-  const response = await fetch(base + path, options);
+  const headers = new Headers(options?.headers || {});
+  if (!headers.has("CF-Connecting-IP")) headers.set("CF-Connecting-IP", "127.0.0.1");
+  const response = await fetch(base + path, { ...options, headers });
   const body = await response.json();
   return { status: response.status, body };
 }
