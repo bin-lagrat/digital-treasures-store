@@ -35,8 +35,28 @@ export async function createDownloadFileResponse({
     }
 
     const file = files[index];
-    const fileResponse = await fetchImpl(file.download_url, { redirect: "follow" });
-    if (!fileResponse.ok || !fileResponse.body) {
+    const range = request.headers.get("Range");
+    const rangeHeaders = {};
+    if (range && /^bytes=(?:\\d+-\\d*|-\\d+)$/.test(range)) {
+      rangeHeaders.Range = range;
+      const ifRange = request.headers.get("If-Range");
+      if (ifRange) rangeHeaders["If-Range"] = ifRange;
+    }
+    const fileResponse = await fetchImpl(file.download_url, {
+      redirect: "follow",
+      headers: rangeHeaders
+    });
+    if (fileResponse.status === 416) {
+      const rangeErrorHeaders = {
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+        ...corsHeaders(request)
+      };
+      const contentRange = fileResponse.headers.get("Content-Range");
+      if (contentRange) rangeErrorHeaders["Content-Range"] = contentRange;
+      return new Response(null, { status: 416, headers: rangeErrorHeaders });
+    }
+    if (![200, 206].includes(fileResponse.status) || !fileResponse.body) {
       return json({ error: "The requested file is temporarily unavailable." }, 502, request);
     }
 
@@ -48,10 +68,14 @@ export async function createDownloadFileResponse({
       "X-Content-Type-Options": "nosniff",
       ...corsHeaders(request)
     };
-    const contentLength = fileResponse.headers.get("Content-Length");
-    if (contentLength && /^[0-9]+$/.test(contentLength)) headers["Content-Length"] = contentLength;
+    for (const headerName of ["Content-Length", "Content-Range", "Accept-Ranges"]) {
+      const value = fileResponse.headers.get(headerName);
+      if (value && (headerName !== "Content-Length" || /^[0-9]+$/.test(value))) {
+        headers[headerName] = value;
+      }
+    }
 
-    return new Response(fileResponse.body, { status: 200, headers });
+    return new Response(fileResponse.body, { status: fileResponse.status, headers });
   } catch {
     return json({ error: "Could not prepare the secure download. Please try again later." }, 503, request);
   }
