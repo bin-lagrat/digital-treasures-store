@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "api/src/index.js"
+      - "api/src/order-recovery.mjs"
       - "api/src/gumroad-files.mjs"
       - "api/src/download-delivery.mjs"
       - "api/src/tron-transfer.mjs"
@@ -18,6 +19,7 @@ on:
   pull_request:
     paths:
       - "api/src/index.js"
+      - "api/src/order-recovery.mjs"
       - "api/src/gumroad-files.mjs"
       - "api/src/download-delivery.mjs"
       - "api/src/tron-transfer.mjs"
@@ -88,6 +90,10 @@ jobs:
           for (const [label, marker] of requiredGuards) {
             if (!api.includes(marker)) throw new Error(`Missing API safety check: ${label}`);
           }
+          const recovery = fs.readFileSync("api/src/order-recovery.mjs", "utf8");
+          if (!recovery.includes("lower(trim(customer_email)) = ?") || !recovery.includes("downloadExpired")) {
+            throw new Error("Missing email-matched order recovery or download-expiry safeguards.");
+          }
           const verify = fs.readFileSync("api/src/verify-payment.mjs", "utf8");
           if (!verify.includes('order.product_id === "C-lYYbH0VxbGVykPvWFdqQ==" ?')) {
             throw new Error("Missing My Planner-only legacy URL guard in payment verification.");
@@ -97,7 +103,7 @@ jobs:
               !gumroadFiles.includes("One or more product attachments are missing a secure download URL.")) {
             throw new Error("Missing fail-closed validation for product attachments.");
           }
-          console.log("API safety check passed: paid-only, expiry, legacy isolation, and complete attachment delivery.");
+          console.log("API safety check passed: paid-only, expiry, legacy isolation, email-verified order recovery, and complete attachment delivery.");
           NODE
 
       - name: Validate checkout pages and shared payment flow
@@ -107,7 +113,7 @@ jobs:
           const catalog = JSON.parse(fs.readFileSync("gumroad-products.json", "utf8"));
           const published = catalog.products.filter((p) => p && p.published === true);
           const pages = [
-            ["product-checkout.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "async function restoreOrder", "verifyPaymentForm", "downloadFiles"]],
+            ["product-checkout.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "async function restoreOrder", "recoverForm", "/api/orders/recover", "verifyPaymentForm", "downloadFiles"]],
             ["my-planner.html", ["SECURE CHECKOUT", "01", "02 · PAYMENT DETAILS", "CONTINUE TO PAYMENT", 'id="paymentInstructions" hidden', "restoreSavedOrder", "verifyPaymentForm", "downloadPlanner"]],
           ];
           for (const [path, markers] of pages) {
