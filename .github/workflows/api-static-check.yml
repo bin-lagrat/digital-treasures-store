@@ -11,6 +11,7 @@ on:
       - "api/src/tron-transfer.mjs"
       - "api/src/verify-payment.mjs"
       - "api/tests/**"
+      - "scripts/sync-gumroad.mjs"
       - "api/wrangler.jsonc"
       - "gumroad-products.json"
       - "index.html"
@@ -26,6 +27,7 @@ on:
       - "api/src/tron-transfer.mjs"
       - "api/src/verify-payment.mjs"
       - "api/tests/**"
+      - "scripts/sync-gumroad.mjs"
       - "api/wrangler.jsonc"
       - "gumroad-products.json"
       - "index.html"
@@ -48,6 +50,20 @@ jobs:
 
       - name: Check API JavaScript syntax
         run: node --input-type=module --check < api/src/index.js
+
+      - name: Check Gumroad sync script and credential destination guard
+        run: |
+          node --input-type=module --check < scripts/sync-gumroad.mjs
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const source = fs.readFileSync("scripts/sync-gumroad.mjs", "utf8");
+          if (!source.includes('target.origin !== apiOrigin') ||
+              !source.includes('/^\\/v2\\/products(?:\\/[^/]+)?$/') ||
+              !source.includes('redirect: "error"')) {
+            throw new Error("Gumroad access token destination protection is missing.");
+          }
+          console.log("Gumroad sync destination protection verified.");
+          NODE
 
       - name: Run isolated local API runtime smoke tests
         run: node api/tests/runtime-smoke.mjs
