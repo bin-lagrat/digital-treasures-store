@@ -23,10 +23,22 @@ const mockFetch = async (url, options) => {
     });
   }
   if (parsed.hostname === "signed-files.example.invalid") {
-    signedDownloadCalls.push(String(url));
+    signedDownloadCalls.push({ url: String(url), range: options?.headers?.Range || null, ifRange: options?.headers?.["If-Range"] || null });
+    if (options?.headers?.Range === "bytes=10-19") {
+      return new Response("RANGE-CONTENT", {
+        status: 206,
+        headers: {
+          "Content-Type": "application/pdf", "Content-Length": "13",
+          "Content-Range": "bytes 10-22/28", "Accept-Ranges": "bytes"
+        }
+      });
+    }
+    if (options?.headers?.Range === "bytes=999-") {
+      return new Response(null, { status: 416, headers: { "Content-Range": "bytes */28" } });
+    }
     return new Response("SIMULATED-ATTACHMENT-CONTENT", {
       status: 200,
-      headers: { "Content-Type": "application/pdf", "Content-Length": "28" }
+      headers: { "Content-Type": "application/pdf", "Content-Length": "28", "Accept-Ranges": "bytes" }
     });
   }
   throw new Error("Unexpected external request in isolated delivery test: " + url);
@@ -78,8 +90,37 @@ if (streamedResponse.status !== 200 || streamedBody !== "SIMULATED-ATTACHMENT-CO
   throw new Error("Individual attachment was not streamed with the expected content and secure headers.");
 }
 if (signedDownloadCalls.length !== 1 ||
-    signedDownloadCalls[0] !== sourceFiles[12].download_url) {
+    signedDownloadCalls[0].url !== sourceFiles[12].download_url) {
   throw new Error("The requested file index did not resolve to the matching signed Gumroad attachment.");
+}
+
+const rangeRequest = new Request("https://worker.test/api/download/" + token + "/12", {
+  headers: { Origin: "https://bin-lagrat.github.io", Range: "bytes=10-19", "If-Range": '"test-etag"' }
+});
+const rangeResponse = await createDownloadFileResponse({
+  request: rangeRequest, token, indexText: "12", env, getPaidDownloadOrder: paidAccess,
+  getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
+  json, safeDownloadName: safeName, corsHeaders, fetchImpl: mockFetch
+});
+if (rangeResponse.status !== 206 || await rangeResponse.text() !== "RANGE-CONTENT" ||
+    rangeResponse.headers.get("Content-Range") !== "bytes 10-22/28" ||
+    rangeResponse.headers.get("Accept-Ranges") !== "bytes" ||
+    signedDownloadCalls.at(-1).range !== "bytes=10-19" ||
+    signedDownloadCalls.at(-1).ifRange !== '"test-etag"') {
+  throw new Error("Byte-range requests were not forwarded and streamed as partial content.");
+}
+
+const unsatisfiedRangeRequest = new Request("https://worker.test/api/download/" + token + "/12", {
+  headers: { Range: "bytes=999-" }
+});
+const unsatisfiedRange = await createDownloadFileResponse({
+  request: unsatisfiedRangeRequest, token, indexText: "12", env, getPaidDownloadOrder: paidAccess,
+  getFreshGumroadFiles: (id, settings) => getFreshGumroadFiles(id, settings, mockFetch),
+  json, safeDownloadName: safeName, corsHeaders, fetchImpl: mockFetch
+});
+if (unsatisfiedRange.status !== 416 ||
+    unsatisfiedRange.headers.get("Content-Range") !== "bytes */28") {
+  throw new Error("Unsatisfied byte ranges did not preserve the upstream 416 response.");
 }
 
 const invalidIndex = await createDownloadFileResponse({
@@ -104,4 +145,4 @@ const expiredFile = await createDownloadFileResponse({
 });
 if (expiredFile.status !== 410) throw new Error("An expired download token was allowed to stream a file.");
 
-console.log("Isolated paid-download route tests passed: 13-file manifest, preserved order and duplicate names, private URL protection, exact indexed streaming, secure headers, invalid-index rejection, unpaid-token denial, and expired-token denial.");
+console.log("Isolated paid-download route tests passed: 13-file manifest, preserved order and duplicate names, private URL protection, exact indexed streaming, byte-range resume support, secure headers, invalid-index rejection, unpaid-token denial, and expired-token denial.");
