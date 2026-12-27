@@ -10,5 +10,15 @@
       "database_id": "d418c326-3524-4033-bfa6-b44195fedd20"
     }
   ],
-  "keep_vars": true
+  "keep_vars": true,
+  "ratelimits": [
+    {
+      "name": "API_RATE_LIMITER",
+      "namespace_id": "2026122701",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ]
 }
