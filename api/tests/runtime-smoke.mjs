@@ -275,6 +275,10 @@ try {
   if (fetched.status !== 200 || fetched.body.order?.payment_status !== "pending" || fetched.body.order?.amount !== 7) {
     throw new Error("Created order could not be retrieved with the expected pending status.");
   }
+  if ("customer_email" in fetched.body.order || "download_token" in fetched.body.order ||
+      "transaction_id" in fetched.body.order) {
+    throw new Error("The public order-status endpoint exposed private customer or payment credentials.");
+  }
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(fetched.body.order?.created_at || "")) {
     throw new Error("New orders must store an ISO timestamp with millisecond precision.");
   }
