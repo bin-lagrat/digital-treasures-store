@@ -296,6 +296,11 @@ try {
     throw new Error("An unpaid order recovery unexpectedly exposed download access.");
   }
 
+  const plannerGenericManifest = await request(`/api/download/${"9".repeat(64)}/files`);
+  if (plannerGenericManifest.status !== 404) throw new Error("My Planner was exposed through the generic Gumroad manifest route.");
+  const plannerGenericFile = await request(`/api/download/${"9".repeat(64)}/0`);
+  if (plannerGenericFile.status !== 404) throw new Error("My Planner was exposed through the generic Gumroad file route.");
+
   const plannerRecovery = await request("/api/orders/recover", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ orderId: "66666666-6666-4666-8666-666666666666", productId: "C-lYYbH0VxbGVykPvWFdqQ==", email: "runtime-test@example.invalid" })
