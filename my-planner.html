@@ -20,7 +20,14 @@
 .checkout{background:#fff;border:1px solid #e5e2df;padding:24px;border-radius:5px;box-shadow:0 12px 35px #00000008}.checkout h2{font:700 17px var(--display);margin:0 0 7px}.checkout p{font-size:12px;line-height:1.7;color:#666;margin:0 0 18px}.network{display:flex;align-items:center;justify-content:space-between;background:#f7f4f6;border:1px solid #f0e4ed;padding:12px 14px;margin:14px 0 17px;font-size:11px}.network strong{font-size:12px}.address-label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}.address{display:flex;gap:8px;align-items:stretch}.address code{flex:1;min-width:0;overflow-wrap:anywhere;background:#f4f4f0;border:1px solid var(--line);padding:12px;font-size:11px;line-height:1.6}.copy{border:0;background:var(--ink);color:#fff;padding:0 16px;font-size:11px;font-weight:700;cursor:pointer}.copy:hover{background:#333}.amount{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:12px}.amount strong{font:700 19px var(--display)}.steps{padding:17px 0 3px;margin:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 14px 34px;font-size:12px;line-height:1.65;color:#555}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fceafa;color:#9b4f89;font-size:10px;font-weight:700}.cta{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:16px 20px;background:var(--pink);color:#080808;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer;margin-top:10px}.cta:hover{background:#f47cda}.notice{font-size:10px!important;line-height:1.7!important;color:#777!important;margin:12px 0 0!important}.notice strong{color:#333}.trust{display:flex;flex-wrap:wrap;gap:13px;margin-top:18px;color:#666;font-size:10px}.trust span:before{content:'✓';color:#bd66a9;margin-right:6px}
 .details{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}.details h3{font:700 19px var(--display);margin:0 0 15px}.details ul{padding:0;margin:0;list-style:none;display:grid;gap:12px}.details li{font-size:13px;line-height:1.6;color:#555}.details li:before{content:'♡';color:#df7cc9;font-size:17px;margin-right:10px}
 footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px}
-#customerEmail{width:100%;border:1px solid var(--line);background:#f4f4f0;padding:14px 13px;font:13px var(--sans);outline:none;margin:0 0 8px}#customerEmail:focus{border-color:#bd66a9}.order-reference{display:grid;gap:6px;padding:14px;background:#f7f4f6;border:1px solid #f0e4ed;margin:18px 0}.order-reference span{font-size:9px;letter-spacing:.13em;color:#777;font-weight:700}.order-reference strong{font:700 13px var(--display);overflow-wrap:anywhere}.order-reference small{font-size:10px;color:#777}#paymentInstructions[hidden]{display:none}@media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
+#customerEmail{width:100%;border:1px solid var(--line);background:#f4f4f0;padding:14px 13px;font:13px var(--sans);outline:none;margin:0 0 8px}#customerEmail:focus{border-color:#bd66a9}.order-reference{display:grid;gap:6px;padding:14px;background:#f7f4f6;border:1px solid #f0e4ed;margin:18px 0}.order-reference span{font-size:9px;letter-spacing:.13em;color:#777;font-weight:700}.order-reference strong{font:700 13px var(--display);overflow-wrap:anywhere}.order-reference small{font-size:10px;color:#777}#paymentInstructions[hidden]{display:none}
+.recover-panel{margin-top:22px;padding-top:20px;border-top:1px solid #eee7ed}
+.recover-panel h3{font:700 16px var(--display);margin:0 0 6px}
+.recover-panel p{font-size:11px;color:#777;line-height:1.7;margin:0 0 13px}
+.recover-panel label{display:block}
+.recover-panel input{width:100%;border:1px solid var(--line);background:#f4f4f0;padding:14px 13px;font:13px var(--sans);margin:0 0 8px}
+.recover-panel .cta{margin-top:8px}
+@media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
 @media(max-width:480px){.wrap{width:min(100% - 30px,1180px)}.top{height:70px}.brand{font-size:19px}.main-image{padding:12px}.checkout{padding:17px}.address{flex-direction:column}.copy{padding:13px}.crumb{padding-top:20px}}
 
 /* Shared premium checkout styling — visual only; payment logic remains unchanged. */
@@ -75,6 +82,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 <button class="cta" id="createOrder" type="submit">CONTINUE TO PAYMENT&nbsp; →</button>
 <p class="notice" id="orderMessage" role="status" aria-live="polite">No payment is requested at this step.</p>
 </form>
+<div class="recover-panel" id="recoverPanel">
+<h3>Already have an order?</h3>
+<p>Recover your planner from another device using your order number and the email address entered at checkout.</p>
+<form id="recoverForm">
+<label class="address-label" for="recoverOrderId">ORDER NUMBER</label>
+<input id="recoverOrderId" type="text" required maxlength="36" autocomplete="off" placeholder="Paste your order number">
+<label class="address-label" for="recoverEmail">CHECKOUT EMAIL</label>
+<input id="recoverEmail" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+<button class="cta" id="recoverButton" type="submit">RECOVER MY ORDER</button>
+<p class="notice" id="recoverMessage" role="status" aria-live="polite">Your order details are checked securely. No new order will be created.</p>
+</form>
+</div>
 <div id="paymentInstructions" hidden>
 <div class="payment-heading"><span class="payment-step">02 · PAYMENT DETAILS</span><h3>Complete your payment</h3><p>Your order is ready. Follow the details below, then verify your confirmed transfer.</p></div>
 <div class="order-reference"><span>YOUR ORDER NUMBER</span><strong id="orderNumber"></strong><small id="orderState">Payment status: pending</small></div>
@@ -133,8 +152,11 @@ function showSavedOrder(order){
   document.getElementById('paymentInstructions').hidden=false;
   orderForm.hidden=true;
   if(order.payment_status==='paid'){
-    document.getElementById('verifyMessage').textContent='Your order is marked as paid. If the download button is not visible, contact support with your order number.';
+    document.getElementById('verifyMessage').textContent='Your order is marked as paid. Recover your secure download below if it is not visible.';
     document.getElementById('verifyPaymentForm').hidden=true;
+    document.getElementById('recoverPanel').hidden=false;
+  }else{
+    document.getElementById('recoverPanel').hidden=true;
   }
 }
 
@@ -165,6 +187,15 @@ async function restoreSavedOrder(){
     const data=await response.json();
     if(!data.order || data.order.id!==savedOrderId) throw new Error('The saved order response was incomplete.');
     showSavedOrder(data.order);
+    if(data.order.payment_status==='paid'){
+      let savedEmail='';try{savedEmail=localStorage.getItem(SAVED_ORDER_KEY+':email')||'';}catch(error){}
+      if(savedEmail){
+        try{await recoverPlannerOrder(savedOrderId,savedEmail);}
+        catch(error){document.getElementById('recoverPanel').hidden=false;document.getElementById('recoverOrderId').value=savedOrderId;document.getElementById('recoverEmail').value=savedEmail;document.getElementById('recoverMessage').textContent=error.message;}
+      }else{
+        document.getElementById('recoverOrderId').value=savedOrderId;
+      }
+    }
   }catch(error){
     document.getElementById('orderMessage').textContent='We could not check your previous order. Refresh this page before creating another order to avoid a duplicate.';
   }finally{
@@ -176,6 +207,44 @@ async function restoreSavedOrder(){
     }
   }
 }
+async function recoverPlannerOrder(orderNumber,email){
+  const response=await fetch('https://digital-treasures-api.lionforest2017.workers.dev/api/orders/recover',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({orderId:orderNumber.trim(),email:email.trim(),productId:'C-lYYbH0VxbGVykPvWFdqQ=='})
+  });
+  const data=await response.json();
+  if(!response.ok||!data.order)throw new Error(data.error||'Could not recover this order.');
+  showSavedOrder(data.order);
+  if(data.downloadUrl){
+    const downloadButton=document.getElementById('downloadPlanner');
+    downloadButton.href='https://digital-treasures-api.lionforest2017.workers.dev'+data.downloadUrl;
+    downloadButton.style.display='flex';
+    document.getElementById('verifyMessage').textContent='Payment confirmed. Your planner is ready to download below.';
+    document.getElementById('recoverPanel').hidden=true;
+  }else if(data.downloadExpired){
+    document.getElementById('verifyMessage').textContent='This paid order’s download period has expired. Please contact support with your order number.';
+    document.getElementById('recoverMessage').textContent='The download period has expired. Please contact support.';
+  }else{
+    throw new Error('Payment is marked as paid, but the secure download is not available. Please contact support.');
+  }
+  try{localStorage.setItem(SAVED_ORDER_KEY,orderNumber);localStorage.setItem(SAVED_ORDER_KEY+':email',email.trim());}catch(error){}
+  return data;
+}
+
+document.getElementById('recoverForm').addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  const button=document.getElementById('recoverButton');
+  const message=document.getElementById('recoverMessage');
+  button.disabled=true;button.textContent='RECOVERING ORDER…';
+  message.textContent='Checking your order number and checkout email securely…';
+  try{
+    await recoverPlannerOrder(document.getElementById('recoverOrderId').value,document.getElementById('recoverEmail').value);
+    message.textContent='Your order has been recovered.';
+  }catch(error){
+    message.textContent=error.message;button.disabled=false;button.textContent='TRY AGAIN';
+  }
+});
+
 restoreSavedOrder();
 
 orderForm.addEventListener('submit',async(event)=>{
@@ -195,10 +264,12 @@ orderForm.addEventListener('submit',async(event)=>{
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||'Could not create your order.');
     localStorage.setItem(SAVED_ORDER_KEY,data.orderId);
+    localStorage.setItem(SAVED_ORDER_KEY+':email',email);
     document.getElementById('orderNumber').textContent=data.orderId;
     document.getElementById('orderState').textContent='Payment status: '+data.paymentStatus;
     document.getElementById('confirmPayment').href='https://www.instagram.com/digital_treasure24/';
     document.getElementById('paymentInstructions').hidden=false;
+    document.getElementById('recoverPanel').hidden=true;
     orderForm.querySelector('label').textContent='Order email';
     document.getElementById('customerEmail').readOnly=true;
     button.hidden=true;
