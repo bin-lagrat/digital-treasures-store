@@ -144,6 +144,7 @@ async function runPaymentVerifyIntegration(simulatedValue, expectedStatus, txidA
     requestedUrl = String(url);
     if (!requestedUrl.startsWith("https://api.trongrid.io/")) throw new Error("Unexpected network request in payment test.");
     if (options?.headers?.["TRON-PRO-API-KEY"] !== "isolated-test-key") throw new Error("TronGrid API key header was not passed.");
+    if (options?.redirect !== "error") throw new Error("TronGrid requests carrying the API key must reject redirects.");
     return new Response(JSON.stringify({
       data: [{
         type: "Transfer",
