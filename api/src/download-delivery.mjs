@@ -37,7 +37,7 @@ export async function createDownloadFileResponse({
     const file = files[index];
     const range = request.headers.get("Range");
     const rangeHeaders = {};
-    if (range && /^bytes=(?:\\d+-\\d*|-\\d+)$/.test(range)) {
+    if (range && /^bytes=(?:\d+-\d*|-\d+)$/.test(range)) {
       rangeHeaders.Range = range;
       const ifRange = request.headers.get("If-Range");
       if (ifRange) rangeHeaders["If-Range"] = ifRange;
