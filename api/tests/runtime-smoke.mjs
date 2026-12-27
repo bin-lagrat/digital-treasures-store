@@ -225,6 +225,17 @@ try {
   }
   if (!ready) throw new Error("Local Worker did not become healthy within 40 seconds.");
 
+  const malformedCreate = await request("/api/orders", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: "null"
+  });
+  if (malformedCreate.status !== 400) throw new Error("A null checkout body was not safely rejected.");
+
+  const missingEmailCreate = await request("/api/orders", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ productId: "my-planner" })
+  });
+  if (missingEmailCreate.status !== 400) throw new Error("Checkout allowed an order without a valid recovery email.");
+
   const unknown = await request("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -243,6 +254,16 @@ try {
     throw new Error(`My Planner order creation failed: ${JSON.stringify(created.body)}`);
   }
   if (typeof created.body.orderId !== "string") throw new Error("Order ID was not returned.");
+
+  const malformedVerify = await request(`/api/orders/${created.body.orderId}/verify`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: "null"
+  });
+  if (malformedVerify.status !== 400) throw new Error("A null payment verification body was not safely rejected.");
+
+  const malformedRecovery = await request("/api/orders/recover", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: "null"
+  });
+  if (malformedRecovery.status !== 400) throw new Error("A null order recovery body was not safely rejected.");
 
   const fetched = await request(`/api/orders/${created.body.orderId}`);
   if (fetched.status !== 200 || fetched.body.order?.payment_status !== "pending" || fetched.body.order?.amount !== 7) {
