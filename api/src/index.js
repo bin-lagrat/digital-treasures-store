@@ -243,11 +243,11 @@ if (request.method === "GET" && path === "/health") {
           return json({ error: "Download link has expired. Please contact support." }, 410, request);
         }
         // Check delivery configuration only after authorization, so unpaid requests are consistently denied.
-        if (!env.GITHUB_FILES_TOKEN) {
+        if (!env.PRIVATE_FILES_TOKEN) {
           return json({ error: "Secure file delivery is not configured." }, 503, request);
         }
 
-        if (!env.GITHUB_FILES_TOKEN) {
+        if (!env.PRIVATE_FILES_TOKEN) {
           return json({ error: "Secure file delivery is not configured." }, 503, request);
         }
 
@@ -255,7 +255,7 @@ if (request.method === "GET" && path === "/health") {
           `https://api.github.com/repos/bin-lagrat/digital-treasures-files/git/blobs/${GITHUB_FILE_BLOB_SHA}`,
           {
             headers: {
-              "Authorization": `Bearer ${env.GITHUB_FILES_TOKEN}`,
+              "Authorization": `Bearer ${env.PRIVATE_FILES_TOKEN}`,
               "Accept": "application/vnd.github+json",
               "X-GitHub-Api-Version": "2022-11-28",
               "User-Agent": "Digital-Treasures-Private-Delivery"
