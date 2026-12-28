@@ -804,14 +804,15 @@ html,body{
 .discovery-card-copy h3 span{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#f8e8f3;color:#b968a0;font:13px var(--body);transition:transform .3s,background .3s}
 .discovery-card:hover .discovery-card-copy h3 span{transform:translate(3px,-3px);background:#ff90e8;color:#261b25}
 .discovery-card-copy p{max-width:210px;margin:0;color:#817981;font:400 10px/1.55 var(--body)}
+.discovery-action{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:#9d5c8b;font:800 7px/1 var(--body);letter-spacing:.11em;text-transform:uppercase;transition:color .25s,gap .25s}.discovery-action b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#f8e8f3;color:#b968a0;font:12px var(--body);transition:transform .25s,background .25s}.discovery-card:hover .discovery-action{gap:12px;color:#754165}.discovery-card:hover .discovery-action b{transform:translate(2px,-2px);background:#ff90e8;color:#261b25}
 .discovery-index{color:#c2b6bf;font:italic 14px var(--serif)}
 .discovery-footer{display:flex;justify-content:space-between;align-items:center;padding-top:19px;margin-top:19px;border-top:1px solid rgba(37,27,34,.13);color:#91858f;font-size:7px}
 .discovery-footer a{display:inline-flex;align-items:center;gap:10px;color:#302530!important;text-decoration:none!important}
 .discovery-footer a b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ff90e8;color:#241522;font-size:13px;transition:transform .3s}
 .discovery-footer a:hover b{transform:rotate(-45deg)}
 @media(max-width:900px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.discovery-card-art{height:clamp(210px,33vw,290px)}.discovery-card-copy h3{font-size:20px}}
-@media(max-width:600px){.discovery-section{padding:27px 15px 22px;margin-bottom:28px}.discovery-topline{align-items:flex-start;gap:12px}.discovery-note{max-width:120px;text-align:right;line-height:1.5}.discovery-heading{display:block;padding:24px 0 20px}.discovery-heading h2{font-size:34px}.discovery-heading>p{margin-top:12px;font-size:11px}.discovery-grid{gap:10px}.discovery-card{border-radius:13px}.discovery-card-art{height:190px}.discovery-card-art>img{max-width:68%;height:72%}.art-label{left:9px;top:10px;font-size:6px}.art-stamp{width:46px;height:46px;right:8px;bottom:9px;font-size:6px}.discovery-card-copy{min-height:116px;padding:13px 11px}.discovery-overline{font-size:5px;letter-spacing:.09em}.discovery-card-copy h3{font-size:15px;gap:4px}.discovery-card-copy h3 span{width:18px;height:18px;font-size:11px}.discovery-card-copy p{font-size:9px}.discovery-index{font-size:12px}.creative-art{padding:15px}.creative-art>b{font-size:23px}.grow-art>b{font-size:20px}.discovery-footer{gap:12px;align-items:flex-start;font-size:6px;line-height:1.5}.discovery-footer a{white-space:nowrap;font-size:6px}}
-@media(prefers-reduced-motion:reduce){.discovery-card,.discovery-card-art>img,.creative-art,.discovery-card-copy h3 span,.discovery-footer a b{transition:none!important}}
+@media(max-width:600px){.discovery-section{padding:27px 15px 22px;margin-bottom:28px}.discovery-topline{align-items:flex-start;gap:12px}.discovery-note{max-width:120px;text-align:right;line-height:1.5}.discovery-heading{display:block;padding:24px 0 20px}.discovery-heading h2{font-size:34px}.discovery-heading>p{margin-top:12px;font-size:11px}.discovery-grid{gap:10px}.discovery-card{border-radius:13px}.discovery-card-art{height:190px}.discovery-card-art>img{max-width:68%;height:72%}.art-label{left:9px;top:10px;font-size:6px}.art-stamp{width:46px;height:46px;right:8px;bottom:9px;font-size:6px}.discovery-card-copy{min-height:116px;padding:13px 11px}.discovery-overline{font-size:5px;letter-spacing:.09em}.discovery-card-copy h3{font-size:15px;gap:4px}.discovery-card-copy h3 span{width:18px;height:18px;font-size:11px}.discovery-card-copy p{font-size:9px}.discovery-action{margin-top:10px;font-size:6px}.discovery-action b{width:17px;height:17px}.discovery-index{font-size:12px}.creative-art{padding:15px}.creative-art>b{font-size:23px}.grow-art>b{font-size:20px}.discovery-footer{gap:12px;align-items:flex-start;font-size:6px;line-height:1.5}.discovery-footer a{white-space:nowrap;font-size:6px}}
+@media(prefers-reduced-motion:reduce){.discovery-card,.discovery-card-art>img,.creative-art,.discovery-card-copy h3 span,.discovery-footer a b,.discovery-action,.discovery-action b{transition:none!important}}
 
 
 /* Product collection refinement — visual layer only; preserve markup and behavior */
@@ -1700,29 +1701,29 @@ html,body{
 
 <section class="discovery-section" aria-label="Explore the Digital Treasures collections">
  <div class="discovery-topline">
-  <span class="discovery-kicker">THE DIGITAL EDIT · CURATED FOR YOU</span>
-  <span class="discovery-note">A good find can change your day. <i>✳</i></span>
+  <span class="discovery-kicker">MADE FOR YOUR EVERYDAY</span>
+  <span class="discovery-note">Little tools. Fresh ideas. More ways to feel inspired. <i>✳</i></span>
  </div>
  <div class="discovery-heading">
   <div><h2>A little something<br>for every <em>side of you.</em></h2></div>
-  <p>Make room for better habits, brighter ideas and beautiful little discoveries. Find the corner that feels like you.</p>
+  <p>From thoughtful planning to stories, creativity and fresh starts — explore digital finds for whatever today calls for.</p>
  </div>
  <div class="discovery-grid">
-  <a class="discovery-card discovery-planning" href="#collection" aria-label="Explore planning products">
+  <a class="discovery-card discovery-planning" href="#collection" data-discovery-filter="planning" aria-label="Explore planning products">
    <div class="discovery-card-art"><span class="art-label">01 / MAKE SPACE</span><img src="https://public-files.gumroad.com/9ubz2zniv5silgupltvsd2w63bo8" alt="Sage budget planner cover"><span class="art-stamp">A FRESH<br>START</span></div>
-   <div class="discovery-card-copy"><div><span class="discovery-overline">CLARITY · ROUTINES · GOALS</span><h3>Plan your life<span>↗</span></h3><p>Thoughtful tools for money, time and everyday moments.</p></div><span class="discovery-index">01</span></div>
+   <div class="discovery-card-copy"><div><span class="discovery-overline">CLARITY · ROUTINES · GOALS</span><h3>Plan your life<span>↗</span></h3><p>Thoughtful tools for money, time and everyday moments.</p><span class="discovery-action">Explore planning <b>↗</b></span></div><span class="discovery-index">01</span></div>
   </a>
-  <a class="discovery-card discovery-reading" href="#collection" aria-label="Explore books and learning products">
+  <a class="discovery-card discovery-reading" href="#collection" data-discovery-filter="books" aria-label="Explore books and learning products">
    <div class="discovery-card-art"><span class="art-label">02 / STAY CURIOUS</span><img src="https://public-files.gumroad.com/56z7np1m1jibx4pn9e3ptx6b6uc5" alt="The Girl Who Chased the Wind book cover"><span class="art-stamp">OPEN A<br>NEW WORLD</span></div>
-   <div class="discovery-card-copy"><div><span class="discovery-overline">BOOKS · LEARNING · PLAY</span><h3>Read & discover<span>↗</span></h3><p>Stories, activities and new things to explore.</p></div><span class="discovery-index">02</span></div>
+   <div class="discovery-card-copy"><div><span class="discovery-overline">BOOKS · LEARNING · PLAY</span><h3>Read & discover<span>↗</span></h3><p>Stories, activities and new things to explore.</p><span class="discovery-action">Explore books <b>↗</b></span></div><span class="discovery-index">02</span></div>
   </a>
-  <a class="discovery-card discovery-create" href="#collection" aria-label="Explore creative products">
+  <a class="discovery-card discovery-create" href="#collection" data-discovery-filter="art" aria-label="Explore creative products">
    <div class="discovery-card-art"><span class="art-label">03 / MAKE IT YOURS</span><div class="creative-art"><span>Ideas</span><b>into<br>beautiful<br>things.</b><i>✳</i></div><span class="art-stamp">CREATE<br>MORE</span></div>
-   <div class="discovery-card-copy"><div><span class="discovery-overline">ART · DESIGN · INSPIRATION</span><h3>Create something<span>↗</span></h3><p>A little spark for your next creative project.</p></div><span class="discovery-index">03</span></div>
+   <div class="discovery-card-copy"><div><span class="discovery-overline">ART · DESIGN · INSPIRATION</span><h3>Create something<span>↗</span></h3><p>A little spark for your next creative project.</p><span class="discovery-action">Explore creativity <b>↗</b></span></div><span class="discovery-index">03</span></div>
   </a>
-  <a class="discovery-card discovery-grow" href="#collection" aria-label="Explore personal growth and wellness products">
+  <a class="discovery-card discovery-grow" href="#collection" data-discovery-filter="wellness" aria-label="Explore wellness products">
    <div class="discovery-card-art"><span class="art-label">04 / GROW GENTLY</span><div class="grow-art"><span class="grow-orbit"></span><b>YOUR<br>NEXT<br>CHAPTER</b><i>✦</i><small>STARTS HERE</small></div><span class="art-stamp">ONE DAY<br>AT A TIME</span></div>
-   <div class="discovery-card-copy"><div><span class="discovery-overline">WELLNESS · FOCUS · GROWTH</span><h3>Grow & reset<span>↗</span></h3><p>Gentle guides to help you feel focused and refreshed.</p></div><span class="discovery-index">04</span></div>
+   <div class="discovery-card-copy"><div><span class="discovery-overline">WELLNESS · FOCUS · GROWTH</span><h3>Grow & reset<span>↗</span></h3><p>Gentle guides to help you feel focused and refreshed.</p><span class="discovery-action">Explore wellness <b>↗</b></span></div><span class="discovery-index">04</span></div>
   </a>
  </div>
  <div class="discovery-footer"><span>FOUR LITTLE PATHS. SO MANY POSSIBILITIES.</span><a href="#collection">FIND YOUR NEXT FAVORITE <b>↘</b></a></div>
@@ -1900,7 +1901,7 @@ html,body{
 <section class="footer-shell">
  <div class="wrap">
   <footer class="dt-footer">
-   <div class="footer-topline"><span>THE DIGITAL TREASURES EDIT</span><span>GOOD THINGS, READY WHEN YOU ARE <i>✳</i></span></div>
+   <div class="footer-topline"><span>A LITTLE PLACE FOR BIG IDEAS</span><span>GOOD THINGS, READY WHEN YOU ARE <i>✳</i></span></div>
    <div class="footer-main">
     <div class="footer-brand-column">
      <a class="footer-brand" href="https://bin-lagrat.github.io/digital-treasures-store/" aria-label="Digital Treasures home">
@@ -2233,6 +2234,13 @@ html,body{
   if(empty)empty.style.display=visible.length?'none':'block';
   grid.setAttribute('aria-label',activeCategory==='all'?'Product search results':activeCategory+' product results');
  }
+ document.querySelectorAll('.discovery-card[data-discovery-filter]').forEach(function(card){
+  card.addEventListener('click',function(event){
+   event.preventDefault();
+   const target=buttons.find(button=>button.dataset.filter===card.dataset.discoveryFilter);
+   if(target){target.click();document.getElementById('collection')?.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+ });
  bar.addEventListener('click',function(event){
   const button=event.target.closest('button[data-filter]');
   if(!button||!bar.contains(button))return;
