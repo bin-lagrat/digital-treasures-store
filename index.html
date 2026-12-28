@@ -1537,6 +1537,33 @@ html,body{
 .included-list li{position:relative;min-width:0;padding:10px 12px 10px 31px;border:1px solid #f0e6ef;border-radius:9px;background:linear-gradient(135deg,#fff 0%,#fffafd 100%);color:#5f5660;font:500 10px/1.65 var(--sans);overflow-wrap:anywhere}
 .included-list li:before{content:"♡";position:absolute;left:11px;top:9px;color:#d27bb7;font:700 14px/1.4 var(--sans)}
 @media(max-width:760px){.dialog-included{grid-template-columns:1fr;gap:15px;padding:20px 0}.included-list{grid-template-columns:1fr;gap:7px}.detail-mini-trust{gap:7px!important}.detail-mini-trust span,.detail-mini-trust a{font-size:7px!important;padding:6px 8px}}
+
+/* Clean product quick-view: title first, concise included list, no feature-card clutter */
+.dialog-kicker{display:none!important}
+.dialog{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)!important;gap:24px 34px!important;max-height:min(92vh,900px)!important;overflow-y:auto!important}
+.dialog-content{align-self:start!important;padding-top:2px!important}
+.dialog-category{margin-top:0!important}
+.dialog h2{margin:10px 0 8px!important;font-size:clamp(29px,3vw,42px)!important}
+.dialog-benefits{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:16px!important}
+.dialog-benefits span{padding:8px 10px!important;border:1px solid #f0e4ee!important;background:#fffafd!important}
+.detail-mini-trust{display:none!important}
+.dialog-included{grid-template-columns:180px minmax(0,1fr)!important;gap:18px!important;padding:19px 0 2px!important;margin-top:15px!important}
+.included-heading h3{font-size:18px!important}
+.included-heading p{font-size:9px!important}
+.included-list{grid-template-columns:1fr!important;gap:5px!important}
+.included-list li{min-height:0!important;padding:5px 0 5px 22px!important;border:0!important;border-radius:0!important;background:transparent!important;font-size:10px!important;line-height:1.55!important}
+.included-list li:before{left:2px!important;top:5px!important;font-size:12px!important}
+.dialog-visual{align-self:start!important}
+.dialog-image{min-height:350px!important}
+.dialog-image img{height:320px!important}
+@media(max-width:760px){
+ .dialog{grid-template-columns:1fr!important;gap:13px!important;max-height:96vh!important;overflow-y:auto!important;padding:22px 18px!important}
+ .dialog-image{min-height:210px!important;max-height:250px!important}
+ .dialog-image img{height:220px!important}
+ .dialog-content{padding:0!important}
+ .dialog-included{grid-template-columns:1fr!important;gap:8px!important;padding:15px 0 0!important;margin-top:10px!important}
+ .included-list{grid-template-columns:1fr!important;gap:3px!important}
+}
 </style>
 </head>
 <body>
@@ -1841,7 +1868,7 @@ html,body{
   </footer>
  </div>
 </section>
-<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><div class="dialog-kicker">THE DIGITAL TREASURES EDIT</div><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure USDT TRC20 checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.</small><div class="detail-mini-trust"><span>✓ Automatic payment verification</span><span>✓ All included files delivered</span><span>✓ No shipping required</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">♡ Questions? Contact us</a></div><section class="dialog-included" aria-labelledby="dialogIncludedHeading"><div class="included-heading"><span class="detail-section-kicker">A CLOSER LOOK</span><h3 id="dialogIncludedHeading">What’s included</h3><p>Here’s what this download contains.</p></div><ul id="dialogIncluded" class="included-list" aria-label="What's included in this product"></ul></section></div><section class="dialog-details" aria-labelledby="productDetailsHeading"><div class="detail-heading"><span class="detail-section-kicker">INSIDE THE PRODUCT</span><h3 id="productDetailsHeading">Product details</h3><p class="detail-heading-note">A little more about what you are getting.</p></div><div class="detail-description-card"><span class="detail-description-mark" aria-hidden="true">✳</span><div id="dialogDescription" class="detail-description-list" aria-label="Product details list"></div></div></section></section></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure USDT TRC20 checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.</small><div class="detail-mini-trust"><span>✓ Automatic payment verification</span><span>✓ All included files delivered</span><span>✓ No shipping required</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">♡ Questions? Contact us</a></div><section class="dialog-included" aria-labelledby="dialogIncludedHeading"><div class="included-heading"><span class="detail-section-kicker">A CLOSER LOOK</span><h3 id="dialogIncludedHeading">What’s included</h3><p>Here’s what this download contains.</p></div><ul id="dialogIncluded" class="included-list" aria-label="What's included in this product"></ul></section></div></section></div>
 <div class="preview-lightbox" id="previewLightbox" aria-hidden="true"><button class="preview-lightbox-close" id="closePreview" type="button" aria-label="Close enlarged preview">×</button><img id="lightboxImage" src="" alt=""><span class="lightbox-hint">CLICK OUTSIDE OR PRESS ESC TO CLOSE</span></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
