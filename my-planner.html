@@ -157,7 +157,7 @@ function showSavedOrder(order){
     document.getElementById('verifyPaymentForm').hidden=true;
     document.getElementById('recoverPanel').hidden=false;
   }else{
-    document.getElementById('recoverPanel').hidden=true;
+    document.getElementById('recoverPanel').hidden=false;
   }
 }
 
@@ -270,7 +270,7 @@ orderForm.addEventListener('submit',async(event)=>{
     document.getElementById('orderState').textContent='Payment status: '+data.paymentStatus;
     document.getElementById('confirmPayment').href='https://www.instagram.com/digital_treasure24/';
     document.getElementById('paymentInstructions').hidden=false;
-    document.getElementById('recoverPanel').hidden=true;
+    document.getElementById('recoverPanel').hidden=false;
     orderForm.querySelector('label').textContent='Order email';
     document.getElementById('customerEmail').readOnly=true;
     button.hidden=true;
