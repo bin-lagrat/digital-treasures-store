@@ -227,6 +227,49 @@ if (request.method === "GET" && path === "/health") {
       });
     }
 
+    // TEMPORARY: protected private-repository connectivity check. Remove after verification.
+    if (request.method === "POST" && path === "/__private-files-check") {
+      const expectedKey = env.PRIVATE_FILES_TEST_KEY;
+      const suppliedKey = request.headers.get("X-Private-Files-Test-Key") || "";
+      if (!expectedKey || suppliedKey.length !== expectedKey.length) {
+        return json({ ok: false, error: "Unauthorized" }, 401, request);
+      }
+      let keyMatches = true;
+      for (let i = 0; i < expectedKey.length; i++) {
+        keyMatches = keyMatches && suppliedKey.charCodeAt(i) === expectedKey.charCodeAt(i);
+      }
+      if (!keyMatches) return json({ ok: false, error: "Unauthorized" }, 401, request);
+      if (!env.PRIVATE_FILES_TOKEN) {
+        return json({ ok: false, stage: "configuration" }, 503, request);
+      }
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/bin-lagrat/digital-treasures-files/git/blobs/${GITHUB_FILE_BLOB_SHA}`,
+          {
+            headers: {
+              "Authorization": `Bearer ${env.PRIVATE_FILES_TOKEN}`,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "Digital-Treasures-Private-Delivery"
+            },
+            redirect: "error"
+          }
+        );
+        if (!response.ok) {
+          return json({ ok: false, stage: "github", status: response.status }, 502, request);
+        }
+        const blob = await response.json();
+        if (blob.encoding !== "base64" || typeof blob.content !== "string") {
+          return json({ ok: false, stage: "blob-format" }, 502, request);
+        }
+        const binary = atob(blob.content.replace(/\\s/g, ""));
+        const isPdf = binary.length >= 5 && binary.slice(0, 5) === "%PDF-";
+        return json({ ok: isPdf, fileReadable: isPdf, fileType: isPdf ? "PDF" : "unexpected" }, isPdf ? 200 : 502, request);
+      } catch {
+        return json({ ok: false, stage: "request" }, 503, request);
+      }
+    }
+
     const downloadMatch = path.match(/^\/api\/download\/([a-f0-9]{64})$/i);
     if (request.method === "GET" && downloadMatch) {
       try {
