@@ -2053,7 +2053,7 @@ html,body{
   let active=false;
   let items=[];
   for(const line of lines){
-   const heading=line.match(/(?:what'?s\s+(?:inside|included)|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
+   const heading=line.match(/(?:what[’']?s\s+(?:inside|included)|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
    if(heading){
     active=true;
     if(heading[1])items.push(...heading[1].split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));
@@ -2071,7 +2071,7 @@ html,body{
     .filter(Boolean);
   }
   items=items.map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>2&&!/^---+$/.test(x));
-  items=[...new Set(items)].slice(0,8);
+  items=[...new Set(items)].slice(0,5);
   if(!items.length)items=['Please see the product details below for the full description and contents.'];
   items.forEach(item=>{
    const li=document.createElement('li');
