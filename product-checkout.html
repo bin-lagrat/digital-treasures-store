@@ -111,6 +111,59 @@
  .checkout-included{grid-template-columns:1fr;gap:7px}
  .product-accordion summary{min-height:58px;padding:11px 13px}
 }
+
+/* Final checkout-page visual polish — no payment or order logic changes. */
+.top{position:relative;z-index:2}
+.brand{font-size:21px}
+.back{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #e7dfe6;border-radius:999px;background:#fff;color:#625963;transition:background .18s,border-color .18s}
+.back:hover{background:#fff7fc;border-color:#e7c9df}
+.product{align-items:start}
+.gallery,.info{min-width:0}
+.main-image{overflow:hidden}
+.main-image img{display:block}
+.checkout{scroll-margin-top:20px}
+.checkout-head{align-items:flex-start}
+.checkout-step{margin-top:1px}
+.checkout-intro{max-width:440px}
+#orderForm .field,#recoverForm .field,#verifyPaymentForm .field{min-height:48px}
+#orderForm .cta,#recoverForm .cta,#verifyPaymentForm .cta{font-size:10px;letter-spacing:.09em}
+.recover-panel{border-top:1px solid #eee7ed}
+.recover-panel h3{letter-spacing:-.025em}
+.payment-heading h3{line-height:1.2}
+#paymentInstructions .address-label{margin-top:16px}
+#paymentInstructions .address{min-width:0}
+#paymentInstructions .address code{word-break:break-all}
+#paymentInstructions .steps{counter-reset:step}
+#paymentInstructions .steps li{padding-left:36px}
+#downloadFiles{margin-top:16px}
+@media(max-width:800px){
+ .product{padding-top:20px}
+ .gallery{width:100%}
+ .info{width:100%}
+ .main-image{min-height:280px}
+ .main-image img{max-height:380px}
+}
+@media(max-width:480px){
+ .top{height:68px}
+ .brand{font-size:18px}
+ .back{font-size:9px;padding:9px 10px}
+ .product{padding-bottom:42px}
+ .main-image{min-height:250px}
+ .main-image img{max-height:330px}
+ .checkout{padding:17px}
+ .checkout-head{gap:9px}
+ .checkout h2{font-size:18px}
+ .checkout-intro{font-size:11px!important}
+ .product-accordions{margin-bottom:16px}
+ #paymentInstructions .address{gap:7px}
+ #paymentInstructions .address code{font-size:10px;padding:11px}
+ footer{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .back,.checkout .cta{transition:none}
+ .checkout .cta:hover:not(:disabled){transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -120,7 +173,6 @@
 <main class="product" id="productContent" hidden>
 <section class="gallery" aria-label="Product gallery"><div class="main-image"><img id="heroImage" alt=""></div><div class="thumbs" id="thumbs"></div></section>
 <section class="info">
-<span class="kicker">DIGITAL TREASURES · INSTANT DIGITAL ACCESS</span>
 <h1 id="productName"></h1><p class="sub" id="productDescription"></p>
 <div class="price-line"><span class="price" id="productPrice"></span><span class="digital">Instant digital download</span></div>
 <div class="product-highlights" aria-label="Product benefits">
