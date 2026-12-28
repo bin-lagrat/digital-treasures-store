@@ -187,7 +187,7 @@ function renderCheckoutDetails(description){
  const lines=description.split(/\n|(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
  let included=[],active=false;
  for(const line of lines){
-  const heading=line.match(/(?:what'?s\s+(?:inside|included)|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
+  const heading=line.match(/(?:what[’']?s\s+(?:inside|included)\??|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
   if(heading){active=true;if(heading[1])included.push(...heading[1].split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));continue;}
   if(active&&/^(?:perfect for|designed for|why |how to|details|please read|style:|why choose)/i.test(line))break;
   if(active){const cleaned=line.replace(/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/,'').trim();if(cleaned&&cleaned!=='---')included.push(...cleaned.split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));}
