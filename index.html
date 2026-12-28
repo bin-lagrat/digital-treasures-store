@@ -1568,6 +1568,22 @@ html,body{
 
 <style id="product-preview-polish">
 /* Presentation-only product preview refinements. Checkout links and payment logic are unchanged. */
+
+/* Included section layout refinement: heading above a compact, readable list. */
+#modal .dialog-included{display:block!important;margin-top:14px!important;padding:15px 0 0!important;border:0!important;border-top:1px solid #eee2ec!important;border-radius:0!important;background:transparent!important}
+#modal .included-heading{margin-bottom:10px}
+#modal .included-heading h3{font-size:18px!important}
+#modal .included-heading p{max-width:440px}
+#modal .included-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 18px!important;margin-top:10px!important}
+#modal .included-list li{min-width:0;padding-right:4px;overflow-wrap:anywhere}
+#modal .close:focus-visible,#modal #buyLink:focus-visible,#modal .image-zoom:focus-visible,#modal .dialog-thumbnails button:focus-visible{outline:3px solid #b94b9e!important;outline-offset:3px!important}
+@media(max-width:760px){
+ #modal .dialog-included{margin-top:10px!important;padding-top:12px!important}
+ #modal .included-heading{margin-bottom:8px}
+ #modal .included-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 12px!important}
+}
+@media(max-width:390px){#modal .included-list{grid-template-columns:1fr!important}}
+
 #modal .dialog{width:min(980px,100%);max-height:min(90vh,860px);grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,46px);align-items:start;padding:clamp(24px,3.5vw,42px);border:1px solid rgba(185,75,158,.16);border-radius:8px;background:linear-gradient(145deg,#fff 0%,#fffafd 62%,#f8f1f7 100%);box-shadow:0 28px 90px rgba(16,10,20,.28)}
 #modal .dialog-visual{position:sticky;top:0;min-width:0}
 #modal .dialog-image{position:relative;min-height:350px;padding:22px;border:1px solid #eee4ed;border-radius:5px;background:radial-gradient(circle at 50% 40%,#fff 0%,#f7f1f5 72%,#eee7ed 100%)}
