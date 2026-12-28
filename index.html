@@ -2053,7 +2053,7 @@ html,body{
   let active=false;
   let items=[];
   for(const line of lines){
-   const heading=line.match(/(?:what[’']?s\s+(?:inside|included)|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
+   const heading=line.match(/(?:what[’']?s\s+(?:inside|included)\??|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
    if(heading){
     active=true;
     if(heading[1])items.push(...heading[1].split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));
