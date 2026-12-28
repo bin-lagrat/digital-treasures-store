@@ -2355,11 +2355,14 @@ html,body{
  if(!grid||!track||!dots||!carousel)return;
  const source=Array.from(grid.querySelectorAll('.card[data-product]')).slice(0,5);
  if(!source.length)return;
+ // The newest catalog item is always placed in slot 3 (the visual center).
+ const newest=source.shift();
+ source.splice(Math.min(2,source.length),0,newest);
  source.forEach((original,index)=>{
   const card=original.cloneNode(true);
   card.classList.remove('card');card.classList.add('featured-card');
   card.removeAttribute('hidden');card.removeAttribute('aria-hidden');card.style.removeProperty('display');
-  const badge=document.createElement('span');badge.className='featured-badge';badge.textContent=index===0?'NEWEST ARRIVAL':'FEATURED FIND';
+  const badge=document.createElement('span');badge.className='featured-badge';badge.textContent=index===2?'NEWEST ARRIVAL':'FEATURED FIND';
   card.querySelector('.cover')?.appendChild(badge);
   card.setAttribute('role','button');card.setAttribute('tabindex','0');
   card.setAttribute('aria-label','Preview '+(original.querySelector('h3')?.textContent.trim()||'featured product'));
@@ -2369,7 +2372,7 @@ html,body{
   const dot=document.createElement('button');dot.type='button';dot.className='featured-dot';dot.setAttribute('aria-label','Show featured product '+(index+1));
   dot.addEventListener('click',()=>go(index));dots.appendChild(dot);
  });
- const cards=Array.from(track.children),dotButtons=Array.from(dots.children);let active=0;
+ const cards=Array.from(track.children),dotButtons=Array.from(dots.children);let active=Math.min(2,cards.length-1);
  function go(index){
   active=(index+cards.length)%cards.length;
   cards.forEach((card,i)=>{card.classList.toggle('is-active',i===active);card.setAttribute('aria-current',String(i===active))});
