@@ -1632,6 +1632,15 @@ html,body{
 }
 @media(max-width:390px){#modal .included-list{grid-template-columns:1fr}#modal .dialog h2{font-size:26px}#modal .dialog-benefits span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){#modal .dialog,#modal #buyLink{transition:none!important}}
+
+/* Consistent heart markers across the product preview. */
+#modal .dialog-benefits i{display:inline-grid;place-items:center;width:14px;height:14px;flex:0 0 14px;font-size:0!important}
+#modal .dialog-benefits i:before{content:"♡";color:#d27bb7;font:700 15px/1 var(--sans)}
+#modal .detail-mini-trust span{font-size:0!important;gap:0!important}
+#modal .detail-mini-trust span:before{content:"♡";display:inline-block;color:#d27bb7;font:700 14px/1 var(--sans)}
+#modal .detail-mini-trust a{color:#a65b91}
+#modal .included-list li:before{content:"♡"!important}
+
 </style>
 
 </head>
