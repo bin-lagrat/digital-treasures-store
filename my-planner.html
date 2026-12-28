@@ -69,6 +69,35 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 .payment-heading{padding-bottom:15px;border-bottom:1px solid #f0eaf0}
 @media(max-width:480px){.order-reference{padding:15px}.order-reference strong{font-size:12px}.amount strong{font-size:19px}}
 
+
+/* Unified Digital Treasures product-information layout */
+.product{gap:clamp(28px,4vw,58px);padding-top:30px}
+.info{min-width:0}
+.info h1{margin:5px 0 12px;font-size:clamp(30px,3.6vw,44px);line-height:1.12}
+.sub{max-width:650px;font-size:12px;line-height:1.75}
+.price-line{margin:19px 0 13px;padding-bottom:16px}
+.product-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.product-highlights span{display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;min-width:0;padding:10px 9px;border:1px solid #eee4ed;border-radius:10px;background:linear-gradient(145deg,#fff,#fffafd)}
+.product-highlights i{grid-row:1/3;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#fbf0f8;color:#b45b9d;font:700 13px var(--display);font-style:normal}
+.product-highlights b{color:#302832;font:700 9px/1.3 var(--display)}
+.product-highlights small{margin-top:3px;color:#938893;font:500 7px/1.3 var(--sans)}
+.product-accordions{display:grid;gap:9px;margin:0 0 20px}
+.product-accordion{overflow:hidden;border:1px solid #eadfe8;border-radius:11px;background:#fff;box-shadow:0 7px 20px #24132606}
+.product-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:12px 16px;cursor:pointer;list-style:none}
+.product-accordion summary::-webkit-details-marker{display:none}
+.product-accordion summary span{display:grid;gap:4px}
+.product-accordion summary small{color:#b36a9f;font:800 7px var(--sans);letter-spacing:.16em}
+.product-accordion summary b{color:#29222a;font:700 13px var(--display)}
+.product-accordion summary>i{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#fbf0f8;color:#b45b9d;font:500 17px var(--sans);font-style:normal;transition:transform .2s}
+.product-accordion[open] summary>i{transform:rotate(45deg)}
+.accordion-content{padding:0 16px 15px;border-top:1px solid #f3edf2}
+.checkout-included{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:13px 0 0;padding:0;list-style:none}
+.checkout-included li{position:relative;padding-left:18px;color:#655c66;font:500 10px/1.6 var(--sans);overflow-wrap:anywhere}
+.checkout-included li:before{content:"✓";position:absolute;left:0;top:0;color:#c16ba7;font-weight:800}
+#plannerDetails{margin:12px 0 0;color:#655c66;font:400 10px/1.8 var(--sans)}
+@media(max-width:800px){.product{padding-top:22px}.gallery{position:static}.product-highlights{margin-bottom:16px}}
+@media(max-width:480px){.product-highlights{gap:6px}.product-highlights span{grid-template-columns:22px minmax(0,1fr);column-gap:6px;padding:9px 6px}.product-highlights i{width:22px;height:22px}.product-highlights b{font-size:8px}.product-highlights small{font-size:6px}.checkout-included{grid-template-columns:1fr;gap:7px}.product-accordion summary{min-height:58px;padding:11px 13px}}
+
 </style>
 </head>
 <body>
@@ -81,10 +110,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 <div class="thumbs" id="thumbs"></div>
 </section>
 <section class="info">
-<span class="kicker">A CALMER WAY TO PLAN</span>
 <h1>My Planner — A Quiet Ride Through Every Day</h1>
 <p class="sub">A calm, undated planner for slow and organized days. Bring your daily routines, weekly priorities and monthly goals together in one thoughtful place.</p>
-<div class="price-line"><span class="price">$7.00</span><span class="digital">Instant digital PDF · No shipping</span></div>
+<div class="price-line"><span class="price">$7.00</span><span class="digital">Instant digital PDF</span></div>
+<div class="product-highlights" aria-label="Product benefits">
+ <span><i>↓</i><b>Instant access</b><small>Digital PDF</small></span>
+ <span><i>✓</i><b>Secure checkout</b><small>Verified payment</small></span>
+ <span><i>♡</i><b>No shipping</b><small>Ready to download</small></span>
+</div>
+<section class="product-accordions" aria-label="Product information">
+ <details class="product-accordion"><summary><span><small>01 · CONTENTS</small><b>What’s inside</b></span><i aria-hidden="true">+</i></summary><div class="accordion-content"><ul class="checkout-included">
+  <li>Daily, weekly and monthly planning layouts.</li><li>Habit tracker and goals pages.</li><li>Budget tracker and to-do list.</li><li>Meal planner and grocery list.</li><li>Notes pages for ideas and reminders.</li><li>Undated format — start anytime.</li><li>Printable PDF in A4 and US Letter sizes, plus digital tablet use.</li>
+ </ul></div></details>
+ <details class="product-accordion"><summary><span><small>02 · OVERVIEW</small><b>Product details</b></span><i aria-hidden="true">+</i></summary><div class="accordion-content"><p id="plannerDetails">My Planner is a calm, undated digital planner that brings daily routines, weekly priorities and monthly goals together in one organized place. Designed for printable use or planning on a tablet.</p></div></details>
+</section>
 <section class="checkout" aria-labelledby="checkoutTitle">
 <div class="checkout-head"><span class="checkout-step">01</span><div><span class="checkout-kicker">SECURE CHECKOUT</span><h2 id="checkoutTitle">Get your digital download</h2></div></div>
 <p class="checkout-intro">Enter your email to create your order. Your payment details will appear securely in the next step.</p>
@@ -131,9 +170,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 </div>
 </section>
 <div class="trust"><span>Automatic blockchain verification</span><span>Secure digital PDF delivery</span><span>Customer support</span></div>
-<section class="details"><h3>What’s inside</h3><ul>
-<li>Daily, weekly and monthly planning layouts.</li><li>Habit tracker and goals pages.</li><li>Budget tracker and to-do list.</li><li>Meal planner and grocery list.</li><li>Notes pages for ideas and reminders.</li><li>Undated format — start anytime and reuse year after year.</li><li>Printable PDF in A4 and US Letter sizes, plus digital use on a tablet.</li>
-</ul></section>
+
 </section>
 </main>
 <footer><span>© 2026 Digital Treasures. All rights reserved.</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">Need help? Contact us</a></footer>
