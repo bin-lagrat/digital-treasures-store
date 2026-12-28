@@ -815,6 +815,34 @@ html,body{
 @media(prefers-reduced-motion:reduce){.discovery-card,.discovery-card-art>img,.creative-art,.discovery-card-copy h3 span,.discovery-footer a b,.discovery-action,.discovery-action b{transition:none!important}}
 
 
+/* Discovery cards — make the full-card hover feel unmistakable */
+@media (hover:hover) and (pointer:fine){
+ .discovery-grid .discovery-card{
+  position:relative!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  transform-origin:center center;
+  transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s,border-color .38s!important;
+  will-change:transform;
+ }
+ .discovery-grid .discovery-card:hover,
+ .discovery-grid .discovery-card:focus-visible{
+  transform:translate3d(0,-11px,0) scale(1.025)!important;
+  border-color:rgba(204,115,174,.62)!important;
+  box-shadow:0 24px 48px rgba(47,28,43,.18),0 5px 14px rgba(204,115,174,.10)!important;
+  z-index:3;
+ }
+ .discovery-grid .discovery-card:hover .discovery-card-art>img{
+  transform:translateY(-10px) rotate(0) scale(1.09)!important;
+ }
+ .discovery-grid .discovery-card:hover .creative-art,
+ .discovery-grid .discovery-card:hover .grow-art{
+  transform:translateY(-9px) rotate(0) scale(1.06)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .discovery-grid .discovery-card{will-change:auto!important}
+}
+
 /* Product collection refinement — visual layer only; preserve markup and behavior */
 .collection{position:relative!important;padding-top:clamp(54px,6vw,82px)!important;padding-bottom:clamp(62px,7vw,92px)!important;background:radial-gradient(ellipse at 92% 8%,rgba(255,144,232,.075),transparent 27%),linear-gradient(180deg,#fff 0%,#fff 72%,#fcf8fb 100%)!important}
 .section-head{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(250px,.7fr)!important;align-items:end!important;gap:clamp(22px,4vw,58px)!important;min-height:0!important;margin:0 0 28px!important;padding:clamp(26px,4vw,48px)!important;border:1px solid rgba(35,24,32,.09)!important;border-radius:22px!important;background:radial-gradient(ellipse at 92% 8%,rgba(255,144,232,.16),transparent 34%),linear-gradient(118deg,#fff 0%,#fffafd 55%,#f8f0f6 100%)!important;box-shadow:0 14px 38px rgba(38,22,36,.045)!important}
