@@ -98,6 +98,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 @media(max-width:800px){.product{padding-top:22px}.gallery{position:static}.product-highlights{margin-bottom:16px}}
 @media(max-width:480px){.product-highlights{gap:6px}.product-highlights span{grid-template-columns:22px minmax(0,1fr);column-gap:6px;padding:9px 6px}.product-highlights i{width:22px;height:22px}.product-highlights b{font-size:8px}.product-highlights small{font-size:6px}.checkout-included{grid-template-columns:1fr;gap:7px}.product-accordion summary{min-height:58px;padding:11px 13px}}
 
+
+/* Heart icons replace feature symbols, bullets and numbered instruction markers. */
+.product-highlights i{font-size:0!important}
+.product-highlights i:before{content:"♡";font:700 17px/1 var(--sans);color:#b45b9d}
+.checkout-included li{padding-left:21px}
+.checkout-included li:before{content:"♡";top:0;color:#c16ba7;font:700 16px/1 var(--sans)}
+.steps{counter-reset:none}
+.steps li{counter-increment:none;padding-left:34px}
+.steps li:before{content:"♡";width:22px;height:22px;border-radius:50%;font:700 16px/1 var(--sans);color:#b45b9d;background:#fceafa}
+
 </style>
 </head>
 <body>
