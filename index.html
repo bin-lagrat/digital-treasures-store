@@ -1565,6 +1565,59 @@ html,body{
  .included-list{grid-template-columns:1fr!important;gap:3px!important}
 }
 </style>
+
+<style id="product-preview-polish">
+/* Presentation-only product preview refinements. Checkout links and payment logic are unchanged. */
+#modal .dialog{width:min(980px,100%);max-height:min(90vh,860px);grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,46px);align-items:start;padding:clamp(24px,3.5vw,42px);border:1px solid rgba(185,75,158,.16);border-radius:8px;background:linear-gradient(145deg,#fff 0%,#fffafd 62%,#f8f1f7 100%);box-shadow:0 28px 90px rgba(16,10,20,.28)}
+#modal .dialog-visual{position:sticky;top:0;min-width:0}
+#modal .dialog-image{position:relative;min-height:350px;padding:22px;border:1px solid #eee4ed;border-radius:5px;background:radial-gradient(circle at 50% 40%,#fff 0%,#f7f1f5 72%,#eee7ed 100%)}
+#modal .dialog-image img{height:330px;max-width:100%;object-fit:contain;filter:drop-shadow(0 15px 18px rgba(30,20,30,.12))}
+#modal .dialog-image-caption{display:block;margin-top:11px;color:#91858f;font-size:8px;font-weight:700;letter-spacing:.16em;text-align:center}
+#modal .detail-gallery-note{margin-top:12px;color:#756b75;font-size:10px;letter-spacing:.035em;text-align:center}
+#modal .dialog-content{min-width:0;padding:5px 2px}
+#modal .dialog-category{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #eed8e9;border-radius:2px;background:#fff4fc;color:#a63c8c;font-size:8px;font-weight:800;letter-spacing:.15em}
+#modal .dialog h2{max-width:520px;margin:15px 0 9px;color:#171318;font-size:clamp(29px,3.4vw,43px);line-height:1.06;letter-spacing:-.065em}
+#modal .detail-rating-note{margin:0 0 18px;color:#746b75;font:italic 14px/1.5 var(--serif)}
+#modal .dialog-benefits{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+#modal .dialog-benefits span{padding:8px 10px;border:1px solid #eee5ec;border-radius:3px;background:rgba(255,255,255,.82);color:#57505a;font-size:9px;font-weight:600}
+#modal .dialog-benefits i{margin-right:5px;color:#b94b9e;font-style:normal}
+#modal .buy-row{justify-content:space-between;gap:14px;margin:19px 0 0;padding:15px 0;border-top:1px solid #eadfe8;border-bottom:1px solid #eadfe8}
+#modal .dialog-price{color:#9f3e88;font-size:29px;font-weight:600}
+#modal #buyLink{min-height:48px;padding:14px 19px;border-radius:3px;background:#171318;border-color:#171318;color:#fff;font-size:9px;letter-spacing:.11em;white-space:nowrap}
+#modal #buyLink:hover{background:#a63c8c;border-color:#a63c8c}
+#modal .secure-note{margin-top:11px;color:#756b75;font-size:9px}
+#modal .detail-mini-trust{display:flex;flex-wrap:wrap;gap:8px 15px;margin:15px 0 18px;color:#625a63;font-size:9px}
+#modal .detail-mini-trust a{color:#a63c8c;font-weight:700}
+#modal .dialog-included{margin-top:17px;padding:17px 18px;border:1px solid #eee2ec;border-radius:4px;background:rgba(255,255,255,.72)}
+#modal .included-heading .detail-section-kicker{color:#a63c8c;font-size:8px;font-weight:800;letter-spacing:.17em}
+#modal .included-heading h3{margin:6px 0 3px;color:#171318;font:700 19px/1.2 var(--display);letter-spacing:-.04em}
+#modal .included-heading p{margin:0;color:#817782;font-size:10px}
+#modal .included-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin:13px 0 0;padding:0;list-style:none}
+#modal .included-list li{position:relative;padding-left:15px;color:#4f4851;font-size:10px;line-height:1.55}
+#modal .included-list li:before{content:"✳";position:absolute;left:0;top:0;color:#bd62a7;font-size:9px}
+#modal .close{z-index:3;right:12px;top:12px;border-radius:50%;background:#fff;color:#514650;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+#modal .close:hover{background:#171318;color:#fff}
+@media(max-width:760px){
+ #modal{padding:9px}
+ #modal .dialog{width:100%;max-height:95vh;grid-template-columns:1fr;gap:17px;padding:18px 16px 22px;border-radius:6px}
+ #modal .dialog-visual{position:relative}
+ #modal .dialog-image{min-height:190px;max-height:220px;padding:12px}
+ #modal .dialog-image img{height:190px}
+ #modal .dialog-content{padding:0 2px}
+ #modal .dialog h2{font-size:29px;margin:10px 0 7px;padding-right:28px}
+ #modal .dialog-benefits{gap:6px;margin-bottom:12px}
+ #modal .dialog-benefits span{font-size:8px;padding:7px 8px}
+ #modal .buy-row{margin-top:12px;padding:12px 0}
+ #modal .dialog-price{font-size:25px}
+ #modal #buyLink{min-height:44px;padding:12px 13px;font-size:8px}
+ #modal .detail-mini-trust{gap:7px 12px;margin:11px 0}
+ #modal .dialog-included{margin-top:12px;padding:13px}
+ #modal .included-list{gap:7px 12px}
+}
+@media(max-width:390px){#modal .included-list{grid-template-columns:1fr}#modal .dialog h2{font-size:26px}#modal .dialog-benefits span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){#modal .dialog,#modal #buyLink{transition:none!important}}
+</style>
+
 </head>
 <body>
 
