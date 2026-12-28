@@ -74,6 +74,43 @@
  .details{padding:20px 17px}
 }
 
+
+/* Premium product checkout layout and compact collapsible product information */
+.product{gap:clamp(28px,4vw,58px);padding-top:34px}
+.info{min-width:0}
+.info h1{margin:4px 0 12px;font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.055em}
+.sub{max-width:650px;margin:0;color:#68616a;font-size:12px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price-line{margin:19px 0 13px;padding-bottom:16px}
+.product-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.product-highlights span{display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;min-width:0;padding:10px 9px;border:1px solid #eee4ed;border-radius:10px;background:linear-gradient(145deg,#fff,#fffafd)}
+.product-highlights i{grid-row:1/3;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#fbf0f8;color:#b45b9d;font:700 13px var(--display);font-style:normal}
+.product-highlights b{color:#302832;font:700 9px/1.3 var(--display)}
+.product-highlights small{margin-top:3px;color:#938893;font:500 7px/1.3 var(--sans)}
+.product-accordions{display:grid;gap:9px;margin:0 0 20px}
+.product-accordion{overflow:hidden;border:1px solid #eadfe8;border-radius:11px;background:#fff;box-shadow:0 7px 20px #24132606}
+.product-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:12px 16px;cursor:pointer;list-style:none}
+.product-accordion summary::-webkit-details-marker{display:none}
+.product-accordion summary span{display:grid;gap:4px}
+.product-accordion summary small{color:#b36a9f;font:800 7px var(--sans);letter-spacing:.16em}
+.product-accordion summary b{color:#29222a;font:700 13px var(--display)}
+.product-accordion summary>i{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#fbf0f8;color:#b45b9d;font:500 17px var(--sans);font-style:normal;transition:transform .2s}
+.product-accordion[open] summary>i{transform:rotate(45deg)}
+.accordion-content{padding:0 16px 15px;border-top:1px solid #f3edf2}
+.checkout-included{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:13px 0 0;padding:0;list-style:none}
+.checkout-included li{position:relative;padding-left:18px;color:#655c66;font:500 10px/1.6 var(--sans);overflow-wrap:anywhere}
+.checkout-included li:before{content:"✓";position:absolute;left:0;top:0;color:#c16ba7;font-weight:800}
+#checkoutDetails{margin:12px 0 0;color:#655c66;font:400 10px/1.8 var(--sans);white-space:pre-line;overflow-wrap:anywhere}
+.checkout{margin-top:0}
+@media(max-width:800px){.product{padding-top:22px}.gallery{position:static}.main-image{min-height:300px}.product-highlights{margin-bottom:16px}}
+@media(max-width:480px){
+ .product-highlights{gap:6px}
+ .product-highlights span{grid-template-columns:22px minmax(0,1fr);column-gap:6px;padding:9px 6px}
+ .product-highlights i{width:22px;height:22px}
+ .product-highlights b{font-size:8px}
+ .product-highlights small{font-size:6px}
+ .checkout-included{grid-template-columns:1fr;gap:7px}
+ .product-accordion summary{min-height:58px;padding:11px 13px}
+}
 </style>
 </head>
 <body>
@@ -85,7 +122,16 @@
 <section class="info">
 <span class="kicker">DIGITAL TREASURES · INSTANT DIGITAL ACCESS</span>
 <h1 id="productName"></h1><p class="sub" id="productDescription"></p>
-<div class="price-line"><span class="price" id="productPrice"></span><span class="digital">Instant digital download · No shipping</span></div>
+<div class="price-line"><span class="price" id="productPrice"></span><span class="digital">Instant digital download</span></div>
+<div class="product-highlights" aria-label="Product benefits">
+ <span><i>↓</i><b>Instant access</b><small>Digital delivery</small></span>
+ <span><i>✓</i><b>Secure checkout</b><small>Verified payment</small></span>
+ <span><i>♡</i><b>No shipping</b><small>Ready to download</small></span>
+</div>
+<section class="product-accordions" aria-label="Product information">
+ <details class="product-accordion" id="includedAccordion"><summary><span><small>01 · CONTENTS</small><b>What’s inside</b></span><i aria-hidden="true">+</i></summary><div class="accordion-content"><ul id="checkoutIncluded" class="checkout-included"></ul></div></details>
+ <details class="product-accordion" id="detailsAccordion"><summary><span><small>02 · OVERVIEW</small><b>Product details</b></span><i aria-hidden="true">+</i></summary><div class="accordion-content"><p id="checkoutDetails"></p></div></details>
+</section>
 <section class="checkout" aria-labelledby="checkoutTitle">
 <div class="checkout-head"><span class="checkout-step">01</span><div><span class="checkout-kicker">SECURE CHECKOUT</span><h2 id="checkoutTitle">Get your digital download</h2></div></div>
 <p class="checkout-intro">Enter your email to create your order. Your payment details will appear securely in the next step.</p>
@@ -115,7 +161,7 @@
 </div>
 </section>
 <div class="trust"><span>Automatic blockchain verification</span><span>Secure file delivery</span><span>Customer support</span></div>
-<section class="details"><h3>Good to know</h3><ul><li>This is a digital product. No physical item will be shipped.</li><li>Your download links become available after your USDT payment is confirmed.</li><li>Payment is checked automatically on the TRON network (TRC20).</li><li>Keep your order number for reference until your download is ready.</li></ul></section>
+
 </section>
 </main>
 <footer><span>© 2026 Digital Treasures. All rights reserved.</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">Need help? Contact us</a></footer>
@@ -134,10 +180,35 @@ const contentBox=$('productContent');
 function fail(message){$('loadErrorText').textContent=message;errorBox.hidden=false;contentBox.hidden=true;}
 function money(value){const m=String(value||'').match(/\$\s*(\d+(?:\.\d{1,6})?)/);return m?Number(m[1]):null;}
 function safeText(value){return typeof value==='string'?value:'';}
+function plainProductText(value){
+ return String(value||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/(?:p|div|li|h[1-6])\s*>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
+}
+function renderCheckoutDetails(description){
+ const lines=description.split(/\n|(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+ let included=[],active=false;
+ for(const line of lines){
+  const heading=line.match(/(?:what'?s\s+(?:inside|included)|inside\s+you\s+will\s+find|what\s+you\s+get|included\s+in\s+this\s+(?:download|product)|features)\s*[:：-]?\s*(.*)/i);
+  if(heading){active=true;if(heading[1])included.push(...heading[1].split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));continue;}
+  if(active&&/^(?:perfect for|designed for|why |how to|details|please read|style:|why choose)/i.test(line))break;
+  if(active){const cleaned=line.replace(/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/,'').trim();if(cleaned&&cleaned!=='---')included.push(...cleaned.split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean));}
+ }
+ if(!included.length)included=lines.filter(x=>/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/.test(x)).map(x=>x.replace(/^\s*(?:[-*•●▪✓✔☑]|\d+[.)])\s*/,'').trim());
+ included=[...new Set(included.map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>2&&!/^---+$/.test(x)))].slice(0,6);
+ if(!included.length)included=['A digital product ready for instant download after payment confirmation.'];
+ const list=$('checkoutIncluded');list.replaceChildren();
+ included.forEach(item=>{const li=document.createElement('li');li.textContent=item;list.appendChild(li);});
+ const detailLines=lines.filter(x=>!/(?:what'?s\s+(?:inside|included)|inside\s+you\s+will\s+find|features)\s*[:：-]?/i.test(x));
+ let details=detailLines.slice(0,3).join(' ');
+ if(details.length>480)details=details.slice(0,477).replace(/\s+\S*$/,'')+'…';
+ $('checkoutDetails').textContent=details||'A thoughtfully prepared digital download. No physical item will be shipped.';
+}
 function renderProduct(item){
  product=item;
  $('productName').textContent=safeText(item.name);
- $('productDescription').textContent=safeText(item.description).replace(/\s*>\s*/g,'\n').replace(/\n{3,}/g,'\n\n');
+ const fullDescription=plainProductText(item.description);
+ const summary=fullDescription.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0,2).join(' ');
+ $('productDescription').textContent=summary.length>230?summary.slice(0,227).replace(/\s+\S*$/,'')+'…':summary;
+ renderCheckoutDetails(fullDescription);
  const amount=money(item.price);
  if(!amount){fail('This product does not have a valid fixed minimum price. Please contact support.');return;}
  $('productPrice').textContent=amount.toFixed(2)+' USDT';
