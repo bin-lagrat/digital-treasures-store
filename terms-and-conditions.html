@@ -14,7 +14,7 @@
 :root{--paper:#f4f4f0;--ink:#171318;--muted:#716b73;--pink:#ff90e8;--line:#e6dce4;--display:'Manrope',sans-serif;--body:'DM Sans',sans-serif;--serif:'Playfair Display',serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}
 header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff;padding:0 max(21px,calc((100vw - 1120px)/2))}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 19px var(--display);letter-spacing:-.05em}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ed9bdb;border-radius:50%;color:#a64c91;font-size:20px}.brand span:last-child em{color:#bd70a5;font-style:normal}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 19px var(--display);letter-spacing:-.05em}.brand-logo{display:block;width:42px;height:42px;object-fit:contain;border-radius:8px;flex:0 0 42px}.brand span:last-child em{color:#bd70a5;font-style:normal}
 nav{display:flex;align-items:center;gap:24px;font-size:11px;font-weight:700}nav a{text-decoration:none;color:#504a52}nav a:hover{color:#b968a0}
 main{padding:66px 0 90px}.eyebrow{display:flex;align-items:center;gap:10px;color:#a45b91;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:1px;background:#d77cba}
 h1{max-width:850px;margin:17px 0 14px;font:600 clamp(40px,6vw,68px)/1.02 var(--display);letter-spacing:-.075em}h1 em{font:italic 500 1.02em var(--serif);color:#bd70a5}
@@ -26,12 +26,12 @@ p,li{color:#625c65;font-size:13px;line-height:1.9}ul{padding-left:20px}li{paddin
 .note{margin:24px 0;padding:17px 19px;border-left:3px solid var(--pink);background:#fff6fc;color:#62505f;font-size:12px;line-height:1.8}
 a.inline{color:#a45b91;font-weight:700;text-underline-offset:3px}
 footer{background:#09080a;color:#fff;padding:28px 0} .footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.footer-inner small{color:rgba(255,255,255,.55);font-size:10px}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:#ff90e8;font-size:10px;text-decoration:none}.footer-links a:hover{text-decoration:underline}
-@media(max-width:650px){header{height:72px;padding:0 16px}.brand{font-size:16px}.brand-mark{width:36px;height:36px}nav{gap:12px;font-size:9px}nav a:nth-child(2){display:none}main{padding:46px 0 60px}.wrap{width:calc(100% - 30px)}.policy-card{padding:22px 18px}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){header{height:72px;padding:0 16px}.brand{font-size:16px}.brand-logo{display:block;width:42px;height:42px;object-fit:contain;border-radius:8px;flex:0 0 42px}nav{gap:12px;font-size:9px}nav a:nth-child(2){display:none}main{padding:46px 0 60px}.wrap{width:calc(100% - 30px)}.policy-card{padding:22px 18px}.footer-inner{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header>
- <a class="brand" href="https://bin-lagrat.github.io/digital-treasures-store/" aria-label="Digital Treasures home"><span class="brand-mark">✳</span><span>Digital <em>Treasures</em></span></a>
+ <a class="brand" href="https://bin-lagrat.github.io/digital-treasures-store/" aria-label="Digital Treasures home"><img class="brand-logo" src="https://unavatar.io/gumroad/dtproducts" alt="Digital Treasures logo"><span>Digital <em>Treasures</em></span></a>
  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#faqs">FAQ</a><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener noreferrer">Contact</a></nav>
 </header>
 <main><div class="wrap">
