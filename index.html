@@ -1701,6 +1701,29 @@ html,body{
 #modal .detail-mini-trust a{color:#a65b91}
 #modal .included-list li:before{content:"♡"!important}
 
+
+/* Featured carousel card hover — promote the hovered product visually */
+@media (hover:hover) and (pointer:fine){
+ #featuredTrack .featured-card:hover,
+ #featuredTrack .featured-card:focus-visible{
+  opacity:1!important;
+  transform:translateY(-9px) scale(1.075)!important;
+  border-color:rgba(189,112,165,.62)!important;
+  box-shadow:0 25px 44px rgba(68,49,34,.20),0 5px 16px rgba(189,112,165,.14)!important;
+  z-index:8!important;
+ }
+ #featuredTrack .featured-card:hover .cover img,
+ #featuredTrack .featured-card:focus-visible .cover img{
+  transform:translateY(-7px) scale(1.07)!important;
+  transition:transform .42s cubic-bezier(.2,.75,.2,1),filter .42s!important;
+  filter:drop-shadow(0 20px 14px rgba(45,36,28,.22))!important;
+ }
+ #featuredTrack .featured-card:hover .card-details h3,
+ #featuredTrack .featured-card:focus-visible .card-details h3{
+  color:#a45b91!important;
+ }
+}
+
 </style>
 
 </head>
