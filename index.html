@@ -843,6 +843,37 @@ html,body{
  .discovery-grid .discovery-card{will-change:auto!important}
 }
 
+
+/* Reliable discovery-card hover: apply on all devices that can hover */
+.discovery-grid .discovery-card{
+ transform:translate3d(0,0,0) scale(1)!important;
+ transform-origin:center center!important;
+ transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s,border-color .32s!important;
+}
+.discovery-grid .discovery-card:hover,
+.discovery-grid .discovery-card:focus-visible{
+ transform:translate3d(0,-10px,0) scale(1.055)!important;
+ border-color:rgba(204,115,174,.72)!important;
+ box-shadow:0 24px 48px rgba(47,28,43,.19),0 5px 14px rgba(204,115,174,.12)!important;
+ z-index:5!important;
+}
+.discovery-grid .discovery-card:hover .discovery-card-art>img,
+.discovery-grid .discovery-card:focus-visible .discovery-card-art>img{
+ transform:translateY(-9px) rotate(0) scale(1.1)!important;
+}
+.discovery-grid .discovery-card:hover .creative-art,
+.discovery-grid .discovery-card:hover .grow-art,
+.discovery-grid .discovery-card:focus-visible .creative-art,
+.discovery-grid .discovery-card:focus-visible .grow-art{
+ transform:translateY(-8px) rotate(0) scale(1.07)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .discovery-grid .discovery-card,
+ .discovery-grid .discovery-card-art>img,
+ .discovery-grid .creative-art,
+ .discovery-grid .grow-art{transition:none!important}
+}
+
 /* Product collection refinement — visual layer only; preserve markup and behavior */
 .collection{position:relative!important;padding-top:clamp(54px,6vw,82px)!important;padding-bottom:clamp(62px,7vw,92px)!important;background:radial-gradient(ellipse at 92% 8%,rgba(255,144,232,.075),transparent 27%),linear-gradient(180deg,#fff 0%,#fff 72%,#fcf8fb 100%)!important}
 .section-head{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(250px,.7fr)!important;align-items:end!important;gap:clamp(22px,4vw,58px)!important;min-height:0!important;margin:0 0 28px!important;padding:clamp(26px,4vw,48px)!important;border:1px solid rgba(35,24,32,.09)!important;border-radius:22px!important;background:radial-gradient(ellipse at 92% 8%,rgba(255,144,232,.16),transparent 34%),linear-gradient(118deg,#fff 0%,#fffafd 55%,#f8f0f6 100%)!important;box-shadow:0 14px 38px rgba(38,22,36,.045)!important}
