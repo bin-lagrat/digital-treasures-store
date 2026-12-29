@@ -99,6 +99,8 @@ jobs:
           const api = fs.readFileSync("api/src/index.js", "utf8");
           const requiredGuards = [
             ["paid-order requirement", "payment_status = 'paid'"],
+            ["public sales count paid-only filter", "COUNT(*) AS sold FROM orders WHERE payment_status = 'paid' AND product_id IS NOT NULL GROUP BY product_id"],
+            ["public product sales endpoint", 'path === "/api/catalog/sales"'],
             ["download expiry validation", "isDownloadActive(order.download_expires_at)"],
             ["legacy My Planner-only delivery", 'order.product_id !== "C-lYYbH0VxbGVykPvWFdqQ=="'],
             ["generic download manifest route", "/api/download/([a-f0-9]{64})/files"],
