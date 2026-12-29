@@ -3239,5 +3239,33 @@ html,body{
 }
 </style>
 
+
+<style id="product-modal-close-accessibility">
+/* Keep the close control easy to reach and clearly visible on touch and keyboard. */
+#modal .close{
+  position:fixed!important;
+  top:16px!important;
+  right:18px!important;
+  z-index:125!important;
+  display:grid!important;
+  place-items:center!important;
+  width:44px!important;
+  height:44px!important;
+  padding:0!important;
+  border:1px solid #e8d9e5!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.97)!important;
+  color:#493746!important;
+  box-shadow:0 5px 18px rgba(42,24,39,.14)!important;
+  font-size:25px!important;
+  line-height:1!important;
+  cursor:pointer!important;
+  touch-action:manipulation;
+}
+#modal .close:hover{background:#fff3fb!important;color:#8b4778!important}
+#modal .close:focus-visible{outline:3px solid rgba(190,100,164,.5)!important;outline-offset:3px!important}
+@media(max-width:760px){#modal .close{top:12px!important;right:12px!important;width:44px!important;height:44px!important}}
+@media(prefers-reduced-motion:reduce){#modal .close{transition:none!important}}
+</style>
 </body>
 </html>
