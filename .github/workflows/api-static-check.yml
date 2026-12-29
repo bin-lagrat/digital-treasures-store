@@ -147,7 +147,7 @@ jobs:
             if (html.includes("Payment verification is manual")) throw new Error(path + " contains obsolete manual-verification messaging.");
             console.log(path + ": shared checkout structure and payment controls verified.");
           }
-          if (published.length !== 31) throw new Error("Expected 31 published products for shared checkout.");
+          if (published.length !== 32) throw new Error("Expected 32 published products for shared checkout.");
           const ids = published.map((p) => p.id);
           if (new Set(ids).size !== ids.length || ids.some((id) => !id)) throw new Error("Published catalog IDs must be present and unique.");
           const homepage = fs.readFileSync("index.html", "utf8");
