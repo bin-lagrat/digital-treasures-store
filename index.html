@@ -2413,6 +2413,7 @@ html,body{
     const previewImages=Array.isArray(item.previews)&&item.previews.length?item.previews:(item.image?[item.image]:[]);
     if(existing){
      const key=existing.dataset.product;
+     existing.dataset.searchText=item.description||'';
      if(products[key]){
       products[key].title=item.name||products[key].title;
       products[key].description=item.description||products[key].description;
@@ -2430,7 +2431,7 @@ html,body{
     }
     const key='gumroad_'+String(item.id).replace(/[^a-zA-Z0-9_-]/g,'_');
     products[key]={title:item.name,description:item.description||'A thoughtful digital download from Digital Treasures.',price:item.price,image:item.image||'',previews:previewImages,url:item.url,gumroadId:item.id};
-    const card=document.createElement('article');card.className='card';card.dataset.category=item.category||'templates';card.dataset.product=key;card.dataset.gumroadId=item.id;
+    const card=document.createElement('article');card.className='card';card.dataset.category=item.category||'templates';card.dataset.product=key;card.dataset.gumroadId=item.id;card.dataset.searchText=item.description||'';
     const cover=document.createElement('div');cover.className='cover';
     if(item.image){const image=document.createElement('img');image.loading='lazy';image.src=item.image;image.alt=item.name;cover.appendChild(image);}
     const quick=document.createElement('span');quick.className='quick-view';quick.textContent='Quick view ↗';cover.appendChild(quick);
@@ -2702,7 +2703,7 @@ html,body{
   const mode=sort?sort.value:'featured';
   const visible=cards.filter(function(card){
    const categoryMatch=activeCategory==='all'||card.dataset.category===activeCategory;
-   const text=(card.textContent+' '+(card.querySelector('img')?.alt||'')).toLocaleLowerCase();
+   const text=(card.textContent+' '+(card.querySelector('img')?.alt||'')+' '+(card.dataset.searchText||'')).toLocaleLowerCase();
    const searchMatch=!query||text.includes(query);
    return categoryMatch&&searchMatch;
   });
