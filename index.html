@@ -1666,6 +1666,25 @@ html,body{
  .site-header .main-nav a{flex:0 0 auto!important;padding:5px 0!important}
 }
 
+
+/* Mobile header touch targets: comfortable tap areas without enlarging the icons. */
+@media(max-width:650px){
+ .site-header .header-tools{gap:4px!important}
+ .site-header .header-icon{
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  border-radius:50%!important;
+ }
+ .site-header .header-icon svg{width:25px!important;height:25px!important}
+ .site-header .header-icon:focus-visible{
+  outline:2px solid #b94b9e!important;
+  outline-offset:2px!important;
+  background:#fff4fc!important;
+ }
+}
+
 </style>
 
 <style id="product-preview-polish">
