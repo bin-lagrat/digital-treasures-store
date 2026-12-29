@@ -26,15 +26,17 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Fetch published Gumroad products
         env:
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
         run: node scripts/sync-gumroad.mjs
       - name: Commit updated catalog
+        id: commit_catalog
         run: |
           if [ -z "$(git status --porcelain -- gumroad-products.json)" ]; then
             echo "Catalog is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -42,3 +44,11 @@ jobs:
           git add gumroad-products.json
           git commit -m "Sync published Gumroad products"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy updated checkout catalog to Cloudflare Worker
+        if: steps.commit_catalog.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config api/wrangler.jsonc
