@@ -2525,6 +2525,27 @@ html,body{
  });
  if(search)search.addEventListener('input',apply);
  if(sort)sort.addEventListener('change',apply);
+ // Keyboard shortcuts: / or Ctrl/Cmd+K focuses the catalog search.
+ document.addEventListener('keydown',function(event){
+  const target=event.target;
+  const typing=target&&(
+   target.matches('input,textarea,select')||
+   target.isContentEditable
+  );
+  const shortcut=(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!typing)||
+   ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k');
+  if(shortcut&&search){
+   event.preventDefault();
+   search.focus();
+   search.select();
+   return;
+  }
+  if(event.key==='Escape'&&target===search&&search.value){
+   search.value='';
+   apply();
+   search.blur();
+  }
+ });
  const clearButton=document.getElementById('clearCatalogFilters');
  if(clearButton)clearButton.addEventListener('click',function(){
   if(search)search.value='';
