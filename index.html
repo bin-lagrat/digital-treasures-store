@@ -2360,7 +2360,7 @@ html,body{
  </div>
 </section>
 <div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous product image">‹</button><button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next product image">›</button><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><p class="dialog-lede" id="dialogDescription"></p><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Access after payment confirmation</span><span><i>♡</i> Secure USDT TRC20 checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_self">Buy Now <span>↗</span></a></div><small class="secure-note">Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.</small><div class="detail-mini-trust"><span>✓ Automatic payment verification</span><span>✓ All included files delivered</span><span>✓ No shipping required</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">♡ Questions? Contact us</a></div><section class="dialog-included" aria-labelledby="dialogIncludedHeading"><div class="included-heading"><span class="detail-section-kicker">A CLOSER LOOK</span><h3 id="dialogIncludedHeading">What’s included</h3><p>Here’s what this download contains.</p></div><ul id="dialogIncluded" class="included-list" aria-label="What's included in this product"></ul></section><section class="related-products" id="relatedProducts" aria-labelledby="relatedProductsTitle" hidden><div class="related-heading"><span>KEEP EXPLORING</span><h3 id="relatedProductsTitle">You may also like</h3><p>More finds from this category.</p></div><div class="related-grid" id="relatedProductsGrid"></div></section></div></section></div>
-<div class="preview-lightbox" id="previewLightbox" role="dialog" aria-modal="true" aria-label="Enlarged product image" aria-hidden="true"><button class="preview-lightbox-close" id="closePreview" type="button" aria-label="Close enlarged preview">×</button><img id="lightboxImage" src="" alt=""><span class="lightbox-hint">CLICK OUTSIDE OR PRESS ESC TO CLOSE</span></div>
+<div class="preview-lightbox" id="previewLightbox" role="dialog" aria-modal="true" aria-label="Enlarged product image" aria-hidden="true"><button class="preview-lightbox-close" id="closePreview" type="button" aria-label="Close enlarged preview">×</button><button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous enlarged product image">‹</button><img id="lightboxImage" src="" alt=""><button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next enlarged product image">›</button><span class="lightbox-hint">SWIPE OR USE ARROWS TO EXPLORE · ESC TO CLOSE</span></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 (async()=> {
@@ -2648,12 +2648,16 @@ html,body{
  });
  document.querySelectorAll('[data-product]').forEach(el=>el.addEventListener('click',()=>openProduct(el.dataset.product)));
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeProduct));
- const previewLightbox=document.getElementById('previewLightbox'),lightboxImage=document.getElementById('lightboxImage'),zoomPreview=document.getElementById('zoomPreview'),closePreview=document.getElementById('closePreview');
- function openPreview(){if(!img.src)return;lightboxImage.src=img.src;lightboxImage.alt=img.alt+' — enlarged preview';previewLightbox.classList.add('open');previewLightbox.setAttribute('aria-hidden','false');closePreview.focus()}
+ const previewLightbox=document.getElementById('previewLightbox'),lightboxImage=document.getElementById('lightboxImage'),zoomPreview=document.getElementById('zoomPreview'),closePreview=document.getElementById('closePreview'),lightboxPrev=document.getElementById('lightboxPrev'),lightboxNext=document.getElementById('lightboxNext');
+ function syncLightboxImage(){lightboxImage.src=img.src;lightboxImage.alt=img.alt+' — enlarged preview';const show=currentPreviews.length>1;lightboxPrev.hidden=!show;lightboxNext.hidden=!show}
+ function stepLightboxImage(step){if(currentPreviews.length<2)return;setGalleryImage(currentImageIndex+step);syncLightboxImage()}
+ function openPreview(){if(!img.src)return;syncLightboxImage();previewLightbox.classList.add('open');previewLightbox.setAttribute('aria-hidden','false');closePreview.focus()}
  function closePreviewLightbox(){previewLightbox.classList.remove('open');previewLightbox.setAttribute('aria-hidden','true');lightboxImage.src='';if(modal.classList.contains('open'))zoomPreview.focus()}
  zoomPreview.addEventListener('click',openPreview);closePreview.addEventListener('click',closePreviewLightbox);
+ lightboxPrev.addEventListener('click',()=>stepLightboxImage(-1));lightboxNext.addEventListener('click',()=>stepLightboxImage(1));
  previewLightbox.addEventListener('click',e=>{if(e.target===previewLightbox)closePreviewLightbox()});
- previewLightbox.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();closePreview.focus()}});
+ previewLightbox.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();closePreview.focus()}else if(e.key==='ArrowLeft'){e.preventDefault();stepLightboxImage(-1)}else if(e.key==='ArrowRight'){e.preventDefault();stepLightboxImage(1)}});
+ let lightboxTouchStart=null;previewLightbox.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('button'))return;lightboxTouchStart={x:e.clientX,y:e.clientY}});previewLightbox.addEventListener('pointerup',e=>{if(!lightboxTouchStart)return;const dx=e.clientX-lightboxTouchStart.x,dy=e.clientY-lightboxTouchStart.y;lightboxTouchStart=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)stepLightboxImage(dx<0?1:-1)});previewLightbox.addEventListener('pointercancel',()=>{lightboxTouchStart=null});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&previewLightbox.classList.contains('open')){e.stopImmediatePropagation();closePreviewLightbox()}else if(e.key==='Escape'&&modal.classList.contains('open'))closeProduct()});
  // Subtle pointer-driven 3D tilt for product cards
  const productCards=[...document.querySelectorAll('#productGrid .card')];
@@ -3385,6 +3389,18 @@ html,body{
   outline:3px solid #b94b9e;
   outline-offset:3px;
 }
+</style>
+
+<style id="lightbox-gallery-navigation">
+/* Large preview controls: consistent with the shared product gallery on desktop and touch screens. */
+.lightbox-nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:400 34px/1 var(--body);cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s,border-color .2s}
+.lightbox-nav:hover{background:#ff90e8;color:#171318;border-color:#ff90e8;transform:translateY(-50%) scale(1.06)}
+.lightbox-nav[hidden]{display:none!important}
+.lightbox-prev{left:clamp(12px,3vw,42px)}.lightbox-next{right:clamp(12px,3vw,42px)}
+.preview-lightbox img{touch-action:pan-y}
+.lightbox-nav:focus-visible,.preview-lightbox-close:focus-visible{outline:3px solid #ff90e8;outline-offset:4px}
+@media(max-width:650px){.lightbox-nav{width:40px;height:40px;font-size:29px;background:rgba(255,255,255,.16)}.lightbox-prev{left:9px}.lightbox-next{right:9px}.lightbox-hint{max-width:75vw;white-space:normal;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.lightbox-nav{transition:none}}
 </style>
 </body>
 </html>
