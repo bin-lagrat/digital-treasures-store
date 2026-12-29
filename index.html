@@ -2110,7 +2110,7 @@ html,body{
  </section>
  <div class="collection-tools" aria-label="Search and sort products">
   <label class="product-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="productSearch" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products"><span class="search-shortcut">⌕</span></label>
-  <div class="collection-tools-right"><span class="results-count" id="resultsCount" aria-live="polite">Showing 29 products</span><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to high</option><option value="price-desc">Price: High to low</option></select></label></div>
+  <div class="collection-tools-right"><span class="results-count" id="resultsCount" aria-live="polite">Showing 29 products</span><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="featured">Featured</option><option value="newest">Newest first</option><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to high</option><option value="price-desc">Price: High to low</option></select></label></div>
  </div>
  <div class="filters" role="group" aria-label="Filter products"><button class="filter active" data-filter="all" type="button">Everything <span>29</span></button><button class="filter" data-filter="planning" type="button">Planning <span>06</span></button><button class="filter" data-filter="books" type="button">Books & learning <span>10</span></button><button class="filter" data-filter="wellness" type="button">Wellness <span>02</span></button><button class="filter" data-filter="art" type="button">Art & decor <span>04</span></button><button class="filter" data-filter="productivity" type="button">Personal growth <span>03</span></button><button class="filter" data-filter="travel" type="button">Travel <span>02</span></button><button class="filter" data-filter="templates" type="button">Templates <span>02</span></button></div>
  <div class="grid" id="productGrid">
@@ -2707,6 +2707,7 @@ html,body{
    return categoryMatch&&searchMatch;
   });
   visible.sort(function(a,b){
+   if(mode==='newest')return originalOrder.get(b)-originalOrder.get(a);
    if(mode==='name-asc')return (a.querySelector('h3')?.textContent||'').localeCompare(b.querySelector('h3')?.textContent||'');
    if(mode==='price-asc')return priceOf(a)-priceOf(b);
    if(mode==='price-desc')return priceOf(b)-priceOf(a);
@@ -2775,6 +2776,14 @@ html,body{
   buttons.forEach(button=>{const active=button===allButton;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
   apply();
   if(search)search.focus();
+ });
+ // Keep category badges accurate as the live Gumroad catalog grows.
+ buttons.forEach(function(button){
+  const badge=button.querySelector('span');
+  if(!badge)return;
+  const category=button.dataset.filter;
+  const total=category==='all'?cards.length:cards.filter(card=>card.dataset.category===category).length;
+  badge.textContent=String(total).padStart(2,'0');
  });
  const initial=buttons.find(button=>button.classList.contains('active'))||buttons[0];
  if(initial){
