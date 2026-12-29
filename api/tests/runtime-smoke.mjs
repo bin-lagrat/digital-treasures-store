@@ -511,6 +511,17 @@ try {
   run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", claimSql("55555555-5555-4555-8555-555555555555")]);
   const replayCheck = run("npx", ["--yes", "wrangler@4", "d1", "execute", database, "--local", "--config", config, "--command", "SELECT CASE WHEN COUNT(*) = 1 THEN 'PASS' ELSE 'FAIL' END AS txid_single_use FROM orders WHERE transaction_id = '" + replayTxid + "'"]);
   if (!replayCheck.includes("PASS")) throw new Error("A transaction ID was allowed to pay more than one order in isolated D1.");
+  const salesResponse = await request("/api/catalog/sales");
+  const salesByProduct = new Map((salesResponse.body.sales || []).map((item) => [item.productId, item.sold]));
+  if (salesResponse.status !== 200 ||
+      salesByProduct.get(productIdSql) !== 3 ||
+      salesByProduct.get("C-lYYbH0VxbGVykPvWFdqQ==") !== 2) {
+    throw new Error("Product sales endpoint must count only paid orders, including expired paid orders, and exclude pending orders: " + JSON.stringify(salesResponse));
+  }
+  if ((salesResponse.body.sales || []).some((item) => !item.productId || !Number.isSafeInteger(item.sold) || item.sold <= 0)) {
+    throw new Error("Product sales endpoint returned an invalid or non-positive public sales count.");
+  }
+
 
   const fakeToken = "a".repeat(64);
   const blocked = await request(`/api/download/${fakeToken}/files`);
