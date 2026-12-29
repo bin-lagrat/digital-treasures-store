@@ -85,7 +85,7 @@ jobs:
           if (!Array.isArray(catalog.products)) throw new Error("Catalog products must be an array.");
           const published = catalog.products.filter((p) => p && p.published === true);
           const ids = published.map((p) => p.id);
-          if (published.length !== 31) throw new Error(`Expected 31 published products, found ${published.length}.`);
+          if (published.length !== 32) throw new Error(`Expected 32 published products, found ${published.length}.`);
           if (ids.some((id) => typeof id !== "string" || !id.trim())) throw new Error("A published product has a missing ID.");
           if (new Set(ids).size !== ids.length) throw new Error("Published product IDs are not unique.");
           const invalidPrices = published.filter((p) => {
