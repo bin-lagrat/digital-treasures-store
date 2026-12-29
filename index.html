@@ -2577,5 +2577,36 @@ html,body{
  if(window.__gumroadCatalogReady)initFeaturedCarousel();else window.addEventListener('gumroad-catalog-ready',initFeaturedCarousel,{once:true});
 })();
 </script>
+<style id="catalog-new-arrival-style">
+#productGrid .catalog-new-arrival{
+ position:absolute;z-index:6;top:14px;left:14px;
+ display:inline-flex;align-items:center;gap:5px;
+ padding:7px 10px;border:1px solid rgba(255,255,255,.9);
+ border-radius:30px;background:rgba(255,248,253,.96);
+ color:#a33f89;box-shadow:0 5px 16px rgba(55,20,48,.1);
+ font:800 8px/1 var(--sans);letter-spacing:.12em;
+ backdrop-filter:blur(8px);
+}
+#productGrid .catalog-new-arrival:before{content:"✦";font-size:10px}
+@media(max-width:700px){#productGrid .catalog-new-arrival{top:10px;left:10px;padding:6px 8px;font-size:7px}}
+</style>
+<script id="catalog-new-arrival-script">
+(function(){
+ function markNewest(){
+  const grid=document.getElementById('productGrid');
+  if(!grid)return;
+  grid.querySelectorAll('.catalog-new-arrival').forEach(node=>node.remove());
+  const newest=grid.querySelector('.card[data-product]');
+  const cover=newest&&newest.querySelector('.cover');
+  if(!cover)return;
+  const badge=document.createElement('span');
+  badge.className='catalog-new-arrival';
+  badge.textContent='NEW ARRIVAL';
+  cover.appendChild(badge);
+ }
+ if(window.__gumroadCatalogReady)markNewest();
+ else window.addEventListener('gumroad-catalog-ready',markNewest,{once:true});
+})();
+</script>
 </body>
 </html>
