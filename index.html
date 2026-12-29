@@ -3698,7 +3698,9 @@ body{padding-top:124px!important}
   if(!all.length)return;
   const items=all.slice(0,5).map(card=>{
    const image=card.querySelector('.cover img'),title=card.querySelector('h3'),price=card.querySelector('.price');
-   return {card,image:image?.currentSrc||image?.src||'',title:title?.textContent.trim()||'Digital product',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
+   const fullTitle=title?.textContent.trim()||'Digital product';
+   const displayTitle=fullTitle.split('|')[0].trim().replace(/^the\\s+ultimate\\s+/i,'').replace(/^the\\s+/i,'').replace(/\\s+[–—-]\\s+.*$/,'').replace(/\\s{2,}/g,' ').trim();
+   return {card,image:image?.currentSrc||image?.src||'',title:fullTitle,displayTitle:displayTitle||'Digital find',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
   }).filter(item=>item.image);
   if(!items.length)return;
   picker.dataset.ready='true';
@@ -3709,9 +3711,9 @@ body{padding-top:124px!important}
   const shortText=value=>value.length>190?value.slice(0,187).replace(/\\s+\\S*$/,'')+'…':value;
   const setImage=(layer,url)=>{layer.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")'};
   items.forEach((item,index)=>{
-   const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.setAttribute('aria-label','Show '+item.title);tile.setAttribute('aria-pressed','false');
+   const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.setAttribute('aria-label','Show '+item.displayTitle);tile.setAttribute('aria-pressed','false');
    tile.innerHTML='<span class="dt-hero-tile-number">'+String(index+1).padStart(2,'0')+'</span><span class="dt-hero-tile-title"></span><span class="dt-hero-tile-price"></span>';
-   tile.querySelector('.dt-hero-tile-title').textContent=item.title;tile.querySelector('.dt-hero-tile-price').textContent=item.price;tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');
+   tile.querySelector('.dt-hero-tile-title').textContent=item.displayTitle;tile.querySelector('.dt-hero-tile-price').textContent=item.price;tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');
    tile.addEventListener('click',()=>select(index));
    tile.addEventListener('keydown',event=>{
     if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
@@ -3733,7 +3735,7 @@ body{padding-top:124px!important}
    window.clearTimeout(changeTimer);
    changeTimer=window.setTimeout(()=>{
     category.textContent=item.category.toUpperCase();
-    title.textContent=item.title;
+    title.textContent=item.displayTitle;
     description.textContent=shortText(item.description||'A thoughtful digital download, ready to bring a little more inspiration and ease to your everyday.');
     price.textContent=item.price;
     counter.textContent=String(active+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
@@ -3846,6 +3848,22 @@ body{padding-top:124px!important}
 </style>
 
 
+
+<style id="dt-hero-short-title-polish">
+/* Short, balanced product names keep the hero calm and readable. */
+.dt-hero-copy h1{max-width:620px!important;text-wrap:balance!important}
+.dt-hero-tile-title{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;overflow:hidden!important;
+ max-height:2.8em!important;text-wrap:balance!important;
+}
+@media(max-width:900px){
+ .dt-hero-copy h1{max-width:720px!important}
+}
+@media(max-width:560px){
+ .dt-hero-tile-title{-webkit-line-clamp:2!important;font-size:8px!important;line-height:1.28!important}
+}
+</style>
 <style id="dt-hero-editorial-finish">
 /* A quiet editorial frame around the five featured products. */
 .dt-hero-picker-wrap{
