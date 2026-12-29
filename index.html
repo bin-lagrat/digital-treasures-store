@@ -3118,5 +3118,67 @@ html,body{
 }
 </style>
 
+
+<style id="product-sales-proof-style">
+#productGrid .product-sales-proof,
+#featuredTrack .product-sales-proof{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:max-content;
+  max-width:100%;
+  margin:8px 0 2px;
+  padding:5px 9px;
+  border:1px solid #eadce7;
+  border-radius:999px;
+  background:linear-gradient(120deg,#fff8fd,#fff);
+  color:#8b527c;
+  font:700 9px/1.2 var(--sans);
+  letter-spacing:.025em;
+  white-space:nowrap;
+}
+#productGrid .product-sales-proof:before,
+#featuredTrack .product-sales-proof:before{
+  content:"↗";
+  color:#b66aa2;
+  font-size:10px;
+}
+#featuredTrack .product-sales-proof{
+  margin-top:7px;
+  font-size:8px;
+}
+@media(max-width:700px){
+  #productGrid .product-sales-proof{margin-top:6px;padding:5px 8px;font-size:8px}
+}
+</style>
+<script id="product-sales-proof-script">
+(function(){
+ const endpoint='https://digital-treasures-api.lionforest2017.workers.dev/api/catalog/sales';
+ const formatSold=count=>count>=1000?(Math.floor(count/1000)*1000).toLocaleString('en-US')+'+ sold':count.toLocaleString('en-US')+' sold';
+ function applySalesCounts(sales){
+  const counts=new Map((Array.isArray(sales)?sales:[]).filter(item=>item&&typeof item.productId==='string'&&Number.isSafeInteger(Number(item.sold))&&Number(item.sold)>0).map(item=>[item.productId,Number(item.sold)]));
+  document.querySelectorAll('#productGrid .card[data-gumroad-id],#featuredTrack .featured-card[data-gumroad-id]').forEach(card=>{
+   const bottom=card.querySelector('.card-bottom'),details=card.querySelector('.card-details');
+   if(!bottom||!details)return;
+   let badge=card.querySelector('.product-sales-proof');
+   const count=counts.get(card.dataset.gumroadId);
+   if(!count){if(badge)badge.remove();return}
+   if(!badge){badge=document.createElement('span');badge.className='product-sales-proof';badge.setAttribute('aria-label','Verified completed purchases');details.insertBefore(badge,bottom)}
+   badge.textContent=formatSold(count);
+  });
+ }
+ async function load(){
+  try{
+   const response=await fetch(endpoint,{headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw new Error('Sales count unavailable');
+   const data=await response.json();
+   applySalesCounts(data.sales);
+  }catch(error){console.info('Verified product sales counts are not available right now.')}
+ }
+ if(window.__gumroadCatalogReady)load();
+ else window.addEventListener('gumroad-catalog-ready',load,{once:true});
+})();
+</script>
+
 </body>
 </html>
