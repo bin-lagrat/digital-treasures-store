@@ -2639,5 +2639,31 @@ html,body{
  else window.addEventListener('gumroad-catalog-ready',markNewest,{once:true});
 })();
 </script>
-\n<style id="catalog-empty-state-polish">\n#empty.empty{display:none;grid-column:1/-1;place-items:center;gap:13px;margin:8px 0 0;padding:34px 20px;border:1px dashed #d9cbd6;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,245,251,.82));color:#756875;text-align:center;font-size:13px;line-height:1.6}\n#clearCatalogFilters{padding:10px 15px;border:1px solid #d9a4cb;border-radius:999px;background:#fff;color:#8e3978;font:700 10px var(--sans);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,transform .2s}\n#clearCatalogFilters:hover{transform:translateY(-2px);background:#171318;color:#ffb2ec}\n#clearCatalogFilters:focus-visible{outline:3px solid rgba(217,120,193,.3);outline-offset:3px}\n</style>\n</body>
+\n<style id="catalog-empty-state-polish">\n#empty.empty{display:none;grid-column:1/-1;place-items:center;gap:13px;margin:8px 0 0;padding:34px 20px;border:1px dashed #d9cbd6;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,245,251,.82));color:#756875;text-align:center;font-size:13px;line-height:1.6}\n#clearCatalogFilters{padding:10px 15px;border:1px solid #d9a4cb;border-radius:999px;background:#fff;color:#8e3978;font:700 10px var(--sans);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,transform .2s}\n#clearCatalogFilters:hover{transform:translateY(-2px);background:#171318;color:#ffb2ec}\n#clearCatalogFilters:focus-visible{outline:3px solid rgba(217,120,193,.3);outline-offset:3px}\n</style>\n
+<style id="mobile-product-touch-polish">
+/* Make product-card actions discoverable and comfortable on touch screens. */
+@media (hover:none), (pointer:coarse){
+ #productGrid .card{cursor:pointer;-webkit-tap-highlight-color:rgba(189,112,165,.12)}
+ #productGrid .card .quick-view{
+  left:50%;bottom:12px;opacity:1;
+  transform:translate(-50%,0);
+  padding:10px 13px;border-radius:30px;
+  box-shadow:0 5px 16px rgba(25,15,23,.14);
+ }
+ #productGrid .card .cover img{transform:none!important}
+ #productGrid .card .card-bottom .discover{
+  min-height:40px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 12px;font-size:8px!important;
+ }
+ #productGrid .card:active{transform:scale(.985)}
+}
+#productGrid .card:focus-visible{
+ outline:3px solid rgba(189,112,165,.48);
+ outline-offset:4px;border-radius:12px;
+}
+@media(prefers-reduced-motion:reduce){
+ #productGrid .card:active{transform:none}
+}
+</style>
+</body>
 </html>
