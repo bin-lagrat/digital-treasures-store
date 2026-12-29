@@ -3527,6 +3527,51 @@ html,body{
 }
 </style>
 
+
+<style id="dt-hero-visual-fixes">
+/* Keep the storefront navigation visible throughout the page scroll. */
+body{padding-top:124px!important}
+.site-header{
+ position:fixed!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;
+ width:100vw!important;max-width:none!important;height:124px!important;
+ padding-inline:clamp(18px,3vw,48px)!important;
+ background:rgba(255,255,255,.97)!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+ border-bottom:1px solid rgba(20,16,20,.1)!important;
+ box-shadow:0 5px 22px rgba(25,18,25,.055)!important;
+ z-index:1000!important;
+}
+@media(max-width:1100px){
+ body{padding-top:104px!important}
+ .site-header{height:104px!important}
+}
+@media(max-width:650px){
+ body{padding-top:76px!important}
+ .site-header{height:76px!important;padding-inline:14px!important}
+}
+/* Restore the actual product artwork in every hero picker tile. */
+.dt-hero-tile:before{
+ background:
+  linear-gradient(0deg,rgba(13,9,15,.88) 0%,rgba(13,9,15,.30) 43%,rgba(13,9,15,.06) 100%),
+  var(--tile-image) center/cover no-repeat!important;
+}
+.dt-hero-tile-title{font-size:clamp(9px,.78vw,12px)!important;line-height:1.38!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.dt-hero-tile-price{font-size:10px!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* Let the selected product image read clearly without sacrificing text contrast. */
+.dt-hero-backdrop:after{
+ background:
+  linear-gradient(90deg,rgba(18,13,19,.78) 0%,rgba(25,18,27,.48) 42%,rgba(25,18,27,.12) 100%),
+  linear-gradient(0deg,rgba(17,12,18,.48),rgba(17,12,18,.04) 66%)!important;
+}
+/* Join the hero to the following editorial ribbon without a detached rule or gap. */
+.dt-hero.reference-hero{margin-bottom:0!important;border-bottom:0!important}
+.marquee{margin-top:0!important;border-top:0!important}
+@media(max-width:900px){
+ .dt-hero-backdrop:after{
+  background:linear-gradient(180deg,rgba(18,13,19,.58) 0%,rgba(18,13,19,.34) 52%,rgba(17,12,18,.72) 100%)!important;
+ }
+}
+</style>
 <script id="dt-interactive-hero-script">
 (function(){
  function init(){
@@ -3549,7 +3594,7 @@ html,body{
   items.forEach((item,index)=>{
    const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.setAttribute('aria-label','Show '+item.title);tile.setAttribute('aria-pressed','false');
    tile.innerHTML='<span class="dt-hero-tile-number">'+String(index+1).padStart(2,'0')+'</span><span class="dt-hero-tile-title"></span><span class="dt-hero-tile-price"></span>';
-   tile.querySelector('.dt-hero-tile-title').textContent=item.title;tile.querySelector('.dt-hero-tile-price').textContent=item.price;
+   tile.querySelector('.dt-hero-tile-title').textContent=item.title;tile.querySelector('.dt-hero-tile-price').textContent=item.price;tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');
    tile.addEventListener('click',()=>select(index));
    tile.addEventListener('keydown',event=>{
     if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
