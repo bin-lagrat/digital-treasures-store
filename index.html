@@ -3528,6 +3528,121 @@ html,body{
 </style>
 
 
+
+<style id="dt-hero-typography-polish">
+/* Editorial typography system: confident headlines, calm supporting copy, clear hierarchy. */
+.dt-hero-kicker{
+ color:#ffe2f6!important;font:800 10px/1.2 var(--sans)!important;
+ letter-spacing:.22em!important;text-shadow:0 1px 12px rgba(0,0,0,.24)
+}
+.dt-hero-kicker:before{width:34px!important;height:2px!important;background:#ff90e8!important;border-radius:2px}
+.dt-hero-category{
+ display:inline-flex!important;align-items:center!important;width:fit-content!important;
+ margin:25px 0 15px!important;padding:8px 11px!important;
+ border:1px solid rgba(255,210,239,.3)!important;border-radius:999px!important;
+ background:rgba(255,144,232,.10)!important;color:#ffe0f5!important;
+ font:800 9px/1.2 var(--sans)!important;letter-spacing:.16em!important
+}
+.dt-hero-copy h1{
+ max-width:680px!important;margin:0 0 21px!important;
+ color:#fffafc!important;font:800 clamp(40px,5.1vw,74px)/1.04 var(--display)!important;
+ letter-spacing:-.052em!important;text-wrap:balance;
+ text-shadow:0 3px 26px rgba(0,0,0,.18)
+}
+.dt-hero-copy h1 em{
+ color:#ffb8e9!important;font:italic 600 1.02em/1.02 var(--serif)!important;
+ letter-spacing:-.035em!important;text-shadow:0 2px 18px rgba(255,144,232,.13)
+}
+.dt-hero-description{
+ max-width:500px!important;color:rgba(255,250,253,.91)!important;
+ font:500 clamp(14px,1.12vw,16px)/1.78 var(--sans)!important;
+ letter-spacing:.005em!important;text-shadow:0 1px 12px rgba(0,0,0,.2)
+}
+.dt-hero-price{
+ display:inline-flex!important;align-items:center!important;width:fit-content!important;
+ margin-top:20px!important;padding:7px 12px!important;
+ border:1px solid rgba(255,255,255,.22)!important;border-radius:8px!important;
+ background:rgba(20,14,22,.34)!important;color:#fff!important;
+ font:800 18px/1.2 var(--display)!important;letter-spacing:-.02em!important;
+ font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)
+}
+.dt-hero-actions{gap:18px!important;margin-top:26px!important}
+.dt-hero-buy{
+ min-height:56px!important;gap:20px!important;padding:7px 8px 7px 23px!important;
+ border:1px solid rgba(255,255,255,.25)!important;border-radius:8px!important;
+ background:linear-gradient(135deg,#ff9be9 0%,#ff82df 100%)!important;
+ color:#241322!important;font:800 12px/1 var(--sans)!important;
+ letter-spacing:.015em!important;box-shadow:0 9px 25px rgba(255,100,213,.22)!important;
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important
+}
+.dt-hero-buy span{
+ width:40px!important;height:40px!important;border-radius:6px!important;
+ background:#281a29!important;color:#fff!important;font-size:19px!important;
+ transition:transform .22s ease,background .22s ease!important
+}
+.dt-hero-buy:hover{
+ transform:translateY(-3px)!important;filter:saturate(1.06)!important;
+ box-shadow:0 14px 30px rgba(255,100,213,.3)!important
+}
+.dt-hero-buy:hover span{transform:translate(2px,-1px)!important;background:#171018!important}
+.dt-hero-explore{
+ display:inline-flex!important;align-items:center!important;gap:9px!important;
+ min-height:44px!important;padding:0 3px!important;color:#fff!important;
+ font:800 10px/1.2 var(--sans)!important;letter-spacing:.13em!important;
+ text-shadow:0 1px 10px rgba(0,0,0,.35);transition:color .2s ease,transform .2s ease!important
+}
+.dt-hero-explore span{margin:0!important;color:#ffb5e9!important;font-size:15px!important}
+.dt-hero-explore:hover{color:#ffd8f3!important;transform:translateY(-2px)!important}
+.dt-hero-trust{
+ gap:12px 20px!important;margin-top:30px!important;color:rgba(255,250,253,.82)!important;
+ font:700 9px/1.5 var(--sans)!important;letter-spacing:.105em!important
+}
+.dt-hero-trust span{display:inline-flex;align-items:center;gap:7px}
+.dt-hero-picker-heading,.dt-hero-picker-foot{
+ color:rgba(255,250,253,.82)!important;font:800 8px/1.4 var(--sans)!important;
+ letter-spacing:.16em!important;text-shadow:0 1px 8px rgba(0,0,0,.3)
+}
+.dt-hero-picker-heading span:last-child{color:#ffd0f0!important;font-variant-numeric:tabular-nums}
+.dt-hero-tile{
+ border-color:rgba(255,255,255,.42)!important;border-radius:9px!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.24)!important
+}
+.dt-hero-tile.is-active{
+ border-color:#ff9be9!important;box-shadow:0 16px 36px rgba(0,0,0,.34),0 0 0 1px rgba(255,155,233,.2)!important
+}
+.dt-hero-tile-number{
+ color:#ffe0f5!important;font:italic 600 12px/1 var(--serif)!important;
+ text-shadow:0 1px 8px rgba(0,0,0,.45)
+}
+.dt-hero-tile-title{
+ color:#fff!important;font:750 clamp(9px,.78vw,12px)/1.4 var(--sans)!important;
+ letter-spacing:-.01em!important;text-shadow:0 1px 10px rgba(0,0,0,.6)
+}
+.dt-hero-tile-price{
+ margin-top:4px!important;margin-bottom:11px!important;color:#ffd7f2!important;
+ font:800 10px/1.2 var(--display)!important;font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 8px rgba(0,0,0,.6)
+}
+.dt-hero button:focus-visible,.dt-hero a:focus-visible{
+ outline:3px solid #fff!important;outline-offset:4px!important;
+ box-shadow:0 0 0 6px rgba(255,144,232,.55)!important
+}
+@media(max-width:900px){
+ .dt-hero-copy h1{font-size:clamp(38px,7vw,60px)!important;line-height:1.06!important}
+ .dt-hero-category{margin-top:19px!important}
+ .dt-hero-description{font-size:15px!important;line-height:1.7!important}
+}
+@media(max-width:520px){
+ .dt-hero-copy h1{font-size:clamp(34px,10vw,48px)!important;letter-spacing:-.045em!important}
+ .dt-hero-kicker{font-size:9px!important;letter-spacing:.17em!important}
+ .dt-hero-actions{gap:12px!important}
+ .dt-hero-buy{min-height:52px!important;padding-left:18px!important}
+ .dt-hero-trust{font-size:8px!important;letter-spacing:.07em!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dt-hero-buy,.dt-hero-buy span,.dt-hero-explore{transition:none!important}
+}
+</style>
 <style id="dt-hero-visual-fixes">
 /* Keep the storefront navigation visible throughout the page scroll. */
 body{padding-top:124px!important}
