@@ -1913,8 +1913,15 @@ html,body{
 @media(max-width:420px){.recently-viewed-grid{grid-template-columns:1fr}.recently-viewed-heading{align-items:flex-start}.recently-viewed-card img{width:54px;height:60px;flex-basis:54px}}
 @media(prefers-reduced-motion:reduce){.recently-viewed-card{transition:none}.recently-viewed-card:hover{transform:none}}
 </style>
+
+<style id="skip-navigation-accessibility">
+.skip-to-content{position:fixed;z-index:10000;top:12px;left:12px;transform:translateY(-160%);padding:12px 18px;border-radius:4px;background:#b84b9e;color:#fff;font:700 13px/1.3 var(--sans,Arial,sans-serif);text-decoration:none;box-shadow:0 5px 18px rgba(50,20,45,.2);transition:transform .18s ease}
+.skip-to-content:focus{transform:translateY(0);outline:3px solid #40223a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.skip-to-content{transition:none}}
+</style>
 </head>
 <body>
+<a class="skip-to-content" href="#main-content">Skip to main content</a>
 
 <div class="wrap">
 <header class="site-header">
@@ -1922,7 +1929,7 @@ html,body{
  <nav class="main-nav" aria-label="Main navigation"><a href="#">Home</a><a href="#collection">Shop</a><a href="#collection">Collections</a><a href="about-us.html">About Us</a><a href="#collection">Blog</a><a href="#faqs">FAQs</a><a href="contact-us.html">Contact</a></nav>
  <div class="header-tools"><a class="header-saved-link" id="headerWishlistLink" href="#wishlistSection" hidden aria-label="Your wishlist">♡ <span>Saved</span> <b id="headerWishlistCount">0</b></a><a class="header-saved-link" id="headerRecentlyLink" href="#recentlyViewed" hidden aria-label="Recently viewed products">↺ <span>Viewed</span> <b id="headerRecentlyCount">0</b></a><a class="header-icon" href="#collection" aria-label="Browse products"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg></a><a class="header-icon" href="#collection" aria-label="Browse the collection"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h4l3.2 16.1a2 2 0 0 0 2 1.6h13.4a2 2 0 0 0 1.9-1.4L31 10H9"/><circle cx="13" cy="27" r="1.7"/><circle cx="25" cy="27" r="1.7"/></svg></a></div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="hero reference-hero">
  <div class="hero-copy">
   <h1>Stories Worth<br><em>Reading.</em><br>Ideas Worth Keeping.</h1>
