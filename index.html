@@ -1918,7 +1918,7 @@ html,body{
 <header class="site-header">
  <a class="brand" href="https://bin-lagrat.github.io/digital-treasures-store/" aria-label="Digital Treasures home"><img class="brand-logo" src="https://unavatar.io/gumroad/dtproducts" alt="Digital Treasures store logo"><span class="brand-copy">Digital <span>Treasures</span></span></a>
  <nav class="main-nav" aria-label="Main navigation"><a href="#">Home</a><a href="#collection">Shop</a><a href="#collection">Collections</a><a href="about-us.html">About Us</a><a href="#collection">Blog</a><a href="#faqs">FAQs</a><a href="contact-us.html">Contact</a></nav>
- <div class="header-tools"><a class="header-icon" href="#collection" aria-label="Browse products"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg></a><a class="header-icon" href="#collection" aria-label="Browse the collection"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h4l3.2 16.1a2 2 0 0 0 2 1.6h13.4a2 2 0 0 0 1.9-1.4L31 10H9"/><circle cx="13" cy="27" r="1.7"/><circle cx="25" cy="27" r="1.7"/></svg></a></div>
+ <div class="header-tools"><a class="header-saved-link" id="headerWishlistLink" href="#wishlistSection" hidden aria-label="Your wishlist">♡ <span>Saved</span> <b id="headerWishlistCount">0</b></a><a class="header-saved-link" id="headerRecentlyLink" href="#recentlyViewed" hidden aria-label="Recently viewed products">↺ <span>Viewed</span> <b id="headerRecentlyCount">0</b></a><a class="header-icon" href="#collection" aria-label="Browse products"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg></a><a class="header-icon" href="#collection" aria-label="Browse the collection"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h4l3.2 16.1a2 2 0 0 0 2 1.6h13.4a2 2 0 0 0 1.9-1.4L31 10H9"/><circle cx="13" cy="27" r="1.7"/><circle cx="25" cy="27" r="1.7"/></svg></a></div>
 </header>
 <main>
 <section class="hero reference-hero">
@@ -2523,10 +2523,10 @@ html,body{
  }
  function rememberRecentlyViewed(key){
   try{let keys=JSON.parse(localStorage.getItem('dtRecentlyViewed')||'[]');if(!Array.isArray(keys))keys=[];keys=[key,...keys.filter(item=>item!==key)].slice(0,4);localStorage.setItem('dtRecentlyViewed',JSON.stringify(keys))}catch(error){}
-  renderRecentlyViewed();
+  renderRecentlyViewed();window.dispatchEvent(new Event('dt-recently-viewed-updated'));
  }
  const clearRecentlyViewed=document.getElementById('clearRecentlyViewed');
- if(clearRecentlyViewed)clearRecentlyViewed.addEventListener('click',()=>{try{localStorage.removeItem('dtRecentlyViewed')}catch(error){}renderRecentlyViewed()});
+ if(clearRecentlyViewed)clearRecentlyViewed.addEventListener('click',()=>{try{localStorage.removeItem('dtRecentlyViewed')}catch(error){}renderRecentlyViewed();window.dispatchEvent(new Event('dt-recently-viewed-updated'))});
  window.addEventListener('gumroad-catalog-ready',renderRecentlyViewed);
  renderRecentlyViewed();
  function openProduct(key){const p=products[key];if(!p)return;renderRelatedProducts(key);rememberRecentlyViewed(key);previous=document.activeElement;currentPreviews=Array.isArray(p.previews)?p.previews.filter(Boolean):[];currentImageIndex=0;img.src=currentPreviews[0]||p.image;img.alt=p.title;name.textContent=p.title;const includedItems=renderWhatsIncluded(document.getElementById("dialogIncluded"),p.description);renderProductDetails(desc,p.description,includedItems);price.textContent=p.price;const isMyPlanner=p.gumroadId==='C-lYYbH0VxbGVykPvWFdqQ==';buy.href=isMyPlanner?'my-planner.html':'product-checkout.html?id='+encodeURIComponent(p.gumroadId||'');buy.target='_self';buy.innerHTML='Continue to payment <span>→</span>';const secureNote=modal.querySelector('.secure-note');if(secureNote)secureNote.textContent='Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.';const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();currentPreviews.forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>setGalleryImage(index));thumbs.appendChild(b)});thumbs.hidden=!currentPreviews.length}if(caption)caption.textContent=currentPreviews.length?'PRODUCT GALLERY · '+currentPreviews.length+' IMAGES':'PRODUCT COVER';updateGalleryControls();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
@@ -2858,7 +2858,7 @@ html,body{
  function read(){
   try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch(error){return []}
  }
- function write(keys){try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...new Set(keys)].slice(0,50)))}catch(error){}}
+ function write(keys){try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...new Set(keys)].slice(0,50)))}catch(error){}window.dispatchEvent(new Event('dt-wishlist-updated'))}
  function productCards(){return Array.from(grid.querySelectorAll('.card[data-product]'))}
  function syncButtons(){
   const saved=new Set(read());
@@ -2899,6 +2899,32 @@ html,body{
  if(clearButton)clearButton.addEventListener('click',()=>{write([]);syncButtons();render()});
  syncButtons();render();
  window.addEventListener('gumroad-catalog-ready',()=>{syncButtons();render()});
+})();
+</script>
+
+<style id="header-saved-shortcuts-style">
+.header-tools{display:flex;align-items:center;gap:9px}
+.header-saved-link{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #eadde7;border-radius:999px;background:#fff;color:#7f416f;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;transition:background .18s,border-color .18s}
+.header-saved-link:hover{background:#fff5fb;border-color:#d9a4cb}
+.header-saved-link b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#f5e8f1;color:#8e3978;font-size:10px}
+.header-saved-link:focus-visible{outline:3px solid rgba(217,120,193,.35);outline-offset:3px}
+@media(max-width:760px){.header-tools{gap:5px}.header-saved-link{padding:6px 8px;font-size:10px}.header-saved-link span{display:none}}
+@media(max-width:390px){.header-saved-link{padding:6px}.header-saved-link b{min-width:16px;height:16px}}
+</style>
+<script id="header-saved-shortcuts-script">
+(function(){
+ const wishlistLink=document.getElementById('headerWishlistLink');
+ const recentlyLink=document.getElementById('headerRecentlyLink');
+ function count(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value.length:0}catch(error){return 0}}
+ function refresh(){
+  const saved=count('dtWishlist'),recent=count('dtRecentlyViewed');
+  if(wishlistLink){wishlistLink.hidden=!saved;const n=document.getElementById('headerWishlistCount');if(n)n.textContent=String(saved)}
+  if(recentlyLink){recentlyLink.hidden=!recent;const n=document.getElementById('headerRecentlyCount');if(n)n.textContent=String(recent)}
+ }
+ window.addEventListener('dt-wishlist-updated',refresh);
+ window.addEventListener('dt-recently-viewed-updated',refresh);
+ window.addEventListener('storage',refresh);
+ refresh();
 })();
 </script>
 
