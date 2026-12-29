@@ -2,6 +2,14 @@ name: Deploy Digital Treasures API
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "api/src/index.js"
+      - "api/src/*.mjs"
+      - "api/wrangler.jsonc"
+      - "api/migrations/**"
+      - ".github/workflows/deploy-api.yml"
 
 permissions:
   contents: read
@@ -33,6 +41,15 @@ jobs:
             echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under repository Settings > Secrets and variables > Actions."
             exit 1
           fi
+
+      - name: Check Worker JavaScript syntax
+        run: node --input-type=module --check < api/src/index.js
+
+      - name: Run isolated Worker and D1 safety tests
+        run: node api/tests/runtime-smoke.mjs
+
+      - name: Build Worker without deploying
+        run: npx --yes wrangler@4 deploy --dry-run --config api/wrangler.jsonc
 
       - name: Deploy Worker with Wrangler
         env:
