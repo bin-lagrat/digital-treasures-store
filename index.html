@@ -1667,6 +1667,38 @@ html,body{
 }
 
 
+/* Keep primary navigation visible on compact tablets (651–700px). */
+@media(min-width:651px) and (max-width:700px){
+ .site-header{
+  height:auto!important;
+  min-height:76px!important;
+  padding:8px 13px 10px!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:56px auto!important;
+  align-content:center!important;
+  row-gap:8px!important;
+ }
+ .site-header .main-nav{
+  display:flex!important;
+  grid-column:1/-1!important;
+  grid-row:2!important;
+  justify-content:flex-start!important;
+  gap:clamp(15px,3vw,22px)!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:2px 1px 5px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+ }
+ .site-header .main-nav::-webkit-scrollbar{display:none!important}
+ .site-header .main-nav a{flex:0 0 auto!important;padding:5px 0!important}
+}
+
+
 /* Mobile header touch targets: comfortable tap areas without enlarging the icons. */
 @media(max-width:650px){
  .site-header .header-tools{gap:4px!important}
