@@ -3368,5 +3368,13 @@ html,body{
 @media(max-width:760px){#modal .close{top:12px!important;right:12px!important;width:44px!important;height:44px!important}}
 @media(prefers-reduced-motion:reduce){#modal .close{transition:none!important}}
 </style>
+
+<style id="sitewide-keyboard-focus">
+/* Make keyboard focus easy to track across navigation, filters, cards and form controls. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #b94b9e;
+  outline-offset:3px;
+}
+</style>
 </body>
 </html>
