@@ -3543,7 +3543,7 @@ html,body{
   const backdrops=Array.from(document.querySelectorAll('.dt-hero-backdrop-a,.dt-hero-backdrop-b'));
   const copy=document.querySelector('.dt-hero-copy'),title=document.getElementById('dtHeroTitle'),category=document.getElementById('dtHeroCategory'),description=document.getElementById('dtHeroDescription'),price=document.getElementById('dtHeroPrice'),counter=document.getElementById('dtHeroCounter'),buy=document.getElementById('dtHeroBuy');
   if(backdrops.length!==2||!copy||!title||!category||!description||!price||!counter||!buy)return;
-  let active=0,front=0,changeTimer=0;
+  let active=-1,front=0,changeTimer=0;
   const shortText=value=>value.length>190?value.slice(0,187).replace(/\\s+\\S*$/,'')+'…':value;
   const setImage=(layer,url)=>{layer.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")'};
   items.forEach((item,index)=>{
@@ -3582,7 +3582,6 @@ html,body{
   }
   setImage(backdrops[0],items[0].image);
   backdrops[0].classList.add('is-visible');
-  active=items.length-1;
   select(0);
  }
  if(window.__gumroadCatalogReady)init();else window.addEventListener('gumroad-catalog-ready',init,{once:true});
