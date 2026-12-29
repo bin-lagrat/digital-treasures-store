@@ -1634,6 +1634,38 @@ html,body{
  .dialog-included{grid-template-columns:1fr!important;gap:8px!important;padding:15px 0 0!important;margin-top:10px!important}
  .included-list{grid-template-columns:1fr!important;gap:3px!important}
 }
+
+/* Mobile navigation: keep the primary destinations reachable without a menu overlay. */
+@media(max-width:650px){
+ .site-header{
+  height:auto!important;
+  min-height:76px!important;
+  padding:9px 0 11px!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:56px auto!important;
+  align-content:center!important;
+  row-gap:10px!important;
+ }
+ .site-header .main-nav{
+  display:flex!important;
+  grid-column:1/-1!important;
+  grid-row:2!important;
+  justify-content:flex-start!important;
+  gap:clamp(17px,5vw,25px)!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:2px 1px 5px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+ }
+ .site-header .main-nav::-webkit-scrollbar{display:none!important}
+ .site-header .main-nav a{flex:0 0 auto!important;padding:5px 0!important}
+}
+
 </style>
 
 <style id="product-preview-polish">
