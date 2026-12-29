@@ -3696,7 +3696,7 @@ body{padding-top:124px!important}
   if(!grid||!picker||picker.dataset.ready==='true')return;
   const all=Array.from(grid.querySelectorAll('.card[data-product]'));
   if(!all.length)return;
-  const items=all.slice(-5).reverse().map(card=>{
+  const items=all.slice(0,5).map(card=>{
    const image=card.querySelector('.cover img'),title=card.querySelector('h3'),price=card.querySelector('.price');
    return {card,image:image?.currentSrc||image?.src||'',title:title?.textContent.trim()||'Digital product',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
   }).filter(item=>item.image);
