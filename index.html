@@ -2023,7 +2023,7 @@ html,body{
   <article class="card" data-category="planning" data-product="floral"><div class="cover"><img loading="lazy" src="https://public-files.gumroad.com/zbnvqial9ybq4q1ck0rd7xw5z6v1" alt="Elegant Floral Monthly Planner"><span class="quick-view">Quick view ↗</span></div><div class="card-details"><div class="category">Planning · Monthly planner</div><h3>Elegant Floral Monthly Planner</h3><div class="card-bottom"><span class="price">$3.00</span><span class="discover">View details <span>↗</span></span></div></div></article>
   <article class="card" data-category="travel" data-product="rio"><div class="cover"><img loading="lazy" src="https://public-files.gumroad.com/bwn31p2ebuyr3gu4l85cso0p75sc" alt="30 Days Discover Rio de Janeiro Travel Planner"><span class="quick-view">Quick view ↗</span></div><div class="card-details"><div class="category">Travel · 30-day itinerary</div><h3>30 Days in Rio de Janeiro</h3><div class="card-bottom"><span class="price">$4.99</span><span class="discover">View details <span>↗</span></span></div></div></article>
   <article class="card" data-category="travel" data-product="korea"><div class="cover"><img loading="lazy" src="https://public-files.gumroad.com/ueo06za8lmhm53a93i7944mnszq0" alt="8 Days Korea Travel Itinerary Planner"><span class="quick-view">Quick view ↗</span></div><div class="card-details"><div class="category">Travel · 8-day itinerary</div><h3>8 Days Korea Travel Itinerary</h3><div class="card-bottom"><span class="price">$4.99</span><span class="discover">View details <span>↗</span></span></div></div></article> </div>
- <div class="empty" id="empty"><span>No products match your search or selected filters.</span><button type="button" id="clearCatalogFilters">Clear search &amp; filters</button></div>
+  <div class="empty" id="empty" role="status" aria-live="polite"><span class="empty-search-mark" aria-hidden="true">⌕</span><strong>No matching treasures just yet</strong><span>Try another keyword or choose a different category to discover more.</span><button type="button" id="clearCatalogFilters">Clear search &amp; filters</button></div>
 </section>
 </div>
 <section class="feature-band" id="about"><div class="wrap feature-inner"><div class="feature-stamp"><span>Thoughtful</span><span>by design</span><i>✳</i><small>THE DIGITAL EDIT · EST. 2026</small></div><div class="feature-copy"><div class="feature-kicker">A small philosophy</div><h2>Digital things.<br><em>Real-life value.</em></h2><p>We believe useful digital finds can make everyday life a little clearer, more creative and more inspiring. That simple idea is at the heart of Digital Treasures.</p><a class="btn" href="about-us.html">Get to know us <span aria-hidden="true">↗</span></a></div></div></section>
@@ -2513,7 +2513,7 @@ html,body{
    card.style.setProperty('display',show?'flex':'none','important');
    card.setAttribute('aria-hidden',String(!show));
   });
-  if(countLabel)countLabel.textContent='Showing '+visible.length+' of '+cards.length+' '+(cards.length===1?'product':'products');
+  if(countLabel)countLabel.textContent=visible.length===cards.length?'All '+cards.length+' '+(cards.length===1?'product':'products'):visible.length+' of '+cards.length+' '+(cards.length===1?'product':'products')+' found';
   if(empty)empty.style.display=visible.length?'none':'grid';
   grid.setAttribute('aria-label',activeCategory==='all'?'Product search results':activeCategory+' product results');
  }
@@ -2678,5 +2678,44 @@ html,body{
  #productGrid .card:active{transform:none}
 }
 </style>
+
+<style id="catalog-search-results-polish">
+/* Clearer result count and a more helpful empty-search state. */
+.collection-tools{align-items:center;gap:16px}
+.results-count{
+ display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+ padding:7px 12px;border:1px solid #ead9e6;border-radius:999px;
+ background:linear-gradient(135deg,#fff,#fff4fb);color:#8e3978;
+ font-size:10px;font-weight:750;letter-spacing:.025em;
+ box-shadow:0 4px 12px rgba(110,55,95,.055);
+}
+#empty.empty{
+ display:none;grid-column:1/-1;place-items:center;gap:10px;
+ margin:10px 0 0;padding:38px 22px;border:1px dashed #d9cbd6;
+ border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(255,144,232,.11),transparent 58%),linear-gradient(135deg,#fff,#fff8fc);
+ color:#756875;text-align:center;font-size:13px;line-height:1.65;
+}
+#empty .empty-search-mark{
+ display:grid;place-items:center;width:48px;height:48px;margin-bottom:3px;
+ border:1px solid #ead2e3;border-radius:50%;background:#fff;color:#a6478e;
+ font:400 29px/1 var(--serif);box-shadow:0 7px 18px rgba(110,55,95,.08);
+}
+#empty strong{color:#302630;font:650 21px/1.2 var(--display);letter-spacing:-.035em}
+#empty>span:not(.empty-search-mark){max-width:390px;color:#817681;font-size:12px}
+#clearCatalogFilters{
+ margin-top:7px;padding:11px 17px;border:1px solid #d9a4cb;border-radius:999px;
+ background:#fff;color:#8e3978;font:700 10px var(--sans);letter-spacing:.06em;
+ cursor:pointer;transition:background .2s,color .2s,transform .2s;
+}
+#clearCatalogFilters:hover{transform:translateY(-2px);background:#171318;color:#ffb2ec}
+#clearCatalogFilters:focus-visible{outline:3px solid rgba(217,120,193,.3);outline-offset:3px}
+@media(max-width:700px){
+ .results-count{min-height:31px;padding:6px 10px;font-size:9px}
+ #empty.empty{padding:30px 16px}
+ #empty strong{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){#clearCatalogFilters{transition:none}}
+</style>
+
 </body>
 </html>
