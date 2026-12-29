@@ -2024,7 +2024,8 @@ html,body{
 </header>
 <main id="main-content" tabindex="-1">
 <section class="hero reference-hero dt-hero" aria-label="Featured Digital Treasures products">
- <div class="dt-hero-backdrop" aria-hidden="true"></div>
+ <div class="dt-hero-backdrop dt-hero-backdrop-a" aria-hidden="true"></div>
+ <div class="dt-hero-backdrop dt-hero-backdrop-b" aria-hidden="true"></div>
  <div class="dt-hero-content">
   <div class="dt-hero-copy">
    <span class="dt-hero-kicker">THE DIGITAL TREASURES EDIT</span>
@@ -3479,6 +3480,53 @@ html,body{
 }
 @media(prefers-reduced-motion:reduce){.dt-hero-backdrop,.dt-hero-tile,.dt-hero-tile:before,.dt-hero-buy{transition:none!important}}
 </style>
+
+<style id="dt-interactive-hero-motion-polish">
+/* Smooth, layered transitions for the interactive hero; visual-only and scoped. */
+.dt-hero.reference-hero{min-height:clamp(650px,calc(100svh - 124px),860px)!important}
+.dt-hero-content{grid-template-columns:minmax(0,1.04fr) minmax(410px,.96fr);align-items:center!important}
+.dt-hero-backdrop{z-index:-2!important;inset:0!important;background-position:center 42%!important;background-size:cover!important;will-change:opacity,transform}
+.dt-hero-backdrop-a,.dt-hero-backdrop-b{opacity:0;transform:scale(1.055);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform 1.35s cubic-bezier(.2,.7,.2,1)}
+.dt-hero-backdrop.is-visible{opacity:1;transform:scale(1)}
+.dt-hero-backdrop:after{background:linear-gradient(90deg,rgba(18,13,19,.91) 0%,rgba(25,18,27,.72) 39%,rgba(25,18,27,.28) 100%),linear-gradient(0deg,rgba(17,12,18,.72),transparent 66%)!important}
+.dt-hero-copy{transition:opacity .28s ease,transform .42s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.dt-hero-copy.is-changing{opacity:0;transform:translateY(13px)}
+.dt-hero-category{transition:color .3s ease}
+.dt-hero-copy h1{max-width:720px;text-wrap:balance}
+.dt-hero-description{min-height:3.2em;transition:color .3s ease}
+.dt-hero-price{font-variant-numeric:tabular-nums;transition:opacity .25s ease}
+.dt-hero-buy{box-shadow:0 9px 24px rgba(255,144,232,.2);transition:transform .28s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+.dt-hero-buy:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 14px 30px rgba(255,144,232,.28)}
+.dt-hero-picker{perspective:900px;gap:clamp(7px,.8vw,12px)}
+.dt-hero-tile{border-radius:7px;transform:translateY(0);transition:height .5s cubic-bezier(.2,.8,.2,1),transform .42s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s,filter .35s}
+.dt-hero-tile:before{transform:scale(1.001);transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .45s}
+.dt-hero-tile:not(.is-active){filter:saturate(.78);opacity:.86}
+.dt-hero-tile:hover,.dt-hero-tile:focus-visible{transform:translateY(-7px) scale(1.025);filter:saturate(1.08);opacity:1;outline:2px solid rgba(255,144,232,.8);outline-offset:3px}
+.dt-hero-tile.is-active{transform:translateY(-5px);filter:saturate(1.08);opacity:1;border-color:#ffc1ee;box-shadow:0 20px 42px rgba(0,0,0,.4),0 0 0 1px rgba(255,144,232,.24)}
+.dt-hero-tile.is-active:before{transform:scale(1.075)}
+.dt-hero-tile-title{font-size:clamp(8px,.72vw,11px);line-height:1.4}
+.dt-hero-picker-heading span:last-child{font-variant-numeric:tabular-nums}
+.dt-hero-picker-foot{margin-top:15px}
+@media(max-width:900px){
+ .dt-hero.reference-hero{min-height:760px!important}
+ .dt-hero-content{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
+ .dt-hero-copy{max-width:760px}
+}
+@media(max-width:560px){
+ .dt-hero.reference-hero{min-height:calc(100svh - 76px)!important}
+ .dt-hero-content{grid-template-columns:minmax(0,1fr)!important}
+ .dt-hero-copy{max-width:none}
+ .dt-hero-description{min-height:0}
+ .dt-hero-picker{gap:5px}
+ .dt-hero-tile{min-width:0}
+ .dt-hero-tile:hover,.dt-hero-tile:focus-visible{transform:translateY(-4px) scale(1.01)}
+ .dt-hero-tile.is-active{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .dt-hero-backdrop-a,.dt-hero-backdrop-b,.dt-hero-copy,.dt-hero-tile,.dt-hero-tile:before,.dt-hero-buy{transition:none!important;transform:none!important}
+}
+</style>
+
 <script id="dt-interactive-hero-script">
 (function(){
  function init(){
@@ -3487,37 +3535,54 @@ html,body{
   const all=Array.from(grid.querySelectorAll('.card[data-product]'));
   if(!all.length)return;
   const items=all.slice(-5).reverse().map(card=>{
-   const image=card.querySelector('.cover img');
-   const title=card.querySelector('h3');
-   const price=card.querySelector('.price');
-   return {card,image:image?.currentSrc||image?.src||'',title:title?.textContent.trim()||'Digital product',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\s+/g,' ').trim()};
+   const image=card.querySelector('.cover img'),title=card.querySelector('h3'),price=card.querySelector('.price');
+   return {card,image:image?.currentSrc||image?.src||'',title:title?.textContent.trim()||'Digital product',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
   }).filter(item=>item.image);
   if(!items.length)return;
   picker.dataset.ready='true';
-  const backdrop=document.querySelector('.dt-hero-backdrop'),title=document.getElementById('dtHeroTitle'),category=document.getElementById('dtHeroCategory'),description=document.getElementById('dtHeroDescription'),price=document.getElementById('dtHeroPrice'),counter=document.getElementById('dtHeroCounter'),buy=document.getElementById('dtHeroBuy');
-  let active=0;
-  const shortText=value=>value.length>190?value.slice(0,187).replace(/\s+\S*$/,'')+'…':value;
+  const backdrops=Array.from(document.querySelectorAll('.dt-hero-backdrop-a,.dt-hero-backdrop-b'));
+  const copy=document.querySelector('.dt-hero-copy'),title=document.getElementById('dtHeroTitle'),category=document.getElementById('dtHeroCategory'),description=document.getElementById('dtHeroDescription'),price=document.getElementById('dtHeroPrice'),counter=document.getElementById('dtHeroCounter'),buy=document.getElementById('dtHeroBuy');
+  if(backdrops.length!==2||!copy||!title||!category||!description||!price||!counter||!buy)return;
+  let active=0,front=0,changeTimer=0;
+  const shortText=value=>value.length>190?value.slice(0,187).replace(/\\s+\\S*$/,'')+'…':value;
+  const setImage=(layer,url)=>{layer.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")'};
   items.forEach((item,index)=>{
-   const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');tile.setAttribute('aria-label','Show '+item.title);
+   const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.setAttribute('aria-label','Show '+item.title);tile.setAttribute('aria-pressed','false');
    tile.innerHTML='<span class="dt-hero-tile-number">'+String(index+1).padStart(2,'0')+'</span><span class="dt-hero-tile-title"></span><span class="dt-hero-tile-price"></span>';
    tile.querySelector('.dt-hero-tile-title').textContent=item.title;tile.querySelector('.dt-hero-tile-price').textContent=item.price;
-   tile.addEventListener('click',()=>select(index));picker.appendChild(tile);
+   tile.addEventListener('click',()=>select(index));
+   tile.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
+    event.preventDefault();const next=(index+(event.key==='ArrowRight'?1:-1)+items.length)%items.length;tiles[next].focus();select(next);
+   });
+   picker.appendChild(tile);
   });
   const tiles=Array.from(picker.children);
   function select(index){
-   active=(index+items.length)%items.length;
-   const item=items[active];
-   backdrop.style.backgroundImage='url("'+item.image.replace(/"/g,'%22')+'")';
-   category.textContent=item.category.toUpperCase();
-   title.textContent='';
-   const first=document.createTextNode(item.title);
-   title.appendChild(first);
-   description.textContent=shortText(item.description||'A thoughtful digital download, ready to bring a little more inspiration and ease to your everyday.');
-   price.textContent=item.price;
-   counter.textContent=String(active+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
-   tiles.forEach((tile,i)=>{tile.classList.toggle('is-active',i===active);tile.setAttribute('aria-pressed',String(i===active))});
-   buy.onclick=()=>item.card.click();
+   const next=(index+items.length)%items.length;
+   if(next===active&&backdrops[front].classList.contains('is-visible'))return;
+   active=next;
+   const item=items[active],nextLayer=1-front,currentLayer=front;
+   setImage(backdrops[nextLayer],item.image);
+   backdrops[nextLayer].classList.add('is-visible');
+   backdrops[currentLayer].classList.remove('is-visible');
+   front=nextLayer;
+   copy.classList.add('is-changing');
+   window.clearTimeout(changeTimer);
+   changeTimer=window.setTimeout(()=>{
+    category.textContent=item.category.toUpperCase();
+    title.textContent=item.title;
+    description.textContent=shortText(item.description||'A thoughtful digital download, ready to bring a little more inspiration and ease to your everyday.');
+    price.textContent=item.price;
+    counter.textContent=String(active+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+    tiles.forEach((tile,i)=>{const selected=i===active;tile.classList.toggle('is-active',selected);tile.setAttribute('aria-pressed',String(selected))});
+    buy.onclick=()=>item.card.click();
+    copy.classList.remove('is-changing');
+   },180);
   }
+  setImage(backdrops[0],items[0].image);
+  backdrops[0].classList.add('is-visible');
+  active=items.length-1;
   select(0);
  }
  if(window.__gumroadCatalogReady)init();else window.addEventListener('gumroad-catalog-ready',init,{once:true});
