@@ -1815,6 +1815,76 @@ html,body{
 
 </style>
 
+<style id="product-card-commerce-polish">
+/* Product-card presentation only: no checkout, price, catalog, or payment logic changes. */
+#productGrid .card-bottom{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:7px 10px!important;
+  padding-top:13px!important;
+  border-top:1px solid #eee5ec!important;
+}
+#productGrid .card-bottom:before{
+  content:"INSTANT DIGITAL DOWNLOAD";
+  grid-column:1/-1;
+  color:#9b8295;
+  font:700 7px/1.2 var(--sans);
+  letter-spacing:.14em;
+}
+#productGrid .price{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  width:max-content;
+  max-width:100%;
+  color:#171318!important;
+  font:800 16px/1.2 var(--display)!important;
+  letter-spacing:-.035em;
+}
+#productGrid .discover{
+  justify-self:end;
+  padding:8px 10px;
+  border:1px solid #eadce7;
+  border-radius:30px;
+  background:#fff8fd;
+  color:#9b4b87!important;
+  font-size:8px!important;
+  font-weight:800!important;
+  letter-spacing:.1em!important;
+  transition:background .25s,border-color .25s,color .25s,transform .25s!important;
+}
+#productGrid .card:hover .discover{
+  background:#171318;
+  border-color:#171318;
+  color:#fff!important;
+}
+#productGrid .card:hover .discover span{color:#ff9de9!important}
+#productGrid .price-compare{
+  color:#938a92;
+  font:500 10px/1.2 var(--sans);
+  text-decoration:line-through;
+  text-decoration-thickness:1px;
+}
+#productGrid .discount-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 7px;
+  border-radius:20px;
+  background:#fff0fa;
+  color:#ad438f;
+  font:800 8px/1 var(--sans);
+  letter-spacing:.04em;
+}
+@media(max-width:700px){
+  #productGrid .card-bottom{gap:6px 7px!important;padding-top:10px!important}
+  #productGrid .card-bottom:before{font-size:6px;letter-spacing:.1em}
+  #productGrid .price{font-size:13px!important;flex-wrap:wrap;gap:4px}
+  #productGrid .price-compare{font-size:9px}
+  #productGrid .discount-badge{font-size:7px;padding:4px 6px}
+  #productGrid .discover{padding:7px 8px;font-size:7px!important}
+}
+</style>
 </head>
 <body>
 
