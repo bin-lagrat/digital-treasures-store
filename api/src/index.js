@@ -131,6 +131,22 @@ if (request.method === "GET" && path === "/health") {
       }
     }
 
+    if (request.method === "GET" && path === "/api/catalog/sales") {
+      const limited = await rateLimitResponse({ request, env, scope: "catalog-sales", weight: 1, json });
+      if (limited) return limited;
+      try {
+        const result = await env.DB.prepare(
+          "SELECT product_id AS productId, COUNT(*) AS sold FROM orders WHERE payment_status = 'paid' AND product_id IS NOT NULL GROUP BY product_id"
+        ).all();
+        const sales = (Array.isArray(result?.results) ? result.results : [])
+          .filter((row) => typeof row.productId === "string" && Number.isSafeInteger(Number(row.sold)) && Number(row.sold) > 0)
+          .map((row) => ({ productId: row.productId, sold: Number(row.sold) }));
+        return json({ sales }, 200, request);
+      } catch {
+        return json({ error: "Product sales are temporarily unavailable." }, 503, request);
+      }
+    }
+
     if (request.method === "POST" && path === "/api/orders") {
       const limited = await rateLimitResponse({ request, env, scope: "create-order", weight: 3, json });
       if (limited) return limited;
