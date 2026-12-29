@@ -2052,6 +2052,13 @@ html,body{
  </div>
 </section>
 
+<section class="wishlist-section" id="wishlistSection" aria-labelledby="wishlistTitle" hidden>
+ <div class="wrap">
+  <div class="wishlist-heading"><div><span class="wishlist-kicker">A LITTLE COLLECTION OF YOUR OWN</span><h2 id="wishlistTitle">Your <em>Wishlist.</em></h2><p>Lovely finds you’ve saved for another time.</p></div><button type="button" class="wishlist-clear" id="clearWishlist">Clear wishlist</button></div>
+  <div class="wishlist-grid" id="wishlistGrid"></div>
+ </div>
+</section>
+
 <section class="feature-band" id="about"><div class="wrap feature-inner"><div class="feature-stamp"><span>Thoughtful</span><span>by design</span><i>✳</i><small>THE DIGITAL EDIT · EST. 2026</small></div><div class="feature-copy"><div class="feature-kicker">A small philosophy</div><h2>Digital things.<br><em>Real-life value.</em></h2><p>We believe useful digital finds can make everyday life a little clearer, more creative and more inspiring. That simple idea is at the heart of Digital Treasures.</p><a class="btn" href="about-us.html">Get to know us <span aria-hidden="true">↗</span></a></div></div></section>
 
 <section class="how-section" id="how-it-works" aria-labelledby="howTitle">
@@ -2815,6 +2822,85 @@ html,body{
 @media(max-width:390px){#modal .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#modal .related-product{transition:none}}
 </style>
+
+<style id="digital-treasures-wishlist-style">
+#productGrid .wishlist-toggle{position:absolute;z-index:7;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(255,255,255,.94);color:#8e3978;font:24px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(40,20,35,.12);transition:transform .18s,background .18s}
+#productGrid .wishlist-toggle:hover{transform:scale(1.09)}
+#productGrid .wishlist-toggle[aria-pressed="true"]{background:#fff0f8;color:#b52e79}
+#productGrid .wishlist-toggle:focus-visible{outline:3px solid rgba(217,120,193,.4);outline-offset:3px}
+.wishlist-section{padding:42px 0 58px;background:linear-gradient(180deg,#fff 0%,#fbf7fa 100%);border-top:1px solid rgba(75,58,43,.08)}
+.wishlist-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.wishlist-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:#a14a87}
+.wishlist-heading h2{margin:7px 0 5px;font-size:clamp(25px,3vw,36px);font-weight:650}
+.wishlist-heading h2 em{font-family:Georgia,serif;font-weight:400}
+.wishlist-heading p{margin:0;color:#77716a;font-size:13px}
+.wishlist-clear{border:1px solid #e8d7e2;background:transparent;border-radius:999px;padding:9px 14px;color:#8e3978;font:inherit;font-size:12px;cursor:pointer}
+.wishlist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wishlist-card{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:10px;border:1px solid #eee2ec;border-radius:14px;background:#fff;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.wishlist-card:hover{transform:translateY(-3px);border-color:#d9a4cb;box-shadow:0 9px 24px rgba(80,35,70,.07)}
+.wishlist-card img{width:58px;height:66px;flex:0 0 58px;object-fit:cover;border-radius:8px;background:#f7f1f5}
+.wishlist-card-copy{display:grid;gap:6px;min-width:0}
+.wishlist-card-copy strong{font-size:12px;line-height:1.4;color:#37332e}
+.wishlist-card-copy small{font-size:11px;color:#8e3978;font-weight:700}
+.wishlist-card:focus-visible{outline:3px solid rgba(217,120,193,.35);outline-offset:3px}
+@media(max-width:760px){.wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.wishlist-grid{grid-template-columns:1fr}.wishlist-heading{align-items:flex-start}.wishlist-card img{width:54px;height:60px;flex-basis:54px}#productGrid .wishlist-toggle{width:34px;height:34px;top:9px;right:9px}}
+@media(prefers-reduced-motion:reduce){.wishlist-card,.wishlist-toggle{transition:none}.wishlist-card:hover,.wishlist-toggle:hover{transform:none}}
+</style>
+<script id="digital-treasures-wishlist">
+(function(){
+ const STORAGE_KEY='dtWishlist';
+ const grid=document.getElementById('productGrid');
+ const section=document.getElementById('wishlistSection');
+ const savedGrid=document.getElementById('wishlistGrid');
+ const clearButton=document.getElementById('clearWishlist');
+ if(!grid||!section||!savedGrid)return;
+ function read(){
+  try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch(error){return []}
+ }
+ function write(keys){try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...new Set(keys)].slice(0,50)))}catch(error){}}
+ function productCards(){return Array.from(grid.querySelectorAll('.card[data-product]'))}
+ function syncButtons(){
+  const saved=new Set(read());
+  productCards().forEach(card=>{
+   const key=card.dataset.product;
+   const cover=card.querySelector('.cover');
+   if(!cover||!key)return;
+   let button=cover.querySelector('.wishlist-toggle');
+   if(!button){button=document.createElement('button');button.type='button';button.className='wishlist-toggle';button.setAttribute('aria-label','Save product to wishlist');button.innerHTML='♡';cover.appendChild(button)}
+   const active=saved.has(key);
+   button.setAttribute('aria-pressed',String(active));
+   button.setAttribute('aria-label',(active?'Remove ':'Save ')+(card.querySelector('h3')?.textContent.trim()||'product')+(active?' from wishlist':' to wishlist'));
+   button.textContent=active?'♥':'♡';
+   button.onclick=event=>{
+    event.preventDefault();event.stopPropagation();
+    const keys=read();const exists=keys.includes(key);
+    write(exists?keys.filter(item=>item!==key):[key,...keys]);
+    syncButtons();render();
+   };
+  });
+ }
+ function render(){
+  const cards=productCards();const byKey=new Map(cards.map(card=>[card.dataset.product,card]));
+  const keys=read().filter(key=>byKey.has(key)).slice(0,50);
+  write(keys);savedGrid.replaceChildren();
+  keys.forEach(key=>{
+   const original=byKey.get(key);const title=original.querySelector('h3')?.textContent.trim()||'Digital product';
+   const imageUrl=original.querySelector('.cover img')?.src||'';const price=original.querySelector('.price')?.textContent.trim()||'';
+   const button=document.createElement('button');button.type='button';button.className='wishlist-card';button.setAttribute('aria-label','View '+title);
+   if(imageUrl){const img=document.createElement('img');img.src=imageUrl;img.alt='';img.loading='lazy';button.appendChild(img)}
+   const copy=document.createElement('span');copy.className='wishlist-card-copy';
+   const name=document.createElement('strong');name.textContent=title;
+   const cost=document.createElement('small');cost.textContent=price;
+   copy.append(name,cost);button.appendChild(copy);button.addEventListener('click',()=>original.click());savedGrid.appendChild(button);
+  });
+  section.hidden=!keys.length;
+ }
+ if(clearButton)clearButton.addEventListener('click',()=>{write([]);syncButtons();render()});
+ syncButtons();render();
+ window.addEventListener('gumroad-catalog-ready',()=>{syncButtons();render()});
+})();
+</script>
 
 </body>
 </html>
