@@ -2224,7 +2224,7 @@ html,body{
   </footer>
  </div>
 </section>
-<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous product image">‹</button><button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next product image">›</button><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure USDT TRC20 checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.</small><div class="detail-mini-trust"><span>✓ Automatic payment verification</span><span>✓ All included files delivered</span><span>✓ No shipping required</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">♡ Questions? Contact us</a></div><section class="dialog-included" aria-labelledby="dialogIncludedHeading"><div class="included-heading"><span class="detail-section-kicker">A CLOSER LOOK</span><h3 id="dialogIncludedHeading">What’s included</h3><p>Here’s what this download contains.</p></div><ul id="dialogIncluded" class="included-list" aria-label="What's included in this product"></ul></section></div></section></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="close" type="button" aria-label="Close product details" data-close>×</button><div class="dialog-visual"><div class="dialog-image"><img id="dialogImage" src="" alt=""><button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous product image">‹</button><button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next product image">›</button><button class="image-zoom" id="zoomPreview" type="button" aria-label="Enlarge product preview"><span>↗</span> ENLARGE</button></div><div class="dialog-thumbnails" id="dialogThumbnails" aria-label="Product preview gallery"></div><span class="dialog-image-caption" id="dialogImageCaption">PRODUCT COVER</span><div class="detail-gallery-note"><span>✳</span> Take a closer look at what is inside</div></div><div class="dialog-content"><span class="dialog-category" id="dialogCategory">DIGITAL DOWNLOAD</span><h2 id="dialogTitle"></h2><div class="detail-rating-note"><span>✳</span> A thoughtful digital find, ready when you are</div><div class="dialog-benefits"><span><i>↓</i> Digital download</span><span><i>↗</i> Instant access after purchase</span><span><i>♡</i> Secure USDT TRC20 checkout</span></div><div class="buy-row"><span class="dialog-price" id="dialogPrice"></span><a class="btn" id="buyLink" href="#" target="_blank" rel="noopener">Get this product <span>↗</span></a></div><small class="secure-note">Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.</small><div class="detail-mini-trust"><span>✓ Automatic payment verification</span><span>✓ All included files delivered</span><span>✓ No shipping required</span><a href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener">♡ Questions? Contact us</a></div><section class="dialog-included" aria-labelledby="dialogIncludedHeading"><div class="included-heading"><span class="detail-section-kicker">A CLOSER LOOK</span><h3 id="dialogIncludedHeading">What’s included</h3><p>Here’s what this download contains.</p></div><ul id="dialogIncluded" class="included-list" aria-label="What's included in this product"></ul></section><section class="related-products" id="relatedProducts" aria-labelledby="relatedProductsTitle" hidden><div class="related-heading"><span>KEEP EXPLORING</span><h3 id="relatedProductsTitle">You may also like</h3><p>More finds from this category.</p></div><div class="related-grid" id="relatedProductsGrid"></div></section></div></section></div>
 <div class="preview-lightbox" id="previewLightbox" aria-hidden="true"><button class="preview-lightbox-close" id="closePreview" type="button" aria-label="Close enlarged preview">×</button><img id="lightboxImage" src="" alt=""><span class="lightbox-hint">CLICK OUTSIDE OR PRESS ESC TO CLOSE</span></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
@@ -2442,7 +2442,34 @@ html,body{
   });
   return items;
  }
- function openProduct(key){const p=products[key];if(!p)return;previous=document.activeElement;currentPreviews=Array.isArray(p.previews)?p.previews.filter(Boolean):[];currentImageIndex=0;img.src=currentPreviews[0]||p.image;img.alt=p.title;name.textContent=p.title;const includedItems=renderWhatsIncluded(document.getElementById("dialogIncluded"),p.description);renderProductDetails(desc,p.description,includedItems);price.textContent=p.price;const isMyPlanner=p.gumroadId==='C-lYYbH0VxbGVykPvWFdqQ==';buy.href=isMyPlanner?'my-planner.html':'product-checkout.html?id='+encodeURIComponent(p.gumroadId||'');buy.target='_self';buy.innerHTML='Continue to payment <span>→</span>';const secureNote=modal.querySelector('.secure-note');if(secureNote)secureNote.textContent='Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.';const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();currentPreviews.forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>setGalleryImage(index));thumbs.appendChild(b)});thumbs.hidden=!currentPreviews.length}if(caption)caption.textContent=currentPreviews.length?'PRODUCT GALLERY · '+currentPreviews.length+' IMAGES':'PRODUCT COVER';updateGalleryControls();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
+ function renderRelatedProducts(key){
+  const section=document.getElementById('relatedProducts');
+  const container=document.getElementById('relatedProductsGrid');
+  const currentCard=Array.from(document.querySelectorAll('#productGrid .card[data-product]')).find(card=>card.dataset.product===key);
+  if(!section||!container||!currentCard){if(section)section.hidden=true;return}
+  const category=currentCard.dataset.category;
+  const related=Array.from(document.querySelectorAll('#productGrid .card[data-product]'))
+   .filter(card=>card.dataset.product!==key&&card.dataset.category===category)
+   .slice(0,3);
+  container.replaceChildren();
+  related.forEach(card=>{
+   const productKey=card.dataset.product;
+   const title=card.querySelector('h3')?.textContent.trim()||products[productKey]?.title||'Digital product';
+   const imageUrl=card.querySelector('.cover img')?.src||products[productKey]?.image||'';
+   const priceText=card.querySelector('.price')?.textContent.trim()||products[productKey]?.price||'';
+   const button=document.createElement('button');
+   button.type='button';button.className='related-product';button.setAttribute('aria-label','View '+title);
+   if(imageUrl){const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';button.appendChild(image)}
+   const copy=document.createElement('span');copy.className='related-product-copy';
+   const titleNode=document.createElement('strong');titleNode.textContent=title;
+   const priceNode=document.createElement('small');priceNode.textContent=priceText;
+   copy.append(titleNode,priceNode);button.appendChild(copy);
+   button.addEventListener('click',()=>openProduct(productKey));
+   container.appendChild(button);
+  });
+  section.hidden=!related.length;
+ }
+ function openProduct(key){const p=products[key];if(!p)return;renderRelatedProducts(key);previous=document.activeElement;currentPreviews=Array.isArray(p.previews)?p.previews.filter(Boolean):[];currentImageIndex=0;img.src=currentPreviews[0]||p.image;img.alt=p.title;name.textContent=p.title;const includedItems=renderWhatsIncluded(document.getElementById("dialogIncluded"),p.description);renderProductDetails(desc,p.description,includedItems);price.textContent=p.price;const isMyPlanner=p.gumroadId==='C-lYYbH0VxbGVykPvWFdqQ==';buy.href=isMyPlanner?'my-planner.html':'product-checkout.html?id='+encodeURIComponent(p.gumroadId||'');buy.target='_self';buy.innerHTML='Continue to payment <span>→</span>';const secureNote=modal.querySelector('.secure-note');if(secureNote)secureNote.textContent='Secure USDT TRC20 checkout. Payment is verified automatically, and all included files are delivered after confirmation.';const sourceCard=Array.from(document.querySelectorAll('[data-product]')).find(el=>el.dataset.product===key);const category=sourceCard&&sourceCard.closest('.card')?sourceCard.closest('.card').querySelector('.category'):null;const categoryLabel=document.getElementById('dialogCategory');if(categoryLabel)categoryLabel.textContent=category?category.textContent.trim():'DIGITAL DOWNLOAD';const thumbs=document.getElementById('dialogThumbnails'),caption=document.getElementById('dialogImageCaption');if(thumbs){thumbs.replaceChildren();currentPreviews.forEach((url,index)=>{const b=document.createElement('button');b.type='button';b.className='dialog-thumb'+(index===0?' active':'');b.setAttribute('aria-label','View product image '+(index+1));const t=document.createElement('img');t.src=url;t.alt='';b.appendChild(t);b.addEventListener('click',()=>setGalleryImage(index));thumbs.appendChild(b)});thumbs.hidden=!currentPreviews.length}if(caption)caption.textContent=currentPreviews.length?'PRODUCT GALLERY · '+currentPreviews.length+' IMAGES':'PRODUCT COVER';updateGalleryControls();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');modal.querySelector('.dialog').scrollTop=0;modal.querySelector('.close').focus()}
  function closeProduct(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(previous)previous.focus()}
  document.querySelectorAll('[data-product]').forEach(el=>el.addEventListener('click',()=>openProduct(el.dataset.product)));
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeProduct));
@@ -2715,6 +2742,25 @@ html,body{
  #empty strong{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){#clearCatalogFilters{transition:none}}
+</style>
+
+
+<style id="related-products-polish">
+#modal .related-products{margin-top:18px;padding:17px 0 0;border-top:1px solid #eadfe8}
+#modal .related-heading>span{color:#a63c8c;font:800 8px var(--sans);letter-spacing:.17em}
+#modal .related-heading h3{margin:6px 0 3px;color:#171318;font:650 20px/1.2 var(--display);letter-spacing:-.04em}
+#modal .related-heading p{margin:0;color:#817782;font-size:10px}
+#modal .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+#modal .related-product{min-width:0;padding:8px;border:1px solid #eee2ec;border-radius:5px;background:#fff;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+#modal .related-product:hover{transform:translateY(-3px);border-color:#d9a4cb;box-shadow:0 8px 20px rgba(80,35,70,.08)}
+#modal .related-product img{display:block;width:100%;height:86px;object-fit:contain;padding:5px;background:#f8f5f7}
+#modal .related-product-copy{display:grid;gap:5px;padding:8px 2px 2px}
+#modal .related-product strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#302630;font:600 11px/1.35 var(--display)}
+#modal .related-product small{color:#a63c8c;font-size:10px;font-weight:750}
+#modal .related-product:focus-visible{outline:3px solid rgba(217,120,193,.3);outline-offset:2px}
+@media(max-width:700px){#modal .related-grid{gap:7px}#modal .related-product{padding:6px}#modal .related-product img{height:70px}#modal .related-product strong{font-size:10px}}
+@media(max-width:390px){#modal .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#modal .related-product{transition:none}}
 </style>
 
 </body>
