@@ -2986,5 +2986,40 @@ html,body{
 @media(max-width:700px){#modal .dialog-lede{font-size:12px!important;line-height:1.75!important;margin-top:8px!important}#modal .buy-row .btn{min-width:0!important}}
 @media(prefers-reduced-motion:reduce){#modal .buy-row .btn{transition:none!important}}
 </style>
+
+<style id="product-gallery-image-stage-polish">
+/* Shared product gallery: give every product image a generous, consistent stage. */
+.dialog-visual{min-width:0}
+.dialog-image{
+  width:100%;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:4/3;
+  padding:clamp(14px,2.2vw,28px)!important;
+  display:grid!important;
+  place-items:center;
+  background:radial-gradient(ellipse at 50% 42%,#fff 0%,#faf5f9 58%,#eee7ed 100%)!important;
+  isolation:isolate;
+}
+.dialog-image img{
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain!important;
+  filter:drop-shadow(0 15px 18px rgba(35,25,35,.14));
+}
+.dialog-image:before{z-index:0}
+.dialog-image .gallery-nav,.dialog-image .image-zoom{z-index:4}
+@media(max-width:700px){
+  .dialog-image{aspect-ratio:1/1;padding:clamp(12px,4vw,20px)!important}
+  .dialog-image img{height:100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .dialog-image img{filter:none}
+}
+</style>
 </body>
 </html>
