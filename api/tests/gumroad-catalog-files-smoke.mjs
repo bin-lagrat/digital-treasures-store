@@ -4,7 +4,7 @@ import { getFreshGumroadFiles } from "../src/gumroad-files.mjs";
 
 const catalog = JSON.parse(fs.readFileSync("gumroad-products.json", "utf8"));
 const products = catalog.products.filter((product) => product?.published === true);
-assert.equal(products.length, 31, "the published catalog must contain 31 products");
+assert.equal(products.length, 32, "the published catalog must contain 32 products");
 
 function expectedAttachmentCount(product) {
   if (product.name.startsWith("CHIC MONEY RESET")) return 13;
@@ -42,5 +42,5 @@ for (const product of products) {
   totalAttachments += files.length;
 }
 
-assert.equal(totalAttachments, 46, "the audited catalog attachment total must remain 46");
+assert.equal(totalAttachments, 47, "the audited catalog attachment total must remain 47");
 console.log(`Catalog-wide attachment test passed: ${products.length} published products and all ${totalAttachments} attachments preserved in order.`);
