@@ -2023,31 +2023,27 @@ html,body{
  <div class="header-tools"><a class="header-saved-link" id="headerWishlistLink" href="#wishlistSection" hidden aria-label="Your wishlist">♡ <span>Saved</span> <b id="headerWishlistCount">0</b></a><a class="header-saved-link" id="headerRecentlyLink" href="#recentlyViewed" hidden aria-label="Recently viewed products">↺ <span>Viewed</span> <b id="headerRecentlyCount">0</b></a><a class="header-icon" href="#collection" aria-label="Browse products"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9.5"/><path d="m21 21 7 7"/></svg></a><a class="header-icon" href="#collection" aria-label="Browse the collection"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h4l3.2 16.1a2 2 0 0 0 2 1.6h13.4a2 2 0 0 0 1.9-1.4L31 10H9"/><circle cx="13" cy="27" r="1.7"/><circle cx="25" cy="27" r="1.7"/></svg></a></div>
 </header>
 <main id="main-content" tabindex="-1">
-<section class="hero reference-hero">
- <div class="hero-copy">
-  <h1>Stories Worth<br><em>Reading.</em><br>Ideas Worth Keeping.</h1>
-  <p class="hero-description">Discover extraordinary digital books, creative guides, and inspiring resources — thoughtfully gathered for curious minds.</p>
-  <div class="actions">
-   <a class="btn" href="#collection">Explore the Collection <span aria-hidden="true">→</span></a>
-   <a class="btn light story-btn" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener"><span class="instagram-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span>The World of Digital Reading</a>
+<section class="hero reference-hero dt-hero" aria-label="Featured Digital Treasures products">
+ <div class="dt-hero-backdrop" aria-hidden="true"></div>
+ <div class="dt-hero-content">
+  <div class="dt-hero-copy">
+   <span class="dt-hero-kicker">THE DIGITAL TREASURES EDIT</span>
+   <p class="dt-hero-category" id="dtHeroCategory">A THOUGHTFUL DIGITAL FIND</p>
+   <h1 id="dtHeroTitle">Discover something <em>beautiful.</em></h1>
+   <p class="dt-hero-description" id="dtHeroDescription">Thoughtful digital tools, books and creative resources for your everyday.</p>
+   <div class="dt-hero-price" id="dtHeroPrice"></div>
+   <div class="dt-hero-actions">
+    <button class="dt-hero-buy" id="dtHeroBuy" type="button">View product <span>↗</span></button>
+    <a class="dt-hero-explore" href="#collection">Explore all products <span>↓</span></a>
+   </div>
+   <div class="dt-hero-trust"><span>♡ Secure USDT checkout</span><span>✳ Instant digital access</span></div>
   </div>
-  <div class="trust-row" aria-label="Shopping reassurance">
-   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Secure checkout</span>
-   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg>Instant access</span>
-   <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Digital downloads</span>
-  </div>
-
- </div>
- <div class="hero-art">
-  <div class="hero-showcase" aria-label="Featured digital planners">
-   <button class="hero-product" type="button" data-product="sage" aria-label="View Sage Green Budget Planner"><img src="https://public-files.gumroad.com/9ubz2zniv5silgupltvsd2w63bo8" alt="Sage Green Budget Planner"></button>
-   <button class="hero-product" type="button" data-product="chic" aria-label="View Chic Money Reset"><img src="https://public-files.gumroad.com/6dc9esxafgtaspxh0dsh7ctgp47j" alt="Chic Money Reset"></button>
-   <button class="hero-product" type="button" data-product="starry" aria-label="View Starry Beach Night Finance Planner"><img src="https://public-files.gumroad.com/g0exjq0qbs84oyfsm7xrechlt8bi" alt="Starry Beach Night Finance Planner"></button>
-   <button class="hero-product" type="button" data-product="animals" aria-label="View Animal Activity Worksheets"><img src="https://public-files.gumroad.com/zmcidbhbx15zbhlumtftyacsbccb" alt="Animal Activity Worksheets"></button>
-   <button class="hero-product" type="button" data-product="coding" aria-label="View Coding For Kids"><img src="https://public-files.gumroad.com/vatunqr7bv7id1f4azo3066gd5vc" alt="Coding For Kids"></button>
+  <div class="dt-hero-picker-wrap">
+   <div class="dt-hero-picker-heading"><span>EXPLORE THE COLLECTION</span><span id="dtHeroCounter">01 / 05</span></div>
+   <div class="dt-hero-picker" id="dtHeroPicker" aria-label="Choose a featured product"></div>
+   <div class="dt-hero-picker-foot"><span>SELECT A PRODUCT TO DISCOVER</span><span>✦ DIGITAL TREASURES</span></div>
   </div>
  </div>
-
 </section>
 </div>
 <div class="marquee"><div class="wrap marquee-track"><span>Plan with intention <i>✳</i></span><span>Learn something new <i>✳</i></span><span>Create a little joy <i>✳</i></span><span>Make everyday count <i>✳</i></span></div></div>
@@ -3412,5 +3408,120 @@ html,body{
 @media(max-width:650px){.lightbox-nav{width:40px;height:40px;font-size:29px;background:rgba(255,255,255,.16)}.lightbox-prev{left:9px}.lightbox-next{right:9px}.lightbox-hint{max-width:75vw;white-space:normal;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.lightbox-nav{transition:none}}
 </style>
+
+<style id="dt-interactive-hero">
+/* Interactive editorial hero. Scoped to the home-page hero only. */
+.dt-hero.reference-hero{
+ position:relative!important;display:block!important;width:100vw!important;max-width:none!important;
+ min-height:min(790px,calc(100svh - 124px))!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;background:#211b22!important;color:#fff!important;isolation:isolate!important;
+}
+.dt-hero.reference-hero:before{display:none!important}
+.dt-hero-backdrop{position:absolute;inset:0;z-index:-2;background:#211b22 center 42%/cover no-repeat;transform:scale(1.025);transition:background-image .45s ease,transform 1.2s ease}
+.dt-hero-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,21,.88) 0%,rgba(28,20,29,.68) 43%,rgba(25,18,27,.25) 100%),linear-gradient(0deg,rgba(20,15,21,.58),transparent 58%)}
+.dt-hero-content{width:min(1480px,100%);min-height:inherit;margin:auto;padding:clamp(48px,7vw,94px) clamp(24px,5.2vw,82px) 42px;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,.92fr);gap:clamp(24px,4vw,70px);align-items:end}
+.dt-hero-copy{position:relative;z-index:2;max-width:650px;padding-bottom:clamp(28px,5vw,72px)}
+.dt-hero-kicker{display:inline-flex;align-items:center;gap:10px;color:#ffd7f2;font:700 10px/1 var(--sans);letter-spacing:.2em}
+.dt-hero-kicker:before{content:"";width:28px;height:1px;background:#ff90e8}
+.dt-hero-category{margin:28px 0 12px;color:#ffd2ef;font:700 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.dt-hero-copy h1{max-width:690px;margin:0 0 20px;color:#fff;font:750 clamp(42px,5.3vw,78px)/.98 var(--display);letter-spacing:-.075em}
+.dt-hero-copy h1 em{color:#ffb5e9;font:italic 500 1.03em var(--serif);letter-spacing:-.06em}
+.dt-hero-description{max-width:510px;margin:0;color:rgba(255,255,255,.86);font:500 clamp(14px,1.2vw,17px)/1.8 var(--sans)}
+.dt-hero-price{margin-top:20px;color:#fff;font:700 17px var(--display)}
+.dt-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.dt-hero-buy{display:inline-flex;align-items:center;gap:24px;min-height:54px;padding:7px 9px 7px 22px;border:0;border-radius:3px;background:#ff90e8;color:#211521;font:800 12px var(--sans);cursor:pointer;transition:transform .25s,background .25s}
+.dt-hero-buy span{display:grid;place-items:center;width:38px;height:38px;border-radius:2px;background:#211521;color:#fff;font-size:20px}
+.dt-hero-buy:hover{transform:translateY(-3px);background:#ffc2ef}
+.dt-hero-explore{color:#fff;font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.dt-hero-explore span{margin-left:8px;color:#ff90e8}
+.dt-hero-trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;color:rgba(255,255,255,.72);font:600 9px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.dt-hero-picker-wrap{position:relative;z-index:2;align-self:end;padding-bottom:25px;min-width:0}
+.dt-hero-picker-heading,.dt-hero-picker-foot{display:flex;justify-content:space-between;gap:12px;color:rgba(255,255,255,.76);font:700 8px var(--sans);letter-spacing:.16em}
+.dt-hero-picker-heading{margin-bottom:13px}.dt-hero-picker-heading span:last-child{color:#ffb5e9}
+.dt-hero-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.dt-hero-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;height:clamp(145px,19vw,245px);padding:0;border:1px solid rgba(255,255,255,.38);border-radius:4px;overflow:hidden;background:#3a3039;color:#fff;text-align:left;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.2);transition:height .45s ease,transform .35s ease,border-color .25s,box-shadow .25s}
+.dt-hero-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,11,16,.88),rgba(15,11,16,.02) 70%),var(--tile-image) center/cover no-repeat;transition:transform .55s ease}
+.dt-hero-tile:hover{transform:translateY(-8px);border-color:#ff90e8}
+.dt-hero-tile.is-active{height:clamp(180px,23vw,285px);border:2px solid #ff90e8;box-shadow:0 18px 38px rgba(0,0,0,.35)}
+.dt-hero-tile.is-active:before{transform:scale(1.06)}
+.dt-hero-tile-number,.dt-hero-tile-title,.dt-hero-tile-price{position:relative;z-index:1;margin:0 10px}
+.dt-hero-tile-number{margin-bottom:auto;padding-top:12px;color:#ffd2ef;font:italic 12px var(--serif)}
+.dt-hero-tile-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#fff;font:700 10px/1.35 var(--display)}
+.dt-hero-tile-price{padding:6px 0 12px;color:#ffd2ef;font:700 9px var(--sans)}
+.dt-hero-picker-foot{margin-top:13px;color:rgba(255,255,255,.55)}
+@media(max-width:900px){
+ .dt-hero.reference-hero{min-height:720px!important}
+ .dt-hero-content{grid-template-columns:1fr;align-content:space-between;gap:24px;padding:58px 28px 28px}
+ .dt-hero-copy{padding-bottom:0;max-width:720px}
+ .dt-hero-copy h1{font-size:clamp(42px,7vw,66px)}
+ .dt-hero-picker-wrap{padding-bottom:0}
+ .dt-hero-picker{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .dt-hero-tile{height:170px}.dt-hero-tile.is-active{height:205px}
+}
+@media(max-width:560px){
+ .dt-hero.reference-hero{min-height:calc(100svh - 76px)!important}
+ .dt-hero-content{min-height:inherit;padding:44px 18px 20px;gap:22px}
+ .dt-hero-category{margin-top:20px}
+ .dt-hero-copy h1{font-size:clamp(39px,11vw,54px);margin-bottom:14px}
+ .dt-hero-description{font-size:13px;line-height:1.65}
+ .dt-hero-price{margin-top:12px}
+ .dt-hero-actions{gap:16px;margin-top:19px}
+ .dt-hero-buy{min-height:48px;padding-left:16px}
+ .dt-hero-buy span{width:34px;height:34px}
+ .dt-hero-trust{gap:9px 14px;margin-top:20px;font-size:8px}
+ .dt-hero-picker-heading,.dt-hero-picker-foot{font-size:7px;letter-spacing:.1em}
+ .dt-hero-picker{gap:6px}
+ .dt-hero-tile{height:126px;border-radius:3px}
+ .dt-hero-tile.is-active{height:153px}
+ .dt-hero-tile-number{padding-top:8px;margin-inline:7px}
+ .dt-hero-tile-title,.dt-hero-tile-price{margin-inline:7px;font-size:8px}
+ .dt-hero-tile-price{padding-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.dt-hero-backdrop,.dt-hero-tile,.dt-hero-tile:before,.dt-hero-buy{transition:none!important}}
+</style>
+<script id="dt-interactive-hero-script">
+(function(){
+ function init(){
+  const grid=document.getElementById('productGrid'),picker=document.getElementById('dtHeroPicker');
+  if(!grid||!picker||picker.dataset.ready==='true')return;
+  const all=Array.from(grid.querySelectorAll('.card[data-product]'));
+  if(!all.length)return;
+  const items=all.slice(-5).reverse().map(card=>{
+   const image=card.querySelector('.cover img');
+   const title=card.querySelector('h3');
+   const price=card.querySelector('.price');
+   return {card,image:image?.currentSrc||image?.src||'',title:title?.textContent.trim()||'Digital product',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\s+/g,' ').trim()};
+  }).filter(item=>item.image);
+  if(!items.length)return;
+  picker.dataset.ready='true';
+  const backdrop=document.querySelector('.dt-hero-backdrop'),title=document.getElementById('dtHeroTitle'),category=document.getElementById('dtHeroCategory'),description=document.getElementById('dtHeroDescription'),price=document.getElementById('dtHeroPrice'),counter=document.getElementById('dtHeroCounter'),buy=document.getElementById('dtHeroBuy');
+  let active=0;
+  const shortText=value=>value.length>190?value.slice(0,187).replace(/\s+\S*$/,'')+'…':value;
+  items.forEach((item,index)=>{
+   const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');tile.setAttribute('aria-label','Show '+item.title);
+   tile.innerHTML='<span class="dt-hero-tile-number">'+String(index+1).padStart(2,'0')+'</span><span class="dt-hero-tile-title"></span><span class="dt-hero-tile-price"></span>';
+   tile.querySelector('.dt-hero-tile-title').textContent=item.title;tile.querySelector('.dt-hero-tile-price').textContent=item.price;
+   tile.addEventListener('click',()=>select(index));picker.appendChild(tile);
+  });
+  const tiles=Array.from(picker.children);
+  function select(index){
+   active=(index+items.length)%items.length;
+   const item=items[active];
+   backdrop.style.backgroundImage='url("'+item.image.replace(/"/g,'%22')+'")';
+   category.textContent=item.category.toUpperCase();
+   title.textContent='';
+   const first=document.createTextNode(item.title);
+   title.appendChild(first);
+   description.textContent=shortText(item.description||'A thoughtful digital download, ready to bring a little more inspiration and ease to your everyday.');
+   price.textContent=item.price;
+   counter.textContent=String(active+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+   tiles.forEach((tile,i)=>{tile.classList.toggle('is-active',i===active);tile.setAttribute('aria-pressed',String(i===active))});
+   buy.onclick=()=>item.card.click();
+  }
+  select(0);
+ }
+ if(window.__gumroadCatalogReady)init();else window.addEventListener('gumroad-catalog-ready',init,{once:true});
+})();
+</script>
 </body>
 </html>
