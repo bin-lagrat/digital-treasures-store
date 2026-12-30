@@ -31,6 +31,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify
 @media(max-width:800px){.product{grid-template-columns:1fr;gap:32px;padding-bottom:55px}.gallery{position:static}.main-image{min-height:0}.main-image img{max-height:430px}.info h1{font-size:35px}}
 @media(max-width:480px){.wrap{width:min(100% - 30px,1180px)}.top{height:70px}.brand{font-size:19px}.main-image{padding:12px}.checkout{padding:17px}.address{flex-direction:column}.copy{padding:13px}.crumb{padding-top:20px}}
 
+
+/* Balanced product detail and checkout composition beneath the page header. */
+.product{align-items:center!important;padding-top:clamp(30px,4.2vw,54px)!important;}
+.gallery{top:28px!important;}
+@media(max-width:800px){.product{align-items:stretch!important;padding-top:26px!important;}}
+@media(max-width:480px){.product{padding-top:22px!important;}}
+
 /* Shared premium checkout styling — visual only; payment logic remains unchanged. */
 .checkout{padding:clamp(20px,3vw,30px);border:1px solid #e8e3e7;border-radius:12px;box-shadow:0 18px 50px #2413260d}
 .checkout-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}

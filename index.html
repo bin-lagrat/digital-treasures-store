@@ -1522,6 +1522,13 @@ html,body{
 
 
 
+/* Keep the product detail overlay below the fixed storefront header. */
+#modal{top:124px!important;bottom:0!important;height:calc(100dvh - 124px)!important;}
+#modal .dialog{min-height:calc(100dvh - 124px)!important;}
+#modal .close{top:138px!important;}
+@media(max-width:1100px){#modal{top:104px!important;height:calc(100dvh - 104px)!important}#modal .dialog{min-height:calc(100dvh - 104px)!important}#modal .close{top:116px!important}}
+@media(max-width:650px){#modal{top:76px!important;height:calc(100dvh - 76px)!important}#modal .dialog{min-height:calc(100dvh - 76px)!important;padding:34px 18px 36px!important}#modal .close{top:86px!important;right:13px!important}}
+
 /* Present the selected product as a true full-screen storefront detail view */
 .modal{padding:0!important;place-items:stretch center!important;background:#f4f4f0!important;overflow-y:auto!important;overscroll-behavior:contain}
 .shade{background:rgba(20,14,21,.56)!important;backdrop-filter:blur(10px)!important}
