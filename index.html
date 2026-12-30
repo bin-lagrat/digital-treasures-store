@@ -3977,3 +3977,28 @@ body{padding-top:124px!important}
  .dt-hero-tile{transition:none!important}
 }
 </style>
+
+
+<style id="dt-hero-card-width-balance">
+/* Give the five-card showcase more of the hero's horizontal canvas. */
+@media(min-width:901px){
+ .dt-hero-content{
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;
+  column-gap:clamp(28px,3.2vw,54px)!important;
+ }
+ .dt-hero-picker{gap:clamp(10px,1vw,16px)!important}
+ .dt-hero-tile{min-width:0}
+ .dt-hero-tile-title{font-size:clamp(11px,.9vw,14px)!important}
+}
+@media(min-width:1200px){
+ .dt-hero-content{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important}
+}
+@media(max-width:900px){
+ .dt-hero-picker{gap:clamp(8px,1.2vw,12px)!important}
+ .dt-hero-tile{min-width:0}
+}
+@media(max-width:560px){
+ .dt-hero-picker{gap:6px!important}
+ .dt-hero-tile{min-width:0}
+}
+</style>
