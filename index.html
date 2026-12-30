@@ -3708,10 +3708,10 @@ body{padding-top:124px!important}
    const fullTitle=title?.textContent.trim()||'Digital product';
    const displayTitle=fullTitle.split('|')[0].trim().replace(/^the\\s+ultimate\\s+/i,'').replace(/^the\\s+/i,'').replace(/\\s+[–—-]\\s+.*$/,'').replace(/\\s{2,}/g,' ').trim();
    let heroDisplayTitle=displayTitle;
-   if(/21-day gym confidence/i.test(fullTitle))heroDisplayTitle='21-Day Gym Confidence\nChallenge';
-   else if(/my planner/i.test(fullTitle))heroDisplayTitle='My Planner - A Quiet Ride\nThrough Every Day';
-   else if(/ultimate home.*budget binder|home.*budget binder/i.test(fullTitle))heroDisplayTitle='The Ultimate Home\n& Budget Binder';
-   else if(/sage green budget planner/i.test(fullTitle))heroDisplayTitle='Sage Green Budget\nPlanner';
+   if(/21-day gym confidence/i.test(fullTitle))heroDisplayTitle='21-Day Gym\nConfidence Challenge';
+   else if(/my planner/i.test(fullTitle))heroDisplayTitle='My Planner\nA Quiet Ride';
+   else if(/ultimate home.*budget binder|home.*budget binder/i.test(fullTitle))heroDisplayTitle='Ultimate Home\n& Budget Binder';
+   else if(/sage green budget planner/i.test(fullTitle))heroDisplayTitle='Sage Green\nBudget Planner';
    else if(/chic money reset/i.test(fullTitle))heroDisplayTitle='Chic Money\nReset';
    return {card,image:image?.currentSrc||image?.src||'',title:fullTitle,displayTitle:heroDisplayTitle||'Digital find',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
   }).filter(item=>item.image);
@@ -3853,6 +3853,24 @@ body{padding-top:124px!important}
 }
 </style>
 
+
+<style id="dt-hero-two-line-final-override">
+/* Final authoritative two-line treatment for the five curated hero product labels. */
+.dt-hero-picker .dt-hero-tile .dt-hero-tile-title{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:1px!important;width:100%!important;
+ max-height:none!important;overflow:visible!important;white-space:normal!important;
+ -webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
+ line-height:1.18!important;text-wrap:initial!important;
+}
+.dt-hero-picker .dt-hero-tile .dt-hero-title-line{
+ display:block!important;width:100%!important;max-width:100%!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+}
+@media(max-width:560px){
+ .dt-hero-picker .dt-hero-tile .dt-hero-tile-title{font-size:clamp(7px,1.8vw,9px)!important;line-height:1.16!important}
+}
+</style>
 </body>
 </html>
 
