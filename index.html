@@ -3701,11 +3701,11 @@ body{padding-top:124px!important}
    const fullTitle=title?.textContent.trim()||'Digital product';
    const displayTitle=fullTitle.split('|')[0].trim().replace(/^the\\s+ultimate\\s+/i,'').replace(/^the\\s+/i,'').replace(/\\s+[–—-]\\s+.*$/,'').replace(/\\s{2,}/g,' ').trim();
    let heroDisplayTitle=displayTitle;
-   if(/21-day gym confidence/i.test(fullTitle))heroDisplayTitle='21-Day Gym Confidence\\nChallenge';
-   else if(/my planner/i.test(fullTitle))heroDisplayTitle='My Planner - A Quiet Ride\\nThrough Every Day';
-   else if(/ultimate home.*budget binder|home.*budget binder/i.test(fullTitle))heroDisplayTitle='The Ultimate Home\\n& Budget Binder';
-   else if(/sage green budget planner/i.test(fullTitle))heroDisplayTitle='Sage Green Budget\\nPlanner';
-   else if(/chic money reset/i.test(fullTitle))heroDisplayTitle='Chic Money\\nReset';
+   if(/21-day gym confidence/i.test(fullTitle))heroDisplayTitle='21-Day Gym Confidence\nChallenge';
+   else if(/my planner/i.test(fullTitle))heroDisplayTitle='My Planner - A Quiet Ride\nThrough Every Day';
+   else if(/ultimate home.*budget binder|home.*budget binder/i.test(fullTitle))heroDisplayTitle='The Ultimate Home\n& Budget Binder';
+   else if(/sage green budget planner/i.test(fullTitle))heroDisplayTitle='Sage Green Budget\nPlanner';
+   else if(/chic money reset/i.test(fullTitle))heroDisplayTitle='Chic Money\nReset';
    return {card,image:image?.currentSrc||image?.src||'',title:fullTitle,displayTitle:heroDisplayTitle||'Digital find',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
   }).filter(item=>item.image);
   if(!items.length)return;
