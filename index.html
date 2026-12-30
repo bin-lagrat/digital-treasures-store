@@ -2038,7 +2038,7 @@ html,body{
     <a class="dt-hero-explore" href="#collection">Explore all products <span>↓</span></a>
     <a class="dt-hero-instagram" href="https://www.instagram.com/digital_treasure24/" target="_blank" rel="noopener noreferrer" aria-label="Follow Digital Treasures on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>Follow on Instagram</span><b>↗</b></a>
    </div>
-   <div class="dt-hero-trust"><span>♡ Secure USDT checkout</span><span>✳ Instant digital access</span></div>
+   <div class="dt-hero-trust"><span>♡ Secure checkout</span><span>✳ Instant digital access</span><span>↓ Protected downloads</span></div>
   </div>
   <div class="dt-hero-picker-wrap">
    <div class="dt-hero-picker-heading"><span>EXPLORE THE COLLECTION</span><span id="dtHeroCounter">01 / 05</span></div>
@@ -3700,7 +3700,13 @@ body{padding-top:124px!important}
    const image=card.querySelector('.cover img'),title=card.querySelector('h3'),price=card.querySelector('.price');
    const fullTitle=title?.textContent.trim()||'Digital product';
    const displayTitle=fullTitle.split('|')[0].trim().replace(/^the\\s+ultimate\\s+/i,'').replace(/^the\\s+/i,'').replace(/\\s+[–—-]\\s+.*$/,'').replace(/\\s{2,}/g,' ').trim();
-   return {card,image:image?.currentSrc||image?.src||'',title:fullTitle,displayTitle:displayTitle||'Digital find',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
+   let heroDisplayTitle=displayTitle;
+   if(/21-day gym confidence/i.test(fullTitle))heroDisplayTitle='21-Day Gym Confidence\nChallenge';
+   else if(/my planner/i.test(fullTitle))heroDisplayTitle='My Planner - A Quiet Ride\nThrough Every Day';
+   else if(/ultimate home.*budget binder|home.*budget binder/i.test(fullTitle))heroDisplayTitle='The Ultimate Home\n& Budget Binder';
+   else if(/sage green budget planner/i.test(fullTitle))heroDisplayTitle='Sage Green Budget\nPlanner';
+   else if(/chic money reset/i.test(fullTitle))heroDisplayTitle='Chic Money\nReset';
+   return {card,image:image?.currentSrc||image?.src||'',title:fullTitle,displayTitle:heroDisplayTitle||'Digital find',price:price?.textContent.trim()||'',category:card.querySelector('.category')?.textContent.trim()||'DIGITAL DOWNLOAD',description:(card.dataset.searchText||card.querySelector('.card-details p')?.textContent||'').replace(/\\s+/g,' ').trim()};
   }).filter(item=>item.image);
   if(!items.length)return;
   picker.dataset.ready='true';
@@ -3751,6 +3757,80 @@ body{padding-top:124px!important}
  if(window.__gumroadCatalogReady)init();else window.addEventListener('gumroad-catalog-ready',init,{once:true});
 })();
 </script>
+
+
+<style id="dt-hero-typography-and-trust-polish">
+/* Clearer editorial type hierarchy across the hero and key section headings. */
+.dt-hero-kicker{
+ font-size:11px!important;letter-spacing:.22em!important;font-weight:800!important;
+}
+.dt-hero-category{
+ font-size:12px!important;letter-spacing:.19em!important;margin-bottom:15px!important;
+}
+.dt-hero-copy h1{
+ font-size:clamp(48px,5.7vw,84px)!important;
+ line-height:1.02!important;letter-spacing:-.065em!important;
+ text-wrap:balance!important;
+}
+.dt-hero-description{
+ font-size:clamp(15px,1.25vw,18px)!important;
+ line-height:1.78!important;max-width:540px!important;
+}
+.dt-hero-price{font-size:19px!important;letter-spacing:-.025em!important}
+.dt-hero-picker-heading{
+ align-items:center!important;margin-bottom:16px!important;
+ font-size:clamp(11px,.92vw,13px)!important;
+ line-height:1.35!important;letter-spacing:.17em!important;
+}
+.dt-hero-picker-heading span:first-child{font-weight:800!important;color:#fff!important}
+.dt-hero-picker-heading span:last-child{font-size:11px!important}
+.dt-hero-tile-title{
+ white-space:pre-line!important;
+ font-size:clamp(11px,.95vw,14px)!important;
+ line-height:1.27!important;letter-spacing:-.025em!important;
+ font-weight:800!important;text-wrap:balance!important;
+ -webkit-line-clamp:2!important;max-height:2.65em!important;
+}
+.dt-hero-tile-price{font-size:11px!important;font-weight:800!important}
+.dt-hero-picker-foot{font-size:9px!important;letter-spacing:.14em!important;font-weight:700!important}
+.dt-hero-trust{
+ display:flex!important;align-items:center!important;gap:10px 19px!important;
+ margin-top:25px!important;font-size:10px!important;line-height:1.4!important;
+ letter-spacing:.075em!important;color:rgba(255,255,255,.88)!important;
+}
+.dt-hero-trust span{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+}
+.dt-hero-explore{font-size:11px!important;font-weight:800!important;letter-spacing:.11em!important}
+.dt-hero-instagram{font-size:10px!important}
+.section-kicker,.bridge-kicker{
+ font-size:10px!important;letter-spacing:.19em!important;font-weight:800!important;
+}
+@media(max-width:900px){
+ .dt-hero-picker-heading{font-size:11px!important}
+ .dt-hero-trust{font-size:9px!important;gap:9px 15px!important}
+ .dt-hero-tile-title{font-size:clamp(10px,1.45vw,13px)!important}
+}
+@media(max-width:560px){
+ .dt-hero-kicker{font-size:9px!important;letter-spacing:.17em!important}
+ .dt-hero-category{font-size:10px!important;letter-spacing:.15em!important}
+ .dt-hero-copy h1{font-size:clamp(39px,10.5vw,55px)!important;line-height:1.02!important}
+ .dt-hero-description{font-size:13px!important;line-height:1.65!important}
+ .dt-hero-picker-heading{font-size:9px!important;letter-spacing:.11em!important}
+ .dt-hero-picker-heading span:last-child{font-size:9px!important}
+ .dt-hero-tile-title{font-size:8px!important;line-height:1.22!important;max-height:2.5em!important}
+ .dt-hero-tile-price{font-size:8px!important}
+ .dt-hero-picker-foot{font-size:7px!important;letter-spacing:.08em!important}
+ .dt-hero-trust{font-size:7px!important;gap:8px 11px!important;letter-spacing:.035em!important;margin-top:16px!important}
+ .dt-hero-explore{font-size:9px!important}
+ .dt-hero-instagram{font-size:8px!important}
+ .section-kicker,.bridge-kicker{font-size:8px!important;letter-spacing:.13em!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dt-hero-tile-title{transition:none!important}
+}
+</style>
+
 </body>
 </html>
 
