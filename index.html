@@ -3719,7 +3719,7 @@ body{padding-top:124px!important}
   picker.dataset.ready='true';
   const backdrops=Array.from(document.querySelectorAll('.dt-hero-backdrop-a,.dt-hero-backdrop-b'));
   const copy=document.querySelector('.dt-hero-copy'),title=document.getElementById('dtHeroTitle'),category=document.getElementById('dtHeroCategory'),description=document.getElementById('dtHeroDescription'),price=document.getElementById('dtHeroPrice'),counter=document.getElementById('dtHeroCounter'),buy=document.getElementById('dtHeroBuy');
-  if(backdrops.length!==2||!copy||!title||!category||!description||!price||!counter||!buy)return;
+  if(!copy||!title||!category||!description||!price||!counter||!buy)return;
   let active=-1,front=0,changeTimer=0;
   const shortText=value=>value.length>190?value.slice(0,187).replace(/\\s+\\S*$/,'')+'…':value;
   const setImage=(layer,url)=>{layer.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")'};
@@ -3740,13 +3740,9 @@ body{padding-top:124px!important}
   nextButton?.addEventListener("click",()=>select(active+1));
   function select(index){
    const next=(index+items.length)%items.length;
-   if(next===active&&backdrops[front].classList.contains('is-visible'))return;
+   if(next===active)return;
    active=next;
-   const item=items[active],nextLayer=1-front,currentLayer=front;
-   setImage(backdrops[nextLayer],item.image);
-   backdrops[nextLayer].classList.add('is-visible');
-   backdrops[currentLayer].classList.remove('is-visible');
-   front=nextLayer;
+   const item=items[active];
    copy.classList.add('is-changing');
    window.clearTimeout(changeTimer);
    changeTimer=window.setTimeout(()=>{
@@ -3760,8 +3756,6 @@ body{padding-top:124px!important}
     copy.classList.remove('is-changing');
    },180);
   }
-  setImage(backdrops[0],items[0].image);
-  backdrops[0].classList.add('is-visible');
   select(0);
  }
  if(window.__gumroadCatalogReady)init();else window.addEventListener('gumroad-catalog-ready',init,{once:true});
@@ -3921,6 +3915,28 @@ body{padding-top:124px!important}
  .dt-hero-picker-controls button,.dt-hero-tile{transition:none!important}
 }
 </style>
+
+<style id="dt-static-art-directed-hero">
+/* One permanent illustrated backdrop; product selection only updates the editorial copy and cards. */
+.dt-hero.reference-hero{background:#ead9c9!important;color:#352b29!important}
+.dt-hero-backdrop{background-image:url('./assets/digital-treasures-hero.svg')!important;background-position:center 48%!important;background-size:cover!important;transform:none!important;transition:none!important}
+.dt-hero-backdrop:after{background:linear-gradient(90deg,rgba(246,235,222,.96) 0%,rgba(246,235,222,.87) 34%,rgba(246,235,222,.28) 69%,rgba(246,235,222,.12) 100%),linear-gradient(0deg,rgba(92,69,55,.18),transparent 48%)!important}
+.dt-hero-backdrop-b{display:none!important}
+.dt-hero-copy h1{color:#3b302b!important}
+.dt-hero-copy h1 em{color:#a85e4e!important}
+.dt-hero-kicker,.dt-hero-category{color:#855b4e!important}
+.dt-hero-kicker:before{background:#bd806b!important}
+.dt-hero-description{color:#5d5049!important}
+.dt-hero-price{color:#493a33!important}
+.dt-hero-explore{color:#493a33!important}
+.dt-hero-explore span{color:#a85e4e!important}
+.dt-hero-trust{color:#6e5b50!important}
+@media(max-width:760px){
+ .dt-hero-backdrop{background-position:58% center!important}
+ .dt-hero-backdrop:after{background:linear-gradient(90deg,rgba(246,235,222,.94),rgba(246,235,222,.68)),linear-gradient(0deg,rgba(92,69,55,.16),transparent 55%)!important}
+}
+</style>
+
 </body>
 </html>
 
