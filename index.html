@@ -4002,3 +4002,33 @@ body{padding-top:124px!important}
  .dt-hero-tile{min-width:0}
 }
 </style>
+
+
+<style id="dt-hero-cards-lift-and-active-rise">
+/* Lift the whole product showcase; the selected card expands upward, not downward. */
+.dt-hero-picker-wrap{
+ transform:translateY(-18px)!important;
+}
+.dt-hero-picker{
+ align-items:flex-start!important;
+}
+.dt-hero-tile.is-active{
+ transform:translateY(-24px)!important;
+}
+.dt-hero-tile.is-active:hover,
+.dt-hero-tile.is-active:focus-visible{
+ transform:translateY(-24px)!important;
+}
+@media(max-width:900px){
+ .dt-hero-picker-wrap{transform:translateY(-12px)!important}
+ .dt-hero-tile.is-active{transform:translateY(-16px)!important}
+ .dt-hero-tile.is-active:hover,
+ .dt-hero-tile.is-active:focus-visible{transform:translateY(-16px)!important}
+}
+@media(max-width:560px){
+ .dt-hero-picker-wrap{transform:translateY(-8px)!important}
+ .dt-hero-tile.is-active{transform:translateY(-12px)!important}
+ .dt-hero-tile.is-active:hover,
+ .dt-hero-tile.is-active:focus-visible{transform:translateY(-12px)!important}
+}
+</style>
