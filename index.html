@@ -3937,6 +3937,16 @@ body{padding-top:124px!important}
 }
 </style>
 
+
+<style id="dt-static-hero-layer-fix">
+/* Keep the static artwork visible above the hero surface and below all content. */
+.dt-hero.reference-hero{background:transparent!important;position:relative!important;isolation:isolate!important}
+.dt-hero-backdrop-a{display:block!important;position:absolute!important;inset:0!important;z-index:0!important;opacity:1!important;visibility:visible!important;transform:none!important;background-image:url('./assets/digital-treasures-hero.svg')!important;background-position:center 48%!important;background-size:cover!important;background-repeat:no-repeat!important}
+.dt-hero-backdrop-a:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(246,235,222,.96) 0%,rgba(246,235,222,.87) 34%,rgba(246,235,222,.28) 69%,rgba(246,235,222,.12) 100%),linear-gradient(0deg,rgba(92,69,55,.18),transparent 48%)!important}
+.dt-hero-backdrop-b{display:none!important}
+.dt-hero-content{position:relative!important;z-index:1!important}
+@media(max-width:760px){.dt-hero-backdrop-a{background-position:58% center!important}.dt-hero-backdrop-a:after{background:linear-gradient(90deg,rgba(246,235,222,.94),rgba(246,235,222,.68)),linear-gradient(0deg,rgba(92,69,55,.16),transparent 55%)!important}}
+</style>
 </body>
 </html>
 
