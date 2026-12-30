@@ -2050,7 +2050,7 @@ html,body{
   <div class="dt-hero-picker-wrap">
    <div class="dt-hero-picker-heading"><span>EXPLORE THE COLLECTION</span><span id="dtHeroCounter">01 / 05</span></div>
    <div class="dt-hero-picker" id="dtHeroPicker" aria-label="Choose a featured product"></div>
-   <div class="dt-hero-picker-foot"><span>SELECT A PRODUCT TO DISCOVER</span><span>✦ DIGITAL TREASURES</span></div>
+   <div class="dt-hero-picker-foot"><span class="dt-hero-picker-hint">SELECT A PRODUCT TO DISCOVER</span><div class="dt-hero-picker-controls" aria-label="Featured product navigation"><button type="button" id="dtHeroPrev" aria-label="Previous featured product">←</button><button type="button" id="dtHeroNext" aria-label="Next featured product">→</button></div><span class="dt-hero-picker-signature">✦ DIGITAL TREASURES</span></div>
   </div>
  </div>
 </section>
@@ -3735,6 +3735,9 @@ body{padding-top:124px!important}
    picker.appendChild(tile);
   });
   const tiles=Array.from(picker.children);
+  const previousButton=document.getElementById("dtHeroPrev"),nextButton=document.getElementById("dtHeroNext");
+  previousButton?.addEventListener("click",()=>select(active-1));
+  nextButton?.addEventListener("click",()=>select(active+1));
   function select(index){
    const next=(index+items.length)%items.length;
    if(next===active&&backdrops[front].classList.contains('is-visible'))return;
@@ -3869,6 +3872,53 @@ body{padding-top:124px!important}
 }
 @media(max-width:560px){
  .dt-hero-picker .dt-hero-tile .dt-hero-tile-title{font-size:clamp(7px,1.8vw,9px)!important;line-height:1.16!important}
+}
+</style>
+
+<style id="dt-hero-final-usability-refinement">
+/* Final hero refinement: clearer active product, useful carousel controls, and calmer responsive spacing. */
+.dt-hero-content{row-gap:clamp(30px,4vw,58px)!important}
+.dt-hero-copy{align-self:center!important}
+.dt-hero-picker-wrap{min-width:0!important}
+.dt-hero-picker-heading{margin-bottom:18px!important}
+.dt-hero-tile:not(.is-active){opacity:.91!important}
+.dt-hero-tile.is-active{z-index:2!important;filter:saturate(1.12) contrast(1.02)!important}
+.dt-hero-tile:focus-visible{outline:3px solid #fff!important;outline-offset:4px!important;z-index:5!important}
+.dt-hero-picker-foot{align-items:center!important;min-height:34px!important;margin-top:13px!important}
+.dt-hero-picker-hint,.dt-hero-picker-signature{white-space:nowrap!important}
+.dt-hero-picker-controls{display:flex!important;align-items:center!important;gap:7px!important;margin-inline:auto!important}
+.dt-hero-picker-controls button{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;padding:0!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:50%!important;background:rgba(255,255,255,.09)!important;color:#fff!important;font:600 17px/1 var(--sans)!important;cursor:pointer!important;transition:background .2s ease,border-color .2s ease,transform .2s ease!important}
+.dt-hero-picker-controls button:hover{transform:translateY(-2px)!important;border-color:#ffb5e9!important;background:rgba(255,144,232,.2)!important}
+.dt-hero-picker-controls button:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+.dt-hero-picker-controls button:active{transform:scale(.94)!important}
+.dt-hero-copy.is-changing{pointer-events:none!important}
+@media(max-width:900px){
+ .dt-hero.reference-hero{min-height:clamp(760px,calc(100svh - 104px),980px)!important}
+ .dt-hero-content{align-content:center!important;gap:clamp(34px,5vw,52px)!important;padding-top:clamp(42px,6vw,64px)!important;padding-bottom:38px!important}
+ .dt-hero-copy{padding-bottom:0!important}
+ .dt-hero-picker-wrap{align-self:center!important;width:100%!important}
+ .dt-hero-tile{min-height:190px!important}
+ .dt-hero-tile.is-active{min-height:225px!important}
+}
+@media(max-width:560px){
+ .dt-hero.reference-hero{min-height:0!important}
+ .dt-hero-content{min-height:0!important;gap:30px!important;padding:35px 18px 29px!important}
+ .dt-hero-copy h1{max-width:100%!important;margin-bottom:13px!important}
+ .dt-hero-description{max-width:100%!important}
+ .dt-hero-actions{row-gap:12px!important}
+ .dt-hero-trust{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 12px!important;line-height:1.45!important}
+ .dt-hero-picker-heading{margin-bottom:12px!important}
+ .dt-hero-picker{gap:6px!important}
+ .dt-hero-tile{height:clamp(132px,35vw,158px)!important;min-height:0!important}
+ .dt-hero-tile.is-active{height:clamp(151px,40vw,180px)!important;min-height:0!important}
+ .dt-hero-picker-foot{display:grid!important;grid-template-columns:1fr auto!important;gap:8px!important;margin-top:10px!important}
+ .dt-hero-picker-hint{font-size:6px!important;letter-spacing:.07em!important;white-space:normal!important}
+ .dt-hero-picker-signature{display:none!important}
+ .dt-hero-picker-controls{grid-column:2;grid-row:1;gap:6px!important}
+ .dt-hero-picker-controls button{width:29px!important;height:29px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dt-hero-picker-controls button,.dt-hero-tile{transition:none!important}
 }
 </style>
 </body>
