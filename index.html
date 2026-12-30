@@ -3719,7 +3719,7 @@ body{padding-top:124px!important}
   items.forEach((item,index)=>{
    const tile=document.createElement('button');tile.type='button';tile.className='dt-hero-tile';tile.setAttribute('aria-label','Show '+item.displayTitle);tile.setAttribute('aria-pressed','false');
    tile.innerHTML='<span class="dt-hero-tile-number">'+String(index+1).padStart(2,'0')+'</span><span class="dt-hero-tile-title"></span><span class="dt-hero-tile-price"></span>';
-   tile.querySelector('.dt-hero-tile-title').textContent=item.displayTitle;tile.querySelector('.dt-hero-tile-price').textContent=item.price;tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');
+   const tileTitle=tile.querySelector('.dt-hero-tile-title');item.displayTitle.split('\n').forEach((line,lineIndex)=>{if(lineIndex){const breakLine=document.createElement('span');breakLine.className='dt-hero-title-line';breakLine.textContent=line;tileTitle.appendChild(breakLine)}else{const firstLine=document.createElement('span');firstLine.className='dt-hero-title-line';firstLine.textContent=line;tileTitle.appendChild(firstLine)}});tile.querySelector('.dt-hero-tile-price').textContent=item.price;tile.style.setProperty('--tile-image','url("'+item.image.replace(/"/g,'%22')+'")');
    tile.addEventListener('click',()=>select(index));
    tile.addEventListener('keydown',event=>{
     if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
@@ -3828,6 +3828,21 @@ body{padding-top:124px!important}
 }
 @media(prefers-reduced-motion:reduce){
  .dt-hero-tile-title{transition:none!important}
+}
+</style>
+
+
+<style id="dt-hero-explicit-two-line-titles">
+/* Render the requested hero titles as two deliberate, reliable lines on every device. */
+.dt-hero-tile-title{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ white-space:normal!important;overflow:visible!important;
+ -webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
+ max-height:none!important;line-height:1.22!important;
+}
+.dt-hero-title-line{display:block!important;width:100%!important;white-space:nowrap!important}
+@media(max-width:560px){
+ .dt-hero-tile-title{font-size:clamp(7px,2.05vw,9px)!important;line-height:1.18!important}
 }
 </style>
 
