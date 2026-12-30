@@ -113,6 +113,13 @@
  .product-accordion summary{min-height:58px;padding:11px 13px}
 }
 
+
+/* Balanced product detail and checkout composition beneath the page header. */
+.product{align-items:center!important;padding-top:clamp(30px,4.2vw,54px)!important;}
+.gallery{top:28px!important;}
+@media(max-width:800px){.product{align-items:stretch!important;padding-top:26px!important;}}
+@media(max-width:480px){.product{padding-top:22px!important;}}
+
 /* Final checkout-page visual polish — no payment or order logic changes. */
 .top{position:relative;z-index:2}
 .brand{font-size:21px}
